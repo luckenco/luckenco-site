@@ -46,7 +46,7 @@ const selectedProjects = selectedProjectIds.map((id) => getProject(id));
                         class="hero-cta"
                         href="https://cal.com/luckenbach/quick-chat"
                         target="_blank"
-                        rel="noopener noreferrer">book a quick call with me <span aria-hidden="true">↗</span></a
+                        rel="noopener noreferrer"><span class="hero-cta-label">book a quick call with me</span> <span aria-hidden="true">↗</span></a
                     >
                 </div>
 
@@ -261,8 +261,6 @@ const selectedProjects = selectedProjectIds.map((id) => getProject(id));
         margin-bottom: 36px;
         font-size: clamp(38px, 4vw, 56px);
         font-weight: 650;
-        line-height: 1.06;
-        letter-spacing: -0.045em;
     }
 
     .hero-support {
@@ -288,11 +286,17 @@ const selectedProjects = selectedProjectIds.map((id) => getProject(id));
         border: 0;
         font-family: var(--font-mono);
         font-size: 0.9rem;
+    }
+
+    .hero-cta-label {
         text-decoration: underline;
     }
 
     .hero-cta:hover {
         border: 0;
+    }
+
+    .hero-cta:hover .hero-cta-label {
         text-decoration-thickness: 2px;
     }
 
