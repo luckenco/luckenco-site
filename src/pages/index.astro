@@ -439,6 +439,10 @@ const selectedProjects = selectedProjectIds.map((id) => getProject(id));
     }
 
     .selected-work-description {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
         margin-bottom: 0;
         color: var(--fg-muted);
         line-height: 1.68;
