@@ -5,11 +5,10 @@ import WorkCard from "./work-card.astro";
 interface Props {
   project: WorkCardItem;
   number?: number;
-  showImage?: boolean;
   heading?: "h3" | "h4";
 }
 
-const { project, number, showImage = false, heading = "h3" } = Astro.props;
+const { project, number, heading = "h3" } = Astro.props;
 const selected = number !== undefined;
 ---
 
@@ -19,7 +18,7 @@ const selected = number !== undefined;
     id={undefined}
     index={number}
     showOutcome={selected}
-    showImage={showImage}
+    showImage={false}
     heading={heading}
   />
 </li>

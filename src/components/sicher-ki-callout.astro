@@ -8,21 +8,13 @@ const SICHER_KI_URL = "https://sicher-ki.de";
 const SICHER_KI_BOOKING_URL = "https://calendar.app.google/4BqgsoXJ7e7ULbH26";
 
 const COPY = {
-  kicker: {
-    en: "Co-founded consultancy",
-    de: "Mitgegründete Beratung",
+  heading: {
+    en: "Need a full AI delivery team?",
+    de: "Umsetzung im Gründer-Team?",
   },
   ventureLabel: {
-    en: "with Philipp Parzer",
-    de: "mit Philipp Parzer",
-  },
-  heading: {
-    en: "Looking for a full delivery team? We work through Sicher KI.",
-    de: "Umsetzung im Gründer-Team? Dafür gibt es Sicher KI.",
-  },
-  lead: {
-    en: "For AI assessments, consulting, and full builds, I work with Philipp Parzer through Sicher KI. You get systems and AI engineering alongside Philipp’s product, design, and software skills. When a project needs extra capacity or niche expertise, we pull in specialists from our network.",
-    de: "Für KI-Potenzialanalysen, Beratung und komplette Umsetzungen arbeite ich mit Philipp Parzer über Sicher KI. Ihr bekommt Systems- und AI-Engineering zusammen mit Philipps Erfahrung in Produkt, Design und Software. Wenn ein Projekt zusätzliche Kapazität oder Spezialwissen braucht, holen wir Fachleute aus unserem Netzwerk dazu.",
+    en: "Co-founded with Philipp Parzer",
+    de: "Mitgegründet mit Philipp Parzer",
   },
   testimonialLabel: {
     en: "What clients say",
@@ -36,67 +28,42 @@ const COPY = {
     en: "Visit sicher-ki.de",
     de: "sicher-ki.de ansehen",
   },
-  philippRole: {
-    en: "Co-founder Sicher KI & adler.studio · Product, design & software",
-    de: "Mitgründer Sicher KI & adler.studio · Produkt, Design & Software",
-  },
   constantinRole: {
-    en: "Co-founder Sicher KI · Principal systems & AI engineering",
-    de: "Mitgründer Sicher KI · Principal Systems & AI Engineering",
+    en: "Systems & AI engineering",
+    de: "Systems & AI Engineering",
+  },
+  philippRole: {
+    en: "Product, design & software",
+    de: "Produkt, Design & Software",
   },
 } as const;
 
-const TESTIMONIALS = [
-  {
-    href: "https://sicher-ki.de/projekte/vertex-gmbh-3d-und-event-optimierung",
-    ariaLabel: "Vertex GmbH case study — Christoph Grebe",
-    logo: {
-      src: "/sicher-ki/testimonials/vertex-wordmark.webp",
-      alt: "Vertex GmbH",
-      width: 329,
-      height: 62,
-    },
-    portrait: {
-      src: "/sicher-ki/testimonials/christoph-grebe.webp",
-      alt: "Christoph Grebe",
-      width: 460,
-      height: 460,
-    },
-    name: "Christoph Grebe",
-    role: { en: "CEO, Vertex GmbH", de: "CEO, Vertex GmbH" },
-    lead: {
-      en: "They reduced our 3D Gaussian Splatting training time by a factor of 20",
-      de: "Das Team hat unsere 3D Gaussian Splatting Training-Zeit um Faktor 20 verkürzt",
-    },
-    body: {
-      en: "and developed an AI-powered system for our events.",
-      de: "und ein KI-gestütztes System für unsere Events entwickelt.",
-    },
+const TESTIMONIAL = {
+  href: "https://sicher-ki.de/projekte/vertex-gmbh-3d-und-event-optimierung",
+  ariaLabel: "Vertex GmbH case study — Christoph Grebe",
+  logo: {
+    src: "/sicher-ki/testimonials/vertex-wordmark.webp",
+    alt: "Vertex GmbH",
+    width: 329,
+    height: 62,
   },
-  {
-    href: "https://sicher-ki.de/projekte/visualretail-group-hong-kong-rechnungsautomatisierung",
-    ariaLabel: "VisualRetail Group case study — Thomas Wadle",
-    portrait: {
-      src: "/sicher-ki/testimonials/thomas-wadle.webp",
-      alt: "Thomas Wadle",
-      width: 512,
-      height: 513,
-    },
-    name: "Thomas Wadle",
-    role: {
-      en: "Managing Director, VisualRetail Group",
-      de: "Geschäftsführer, VisualRetail Group",
-    },
-    lead: {
-      en: "52% fewer documents requiring manual review.",
-      de: "52% weniger manuell zu prüfende Dokumente.",
-    },
-    body: {
-      en: "AI handles the paperwork so our team only has to focus on important edge cases.",
-      de: "KI konzentriert sich auf Papierkram und unser Team muss nur noch wichtige Sonderfälle bearbeiten.",
-    },
+  portrait: {
+    src: "/sicher-ki/testimonials/christoph-grebe.webp",
+    alt: "Christoph Grebe",
+    width: 460,
+    height: 460,
   },
-] as const;
+  name: "Christoph Grebe",
+  role: { en: "CEO, Vertex GmbH", de: "CEO, Vertex GmbH" },
+  lead: {
+    en: "They reduced our 3D Gaussian Splatting training time by a factor of 20",
+    de: "Das Team hat unsere 3D Gaussian Splatting Training-Zeit um Faktor 20 verkürzt",
+  },
+  body: {
+    en: "and developed an AI-powered system for our events.",
+    de: "und ein KI-gestütztes System für unsere Events entwickelt.",
+  },
+} as const;
 ---
 
 <section
@@ -107,76 +74,9 @@ const TESTIMONIALS = [
   <div class="callout-grid">
     <div class="team">
       <div class="team-header">
-        <div class="brand">
-          <div role="img" aria-label="Sicher KI" class="wordmark">
-            <span class="wordmark-text" aria-hidden="true">SICHER</span>
-
-            <svg
-              aria-hidden="true"
-              class="wordmark-stars"
-              viewBox="0 0 1321 2569"
-              fill="none"
-            >
-              <path
-                d="M385.575 2162.58L407.576 2231.01H478.773L421.173 2273.3L443.174 2341.73L385.575 2299.44L327.975 2341.73L349.976 2273.3L292.376 2231.01H363.573L385.575 2162.58Z"
-                fill="currentColor"
-              />
-              <path
-                d="M76.5303 2414.21L93.7124 2467.65H149.315L104.332 2500.68L121.514 2554.13L76.5303 2521.1L31.5469 2554.13L48.729 2500.68L3.74566 2467.65H59.3482L76.5303 2414.21Z"
-                fill="currentColor"
-              />
-              <path
-                d="M648.846 1820.78L679.164 1909.21H777.275L697.902 1963.86L728.22 2052.28L648.846 1997.63L569.473 2052.28L599.791 1963.86L520.418 1909.21H618.529L648.846 1820.78Z"
-                fill="currentColor"
-              />
-              <path
-                d="M887.691 1339.3L927.467 1453.34H1056.18L952.049 1523.82L991.825 1637.86L887.691 1567.38L783.558 1637.86L823.334 1523.82L719.2 1453.34H847.916L887.691 1339.3Z"
-                fill="currentColor"
-              />
-              <path
-                d="M1032.73 724.53L1084.21 884.622H1250.77L1116.02 983.565L1167.49 1143.66L1032.73 1044.71L897.982 1143.66L949.453 983.565L814.701 884.622H981.264L1032.73 724.53Z"
-                fill="currentColor"
-              />
-              <path
-                d="M1057.28 0L1116.47 184.112H1308.02L1153.05 297.9L1212.25 482.013L1057.28 368.225L902.306 482.013L961.499 297.9L806.529 184.112H998.083L1057.28 0Z"
-                fill="currentColor"
-              />
-            </svg>
-
-            <span class="wordmark-end" aria-hidden="true">KI</span>
-          </div>
-          <span class="venture mono-accent">{COPY.kicker[locale]} · {COPY.ventureLabel[locale]}</span>
-        </div>
-
         <Heading id="sicher-ki-heading" class="callout-title">
           {COPY.heading[locale]}
         </Heading>
-
-        <p class="callout-lead">
-          {COPY.lead[locale]}
-        </p>
-
-        <div class="callout-actions">
-          <a
-            href={SICHER_KI_BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="consultation"
-          >
-            {COPY.bookConsultation[locale]}
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10" /></svg>
-          </a>
-
-          <a
-            href={SICHER_KI_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="visit"
-          >
-            {COPY.visitPage[locale]}
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10" /></svg>
-          </a>
-        </div>
       </div>
 
       <div class="portraits">
@@ -211,78 +111,133 @@ const TESTIMONIALS = [
     </div>
 
     <div class="customer">
+      <div class="brand">
+        <div role="img" aria-label="Sicher KI" class="wordmark">
+          <span class="wordmark-text" aria-hidden="true">SICHER</span>
+
+          <svg
+            aria-hidden="true"
+            class="wordmark-stars"
+            viewBox="0 0 1321 2569"
+            fill="none"
+          >
+            <path
+              d="M385.575 2162.58L407.576 2231.01H478.773L421.173 2273.3L443.174 2341.73L385.575 2299.44L327.975 2341.73L349.976 2273.3L292.376 2231.01H363.573L385.575 2162.58Z"
+              fill="currentColor"
+            />
+            <path
+              d="M76.5303 2414.21L93.7124 2467.65H149.315L104.332 2500.68L121.514 2554.13L76.5303 2521.1L31.5469 2554.13L48.729 2500.68L3.74566 2467.65H59.3482L76.5303 2414.21Z"
+              fill="currentColor"
+            />
+            <path
+              d="M648.846 1820.78L679.164 1909.21H777.275L697.902 1963.86L728.22 2052.28L648.846 1997.63L569.473 2052.28L599.791 1963.86L520.418 1909.21H618.529L648.846 1820.78Z"
+              fill="currentColor"
+            />
+            <path
+              d="M887.691 1339.3L927.467 1453.34H1056.18L952.049 1523.82L991.825 1637.86L887.691 1567.38L783.558 1637.86L823.334 1523.82L719.2 1453.34H847.916L887.691 1339.3Z"
+              fill="currentColor"
+            />
+            <path
+              d="M1032.73 724.53L1084.21 884.622H1250.77L1116.02 983.565L1167.49 1143.66L1032.73 1044.71L897.982 1143.66L949.453 983.565L814.701 884.622H981.264L1032.73 724.53Z"
+              fill="currentColor"
+            />
+            <path
+              d="M1057.28 0L1116.47 184.112H1308.02L1153.05 297.9L1212.25 482.013L1057.28 368.225L902.306 482.013L961.499 297.9L806.529 184.112H998.083L1057.28 0Z"
+              fill="currentColor"
+            />
+          </svg>
+
+          <span class="wordmark-end" aria-hidden="true">KI</span>
+        </div>
+        <span class="venture mono-accent">{COPY.ventureLabel[locale]}</span>
+      </div>
+
       <p class="testimonial-label mono-accent">{COPY.testimonialLabel[locale]}</p>
 
-      <div class="testimonial-stack">
-        {
-          TESTIMONIALS.map((item) => (
-            <a
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="testimonial"
-            >
-              <span class="sr-only">{item.ariaLabel}</span>
-              <figure class="quote">
-                <svg
-                  aria-hidden="true"
-                  class="corner corner-start"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M1 20V1H20" />
-                </svg>
+      <a
+        href={TESTIMONIAL.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="testimonial"
+      >
+        <span class="sr-only">{TESTIMONIAL.ariaLabel}</span>
+        <figure class="quote">
+          <svg
+            aria-hidden="true"
+            class="corner corner-start"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M1 20V1H20" />
+          </svg>
 
-                <svg
-                  aria-hidden="true"
-                  class="corner corner-end"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M19 0V19H0" />
-                </svg>
+          <svg
+            aria-hidden="true"
+            class="corner corner-end"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M19 0V19H0" />
+          </svg>
 
-                {"logo" in item && item.logo && (
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    src={item.logo.src}
-                    alt={item.logo.alt}
-                    width={item.logo.width}
-                    height={item.logo.height}
-                    class="customer-logo"
-                  />
-                )}
+          <img
+            loading="lazy"
+            decoding="async"
+            src={TESTIMONIAL.logo.src}
+            alt={TESTIMONIAL.logo.alt}
+            width={TESTIMONIAL.logo.width}
+            height={TESTIMONIAL.logo.height}
+            class="customer-logo"
+          />
 
-                <blockquote class="quote-text">
-                  <span class="quote-mark" aria-hidden="true">{locale === "de" ? "„" : "“"}</span>
-                  <strong>{item.lead[locale]}</strong> {item.body[locale]}
-                  <span class="quote-mark" aria-hidden="true">{locale === "de" ? "“" : "”"}</span>
-                </blockquote>
+          <blockquote class="quote-text">
+            <span class="quote-mark" aria-hidden="true">{locale === "de" ? "„" : "“"}</span>
+            <strong>{TESTIMONIAL.lead[locale]}</strong> {TESTIMONIAL.body[locale]}
+            <span class="quote-mark" aria-hidden="true">{locale === "de" ? "“" : "”"}</span>
+          </blockquote>
 
-                <figcaption class="attribution">
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    src={item.portrait.src}
-                    alt={item.portrait.alt}
-                    width={item.portrait.width}
-                    height={item.portrait.height}
-                    class="customer-portrait"
-                  />
-                  <div class="customer-details">
-                    <p class="customer-name">{item.name}</p>
-                    <p class="customer-role">{item.role[locale]}</p>
-                  </div>
-                </figcaption>
-              </figure>
-            </a>
-          ))
-        }
+          <figcaption class="attribution">
+            <img
+              loading="lazy"
+              decoding="async"
+              src={TESTIMONIAL.portrait.src}
+              alt={TESTIMONIAL.portrait.alt}
+              width={TESTIMONIAL.portrait.width}
+              height={TESTIMONIAL.portrait.height}
+              class="customer-portrait"
+            />
+            <div class="customer-details">
+              <p class="customer-name">{TESTIMONIAL.name}</p>
+              <p class="customer-role">{TESTIMONIAL.role[locale]}</p>
+            </div>
+          </figcaption>
+        </figure>
+      </a>
+
+      <div class="callout-actions">
+        <a
+          href={SICHER_KI_BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="consultation"
+        >
+          {COPY.bookConsultation[locale]}
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10" /></svg>
+        </a>
+
+        <a
+          href={SICHER_KI_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="visit"
+        >
+          {COPY.visitPage[locale]}
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10" /></svg>
+        </a>
       </div>
     </div>
   </div>
@@ -290,7 +245,7 @@ const TESTIMONIALS = [
 
 <style>
   .callout {
-    margin: 4rem auto 0;
+    margin: 3rem auto 0;
     width: 100%;
     max-width: 980px;
     border: 1px solid var(--border-strong);
@@ -312,101 +267,17 @@ const TESTIMONIALS = [
 
   .team-header {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    align-items: center;
     padding: 1.5rem;
     border-bottom: 1px solid var(--border-subtle);
     background: var(--bg);
   }
 
-  .brand {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem 0.75rem;
-  }
-
-  .wordmark {
-    display: inline-flex;
-    align-items: center;
-    font-size: 1.05rem;
-    line-height: 1;
-    color: #001489;
-  }
-
-  .wordmark-text,
-  .wordmark-end {
-    font-family: Arial, sans-serif;
-    font-weight: 900;
-  }
-
-  .wordmark-end {
-    transform: translateX(-2px);
-  }
-
-  .wordmark-stars {
-    height: 32px;
-    width: 18px;
-    transform: translateX(-2px);
-    overflow: visible;
-  }
-
   .callout-title {
     font-size: var(--text-h2);
     font-weight: 650;
-    line-height: 1.18;
+    line-height: 1.15;
     letter-spacing: var(--tracking-heading);
-  }
-
-  .callout-lead {
-    color: var(--fg-muted);
-    font-size: var(--text-base);
-    line-height: var(--leading-body);
-    max-width: 52ch;
-  }
-
-  .callout-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    margin-top: 0.25rem;
-  }
-
-  .callout-actions a {
-    display: inline-flex;
-    min-block-size: 46px;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.55rem 1rem;
-    font-size: var(--text-sm);
-    font-weight: 500;
-    line-height: 1.3;
-    text-decoration: none;
-  }
-
-  .callout-actions svg {
-    flex-shrink: 0;
-  }
-
-  .consultation {
-    border: 1px solid transparent;
-    background: #001489;
-    color: var(--bg);
-  }
-
-  .consultation:active {
-    background: #00106f;
-  }
-
-  .visit {
-    border: 1px solid var(--border-strong);
-    background: var(--bg);
-    color: var(--fg);
-  }
-
-  .visit:active {
-    background: var(--surface-code);
   }
 
   .portraits {
@@ -453,35 +324,53 @@ const TESTIMONIALS = [
     background: var(--surface-subtle);
   }
 
-  .testimonial-stack {
-    display: grid;
-    gap: 1rem;
-    margin-top: 0.9rem;
+  .brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.75rem;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1.05rem;
+    line-height: 1;
+    color: #001489;
+  }
+
+  .wordmark-text,
+  .wordmark-end {
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+  }
+
+  .wordmark-end {
+    transform: translateX(-2px);
+  }
+
+  .wordmark-stars {
+    height: 32px;
+    width: 18px;
+    transform: translateX(-2px);
+    overflow: visible;
+  }
+
+  .callout .testimonial-label {
+    margin-top: 1.15rem;
   }
 
   .testimonial {
     display: block;
     width: 100%;
+    margin-top: 0.65rem;
     border: 1px solid var(--border-subtle);
     text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .testimonial:active {
     border-color: #001489;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .consultation:hover {
-      background: #00106f;
-    }
-
-    .visit:hover {
-      background: var(--surface-code);
-    }
-
-    .testimonial:hover {
-      border-color: #001489;
-    }
   }
 
   .quote {
@@ -565,6 +454,65 @@ const TESTIMONIALS = [
     color: var(--fg-muted);
   }
 
+  .callout-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+  }
+
+  .callout-actions a {
+    display: inline-flex;
+    min-block-size: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .callout-actions svg {
+    flex-shrink: 0;
+  }
+
+  .consultation {
+    border: 1px solid transparent;
+    background: #001489;
+    color: var(--bg);
+  }
+
+  .consultation:active {
+    background: #00106f;
+  }
+
+  .visit {
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--fg);
+  }
+
+  .visit:active {
+    background: var(--surface-code);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .consultation:hover {
+      background: #00106f;
+    }
+
+    .visit:hover {
+      background: var(--surface-code);
+    }
+
+    .testimonial:hover {
+      border-color: #001489;
+    }
+  }
+
   .testimonial:focus-visible,
   .consultation:focus-visible,
   .visit:focus-visible {
@@ -588,7 +536,7 @@ const TESTIMONIALS = [
 
   @media (min-width: 820px) {
     .callout-grid {
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .team {
@@ -598,7 +546,7 @@ const TESTIMONIALS = [
 
     .customer {
       border-top: 0;
-      justify-content: center;
+      justify-content: space-between;
     }
   }
 </style>
