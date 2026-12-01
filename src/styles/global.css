@@ -317,6 +317,7 @@ hr {
   border: 0;
   padding: 0;
   margin: 0;
+  /* biome-ignore lint/complexity/noImportantStyles: Keep screen-reader-only content out of layout despite component styles. */
   position: absolute !important;
   height: 1px;
   width: 1px;
@@ -330,9 +331,13 @@ hr {
   *,
   *::before,
   *::after {
+    /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override component animations. */
     animation-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override repeated animations. */
     animation-iteration-count: 1 !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override component transitions. */
     transition-duration: 0.01ms !important;
+    /* biome-ignore lint/complexity/noImportantStyles: Reduced-motion preferences must override smooth scrolling. */
     scroll-behavior: auto !important;
   }
 }
