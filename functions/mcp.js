@@ -8,16 +8,20 @@ const HEADERS = {
 const PROFILE = {
   name: "Constantin Luckenbach",
   description:
-    "Systems engineer building products across AI, data, hardware, and the real world.",
+    "Principal systems & AI engineer and co-founder of Sicher KI. Helps founders, technical leaders, and digital agencies scope, architect, and ship consequential AI and software systems.",
   highlights: [
-    "Delivered 120% first-year ROI on an invoice automation system",
-    "Reduced data-entry errors by 78%",
-    "Built nationwide property data pipelines, interactive 3D systems, and production voice AI",
+    "Reduced 3D Gaussian Splatting training time by 20x for Vertex GmbH",
+    "Cut manually reviewed invoices by 52% for VisualRetail Group",
+    "Built live voice AI, multi-tenant retrieval, cloud infrastructure, and legacy-system bridges for automotive dealerships (LISA)",
+    "Co-founder of Sicher KI and co-creator of WIELAND-1",
   ],
   links: {
     website: "https://luckenbach.io/",
     work: "https://luckenbach.io/work",
     writing: "https://luckenbach.io/writing",
+    sicher_ki: "https://sicher-ki.de/",
+    luckenbach_parzer: "https://luckenbachparzer.com/",
+    wieland_manifesto: "https://luckenbachparzer.com/wieland-manifesto",
     calendar: "https://cal.com/luckenbach/quick-chat",
     github: "https://github.com/luckenco",
     linkedin: "https://linkedin.com/in/luckenco",
@@ -26,19 +30,29 @@ const PROFILE = {
 
 const WORK = [
   {
-    name: "Property Data Pipeline",
+    name: "LISA",
     result:
-      "Turned nationwide listing data from Switzerland's three largest property platforms into one clean, usable dataset.",
+      "Built live German voice reception, multi-tenant retrieval, document ingestion, cloud infrastructure, and zero-trust bridges to legacy dealership software.",
+  },
+  {
+    name: "Vertex GmbH",
+    result:
+      "Cut 3D Gaussian Splatting training time 20x, built an instant 3D print quoting and containerized slicing backend, and delivered an AI-assisted event system.",
+  },
+  {
+    name: "VisualRetail Group",
+    result:
+      "Automated invoice processing inside Email and SharePoint, cutting manually reviewed documents by 52%.",
   },
   {
     name: "shapeID",
     result:
-      "Connected scanner hardware to a mobile app that turns captures into private, interactive 3D models.",
+      "Reverse-engineered a multi-camera 3D scanner workflow and built capture, GPU reconstruction, and backend infrastructure for private interactive 3D models.",
   },
   {
-    name: "LISA",
+    name: "WIELAND-1",
     result:
-      "Built live-call, knowledge-ingestion, AWS infrastructure, and legacy-software integration systems for automotive dealership pilots.",
+      "Mobile-first coding agent environment built with Philipp Parzer for security-conscious teams (https://luckenbachparzer.com/wieland-manifesto).",
   },
 ];
 

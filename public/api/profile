@@ -1,15 +1,19 @@
 {
   "name": "Constantin Luckenbach",
-  "description": "Systems engineer building products across AI, data, hardware, and the real world.",
+  "description": "Principal systems & AI engineer and co-founder of Sicher KI. Helps founders, technical leaders, and digital agencies scope, architect, and ship consequential AI and software systems.",
   "highlights": [
-    "Delivered 120% first-year ROI on an invoice automation system",
-    "Reduced data-entry errors by 78%",
-    "Built nationwide property data pipelines, interactive 3D systems, and production voice AI"
+    "Reduced 3D Gaussian Splatting training time by 20x for Vertex GmbH",
+    "Cut manually reviewed invoices by 52% for VisualRetail Group",
+    "Built live voice AI, multi-tenant retrieval, cloud infrastructure, and legacy-system bridges for automotive dealerships (LISA)",
+    "Co-founder of Sicher KI and co-creator of WIELAND-1"
   ],
   "links": {
     "website": "https://luckenbach.io/",
     "work": "https://luckenbach.io/work",
     "writing": "https://luckenbach.io/writing",
+    "sicher_ki": "https://sicher-ki.de/",
+    "luckenbach_parzer": "https://luckenbachparzer.com/",
+    "wieland_manifesto": "https://luckenbachparzer.com/wieland-manifesto",
     "calendar": "https://cal.com/luckenbach/quick-chat",
     "github": "https://github.com/luckenco",
     "linkedin": "https://linkedin.com/in/luckenco"
