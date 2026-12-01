@@ -85,7 +85,7 @@ export const clientSystems: WorkCardItem[] = [
     id: "sales-to-crm-ai-agent",
     title: "Sales Notes to CRM",
     category: "AI Extraction & Evaluation",
-    outcome: "93.2% combined benchmark pass rate · ~3s per extraction",
+    outcome: "93.2% combined benchmark pass rate, about 3s per extraction",
     description:
       "I built a pipeline that turns free-form sales notes into structured CRM records, with automated tests to compare models and check whether the extracted records were complete.",
   },
