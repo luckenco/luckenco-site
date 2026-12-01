@@ -17,8 +17,10 @@ const PROFILE = {
   ],
   links: {
     website: "https://luckenbach.io/",
+    fractional_head_of_ai: "https://luckenbach.io/fractional-head-of-ai",
     work: "https://luckenbach.io/work",
     writing: "https://luckenbach.io/writing",
+    llms_txt: "https://luckenbach.io/llms.txt",
     sicher_ki: "https://sicher-ki.de/",
     luckenbach_parzer: "https://luckenbachparzer.com/",
     wieland_manifesto: "https://luckenbachparzer.com/wieland-manifesto",

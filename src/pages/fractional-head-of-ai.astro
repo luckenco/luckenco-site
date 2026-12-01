@@ -1,0 +1,430 @@
+---
+import { fractionalFaq } from "../data/faq";
+import BaseLayout from "../layouts/base-layout.astro";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  fractionalServiceSchema,
+} from "../lib/seo/schema";
+
+const facts = [
+  { label: "Entry", value: "Scoped 40-hour starting block." },
+  {
+    label: "Ongoing",
+    value: "Monthly retainer when ongoing leadership makes sense.",
+  },
+  {
+    label: "Ownership",
+    value: "Roadmap, architecture, build-vs-buy, talent evaluation, and code.",
+  },
+  {
+    label: "Format",
+    value: "Remote internationally; on-site available across Europe.",
+  },
+  { label: "First step", value: "Free introductory conversation." },
+] as const;
+
+const responsibilities = [
+  {
+    title: "Technical Roadmap & Priorities",
+    text: "Separate high-leverage AI opportunities from expensive distractions, define measurable evaluation criteria, and sequence what to ship first.",
+  },
+  {
+    title: "Architecture & Data Boundaries",
+    text: "Design how models connect to your operational data, legacy systems, and permissions—engineering access control, privacy, and reliability into code rather than prompts.",
+  },
+  {
+    title: "Build vs. Buy & Hosting",
+    text: "Weigh SaaS tools, custom implementations, European cloud, and local on-premises deployment against total operating cost, data control, and vendor lock-in.",
+  },
+  {
+    title: "Hiring & Engineering Assessment",
+    text: "Help identify strong internal operators, evaluate external vendors, and review technical candidates or agency proposals before you commit budget.",
+  },
+  {
+    title: "Client & Scoping Meetings",
+    text: "Join high-stakes customer, board, or partner meetings—especially for founders and digital agencies scoping complex AI or systems engagements.",
+  },
+  {
+    title: "Hands-On Production Delivery",
+    text: "I stay in the code. Where critical subsystems need to be built, unblocked, or hardened for production, I ship alongside your team and hand over cleanly.",
+  },
+] as const;
+
+const steps = [
+  {
+    index: "01",
+    title: "Introductory Call",
+    text: "A free 30-minute conversation to understand your goals, systems, and constraints—and confirm whether a fractional role is the right fit.",
+  },
+  {
+    index: "02",
+    title: "40-Hour Scoped Block",
+    text: "We align on architecture, highest-leverage use cases, build-vs-buy decisions, and an initial production milestone or technical unblock.",
+  },
+  {
+    index: "03",
+    title: "Monthly Retainer & Clean Handover",
+    text: "Continue monthly as needed while building internal capability. Documentation, repositories, and operations stay with your team so you are never locked in.",
+  },
+] as const;
+
+const jsonLd = [
+  fractionalServiceSchema(),
+  faqSchema("/fractional-head-of-ai", fractionalFaq),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Fractional Head of AI", path: "/fractional-head-of-ai" },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Fractional Head of AI | Constantin Luckenbach"
+  description="Part-time AI leadership and hands-on systems engineering for founders, CTOs, and digital agencies: roadmap, architecture, build-vs-buy, talent evaluation, and production delivery."
+  markdownAlternate="/fractional-head-of-ai.md"
+  jsonLd={jsonLd}
+>
+  <article class="offer-shell">
+    <header class="masthead">
+      <a href="/">Constantin Luckenbach</a>
+      <nav aria-label="Site navigation">
+        <a href="/#sicher-ki">sicher ki</a>
+        <a href="/work">work</a>
+        <a href="/writing">writing</a>
+      </nav>
+    </header>
+
+    <header class="offer-hero">
+      <p class="kicker mono-accent">Fractional Leadership · Principal Engineering</p>
+      <h1>Fractional Head of AI</h1>
+      <p class="lead">
+        Part-time AI leadership for founders, CTOs, and digital agencies who need
+        someone to own roadmap, architecture, build-vs-buy, and production
+        execution—without hiring a full-time executive too early.
+      </p>
+      <div class="hero-actions">
+        <a
+          class="cta-primary"
+          href="https://cal.com/luckenbach/quick-chat"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Book an introductory call ↗
+        </a>
+        <a class="cta-secondary" href="mailto:c@luckenbach.io">c@luckenbach.io</a>
+      </div>
+    </header>
+
+    <section class="facts" aria-label="Engagement summary">
+      <dl class="facts-grid">
+        {
+          facts.map((fact) => (
+            <div class="fact-item">
+              <dt class="mono-accent">{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="section" aria-labelledby="when-it-fits">
+      <h2 id="when-it-fits">When a Fractional Head of AI makes sense</h2>
+      <div class="prose">
+        <p>
+          This model fits when AI is becoming consequential to your product,
+          operations, or client delivery—and you need senior technical ownership
+          without waiting months to recruit a full-time leader.
+        </p>
+        <p>
+          It is overkill for a single isolated question. If you want a focused
+          company-wide assessment or an end-to-end two-founder delivery team, we
+          handle that through{" "}
+          <a href="https://sicher-ki.de/fractional-head-of-ai" target="_blank" rel="noopener noreferrer">
+            Sicher KI
+          </a>
+          . If you already know the exact system you want built, see{" "}
+          <a href="/work">selected production work</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="what-i-own">
+      <h2 id="what-i-own">What I take ownership of</h2>
+      <ul class="card-grid">
+        {
+          responsibilities.map((item) => (
+            <li class="card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="how-it-starts">
+      <h2 id="how-it-starts">How we start</h2>
+      <ol class="steps-grid">
+        {
+          steps.map((step) => (
+            <li class="step-card">
+              <p class="mono-accent step-index">{step.index}</p>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <dl class="faq-list">
+        {
+          fractionalFaq.map((entry) => (
+            <div class="faq-item" id={entry.id}>
+              <dt>{entry.question}</dt>
+              <dd>{entry.answer}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .offer-shell {
+    width: min(100%, 980px);
+  }
+
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.25rem 0 1.25rem;
+    border-bottom: 1px solid #e4e4e7;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  .masthead a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    border: 0;
+  }
+
+  .masthead a:hover {
+    text-decoration: underline;
+  }
+
+  .masthead nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .offer-hero {
+    padding: 3rem 0 2rem;
+    max-width: 44rem;
+  }
+
+  .kicker {
+    margin: 0 0 0.85rem;
+    font-size: 0.84rem;
+    color: var(--fg-muted);
+  }
+
+  h1 {
+    font-size: clamp(2.15rem, 1.5rem + 2.2vw, 3.2rem);
+    margin: 0 0 1.15rem;
+  }
+
+  .lead {
+    font-size: 1.08rem;
+    line-height: 1.68;
+    color: var(--fg-muted);
+    margin: 0 0 1.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.25rem;
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 46px;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+  }
+
+  .cta-primary:hover {
+    border-width: 1px;
+    background: #27272a;
+  }
+
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--fg-muted);
+    border-bottom: 1px solid #d4d4d8;
+  }
+
+  .cta-secondary:hover {
+    color: var(--fg);
+    border-bottom-color: var(--fg);
+    border-bottom-width: 1px;
+  }
+
+  .facts {
+    border-top: 1px solid #e4e4e7;
+    border-bottom: 1px solid #e4e4e7;
+    padding: 1.5rem 0;
+  }
+
+  .facts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  .fact-item dt {
+    font-size: 0.78rem;
+    color: var(--fg-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  .fact-item dd {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--fg);
+  }
+
+  .section {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e4e4e7;
+  }
+
+  .section:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .section h2 {
+    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem);
+    margin: 0 0 1.25rem;
+  }
+
+  .prose p {
+    color: var(--fg-muted);
+    font-size: 0.98rem;
+    line-height: 1.72;
+  }
+
+  .card-grid,
+  .steps-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card,
+  .step-card {
+    border: 1px solid #e4e4e7;
+    padding: 1.25rem;
+    background: #fff;
+  }
+
+  .step-card {
+    background: #fafafa;
+  }
+
+  .step-index {
+    margin: 0 0 0.5rem;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+  }
+
+  .card h3,
+  .step-card h3 {
+    font-size: 1.08rem;
+    margin: 0 0 0.5rem;
+  }
+
+  .card p,
+  .step-card p {
+    margin: 0;
+    font-size: 0.93rem;
+    line-height: 1.64;
+    color: var(--fg-muted);
+  }
+
+  .faq-list {
+    margin: 0;
+    border-top: 1px solid #e4e4e7;
+  }
+
+  .faq-item {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #e4e4e7;
+  }
+
+  .faq-item dt {
+    font-size: 1.04rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.45rem;
+  }
+
+  .faq-item dd {
+    margin: 0;
+    max-width: 66ch;
+    font-size: 0.95rem;
+    line-height: 1.66;
+    color: var(--fg-muted);
+  }
+
+  @media (max-width: 767px) {
+    .masthead {
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      font-size: 0.78rem;
+    }
+
+    .masthead nav {
+      gap: 1rem;
+    }
+
+    .card-grid,
+    .steps-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

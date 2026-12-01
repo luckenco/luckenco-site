@@ -1,18 +1,52 @@
 ---
 import "../styles/global.css";
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ALT,
+  SITE_NAME,
+} from "../consts";
+import { SITE_URL, type Schema, siteSchema } from "../lib/seo/schema";
+import JsonLd from "./json-ld.astro";
 
 interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  noindex?: boolean;
+  markdownAlternate?: string;
+  jsonLd?: Schema | readonly Schema[];
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? SITE_URL);
 
-const { title, description, image = "/brand/linkedin-avatar.png" } = Astro.props;
-const socialImageURL = new URL(image, Astro.site ?? Astro.url);
+const {
+  title,
+  description,
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = DEFAULT_OG_IMAGE_ALT,
+  imageWidth = 1200,
+  imageHeight = 630,
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+  noindex = false,
+  markdownAlternate,
+  jsonLd,
+} = Astro.props;
 
+const socialImageURL = new URL(image, Astro.site ?? SITE_URL);
 const isProduction = Astro.site?.origin === Astro.url.origin;
+const extraSchemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : [];
 ---
 
 <!-- Global -->
@@ -30,36 +64,69 @@ const isProduction = Astro.site?.origin === Astro.url.origin;
 <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
 
 <link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+
+<!-- Feeds & Agent Discovery -->
+{
+  !noindex && (
+    <>
+      <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} — Writing`} href={`${SITE_URL}/rss.xml`} />
+      <link rel="describedby" type="text/plain" href={`${SITE_URL}/llms.txt`} />
+      <link rel="ai-catalog" type="application/ai-catalog+json" href={`${SITE_URL}/.well-known/ai-catalog.json`} />
+      <link rel="api-catalog" href={`${SITE_URL}/.well-known/api-catalog`} />
+      <link rel="service-desc" type="application/openapi+json" href={`${SITE_URL}/openapi.json`} />
+    </>
+  )
+}
+{
+  !noindex && markdownAlternate && (
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href={new URL(markdownAlternate, SITE_URL).href}
+    />
+  )
+}
 
 <title>{title}</title>
 <meta name="title" content={title} />
 <meta name="description" content={description} />
-<meta name="author" content="Constantin Luckenbach" />
+<meta name="author" content={SITE_NAME} />
 
-<!-- OG related -->
-<meta property="og:type" content="website" />
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={socialImageURL} />
-
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={canonicalURL} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={socialImageURL} />
-
-<meta property="og:site_name" content="Constantin Luckenbach" />
+<meta property="og:image:width" content={String(imageWidth)} />
+<meta property="og:image:height" content={String(imageHeight)} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content="en_US" />
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
-<!-- Fathom Analytics -->
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalURL} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImageURL} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<!-- Structured Data -->
+{!noindex && <JsonLd data={siteSchema()} />}
+{!noindex && extraSchemas.map((schema) => <JsonLd data={schema} />)}
+
+<!-- Analytics -->
 {
-    isProduction && (
-        <script
-            is:inline
-            src="https://luckenco.com/luckenco-um-insights.js"
-            data-website-id="93329f15-472c-4ca2-92fc-fb06386f3818"
-            defer
-        />
-    )
+  isProduction && (
+    <script
+      is:inline
+      src="https://luckenco.com/luckenco-um-insights.js"
+      data-website-id="93329f15-472c-4ca2-92fc-fb06386f3818"
+      defer
+    />
+  )
 }

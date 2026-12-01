@@ -1,0 +1,11 @@
+---
+import { type Schema, serializeSchema } from "../lib/seo/schema";
+
+interface Props {
+  data: Schema | readonly Schema[];
+}
+
+const { data } = Astro.props;
+---
+
+<script type="application/ld+json" set:html={serializeSchema(data)} />

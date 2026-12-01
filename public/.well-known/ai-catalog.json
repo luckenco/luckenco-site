@@ -1,0 +1,95 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Constantin Luckenbach",
+    "identifier": "luckenbach.io",
+    "documentationUrl": "https://luckenbach.io/api-docs.md",
+    "logoUrl": "https://luckenbach.io/brand/linkedin-avatar.png"
+  },
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:luckenbach.io:docs:llms-txt",
+      "type": "text/plain",
+      "url": "https://luckenbach.io/llms.txt",
+      "displayName": "llms.txt",
+      "description": "Curated overview of Constantin Luckenbach's positioning, ventures, selected production systems, writing, and citation guidance.",
+      "trustManifest": {
+        "identity": "urn:air:luckenbach.io:docs:llms-txt",
+        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:luckenbach.io:api:profile",
+      "type": "application/json",
+      "url": "https://luckenbach.io/api/profile",
+      "displayName": "Public Profile API",
+      "description": "Read-only JSON profile with verified highlights and canonical links.",
+      "trustManifest": {
+        "identity": "urn:air:luckenbach.io:api:profile",
+        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:luckenbach.io:api:openapi",
+      "type": "application/openapi+json",
+      "url": "https://luckenbach.io/openapi.json",
+      "displayName": "OpenAPI 3.1",
+      "description": "Machine-readable schema for read-only public endpoints.",
+      "trustManifest": {
+        "identity": "urn:air:luckenbach.io:api:openapi",
+        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:luckenbach.io:api:api-catalog",
+      "type": "application/linkset+json",
+      "url": "https://luckenbach.io/.well-known/api-catalog",
+      "displayName": "API Catalog",
+      "description": "RFC 9727 linkset of public read-only API endpoints.",
+      "trustManifest": {
+        "identity": "urn:air:luckenbach.io:api:api-catalog",
+        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:luckenbach.io:mcp:server-card",
+      "type": "application/json",
+      "url": "https://luckenbach.io/.well-known/mcp/server-card.json",
+      "displayName": "MCP Server Card",
+      "description": "Read-only Streamable HTTP MCP server at https://luckenbach.io/mcp.",
+      "trustManifest": {
+        "identity": "urn:air:luckenbach.io:mcp:server-card",
+        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:luckenbach.io:skill:index",
+      "type": "application/json",
+      "url": "https://luckenbach.io/.well-known/agent-skills/index.json",
+      "displayName": "Agent Skills Index",
+      "description": "Index and SHA-256 digest of Constantin Luckenbach's public agent skill.",
+      "trustManifest": {
+        "identity": "urn:air:luckenbach.io:skill:index",
+        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+      }
+    },
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:luckenbach.io:docs:auth",
+      "type": "text/markdown",
+      "url": "https://luckenbach.io/auth.md",
+      "displayName": "Access & Authentication Guidance",
+      "description": "Public read-only access policy; no credentials or API keys required.",
+      "trustManifest": {
+        "identity": "urn:air:luckenbach.io:docs:auth",
+        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+      }
+    }
+  ]
+}
