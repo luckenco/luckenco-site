@@ -289,22 +289,6 @@ hr {
   border-top: 1px solid #d8d8d8;
 }
 
-.skip-link {
-  position: absolute;
-  left: 0.75rem;
-  top: 0.5rem;
-  z-index: 1000;
-  padding: 0.5rem 0.75rem;
-  background: #fff;
-  border: 1px solid var(--border);
-  transform: translateY(-200%);
-  transition: transform 0.2s ease;
-}
-
-.skip-link:focus-visible {
-  transform: translateY(0);
-}
-
 .social-links a {
   display: inline-flex;
   align-items: center;
