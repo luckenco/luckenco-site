@@ -20,26 +20,26 @@ const { entries } = Astro.props;
 <style>
   dl {
     margin: 0;
-    border-top: 1px solid #e4e4e7;
+    border-top: 1px solid var(--border-subtle);
   }
 
   div {
     padding: 1.15rem 0;
-    border-bottom: 1px solid #e4e4e7;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
   dt {
-    font-size: 1.02rem;
+    font-size: var(--text-base);
     font-weight: 600;
-    line-height: 1.4;
+    line-height: var(--leading-snug);
     margin-bottom: 0.4rem;
   }
 
   dd {
     margin: 0;
-    max-width: 66ch;
-    font-size: 0.94rem;
-    line-height: 1.65;
+    max-width: var(--measure-prose);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
     color: var(--fg-muted);
   }
 </style>

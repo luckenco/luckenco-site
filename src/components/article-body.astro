@@ -5,8 +5,8 @@
 <style>
   .content {
     width: 100%;
-    font-size: var(--font-size-body-lg);
-    line-height: 1.8;
+    font-size: var(--text-lg);
+    line-height: var(--leading-prose);
   }
 
   .content :global(h1),
@@ -15,9 +15,9 @@
   .content :global(h4),
   .content :global(h5),
   .content :global(h6) {
-    margin: 2.75rem 0 1rem;
-    line-height: 1.18;
-    letter-spacing: -0.03em;
+    margin: 2.5rem 0 0.9rem;
+    line-height: 1.2;
+    letter-spacing: var(--tracking-heading);
     font-family: var(--font-sans);
   }
 
@@ -34,7 +34,6 @@
 
   .content :global(blockquote) {
     margin: 2rem 0;
-    font-size: 1.04em;
   }
 
   .content :global(pre),
@@ -45,39 +44,24 @@
   }
 
   .content :global(h1) {
-    font-size: clamp(1.65rem, 2vw, 2rem);
+    font-size: var(--text-h2);
   }
 
   .content :global(h2) {
-    font-size: clamp(1.35rem, 1.4vw + 1rem, 1.8rem);
+    font-size: var(--text-h3);
   }
 
   .content :global(h3) {
-    font-size: clamp(1.18rem, 1vw + 1rem, 1.4rem);
+    font-size: var(--text-card-title);
   }
 
   .content :global(li) {
     margin-bottom: 0.55rem;
-    line-height: 1.75;
+    line-height: var(--leading-body);
   }
 
   .content :global(code),
   .content :global(pre) {
     font-family: var(--font-mono);
-  }
-
-  .content :global(pre) {
-    box-sizing: border-box;
-    overflow-x: auto;
-  }
-
-  @media (max-width: 480px) {
-    .content :global(h1) {
-      font-size: 1.45rem;
-    }
-
-    .content :global(h2) {
-      font-size: 1.25rem;
-    }
   }
 </style>

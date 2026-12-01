@@ -1,117 +1,35 @@
 ---
 import type { WorkCardItem } from "../data/work";
+import WorkCard from "./work-card.astro";
 
 interface Props {
   project: WorkCardItem;
   number?: number;
-  featured?: boolean;
+  showImage?: boolean;
+  heading?: "h3" | "h4";
 }
 
-const { project, number, featured = false } = Astro.props;
+const { project, number, showImage = false, heading = "h3" } = Astro.props;
 const selected = number !== undefined;
 ---
 
-<li class:list={["project", { selected, featured }]}>
-  <article>
-    {(selected || project.category) && (
-      <div class="meta">
-        {selected && <span class="mono-accent">{String(number).padStart(2, "0")}</span>}
-        {project.category && <span>{project.category}</span>}
-      </div>
-    )}
-    <h3>{project.title}</h3>
-    {selected && project.outcome && <p class="outcome">{project.outcome}</p>}
-    <p class="description">{project.description}</p>
-    {project.href && project.linkLabel && (
-      <a class="text-link" href={project.href} target="_blank" rel="noopener noreferrer">
-        {project.linkLabel}
-      </a>
-    )}
-  </article>
+<li class="project">
+  <WorkCard
+    {...project}
+    id={undefined}
+    index={number}
+    showOutcome={selected}
+    showImage={showImage}
+    heading={heading}
+  />
 </li>
 
 <style>
   .project {
-    border: 1px solid #e4e4e7;
-    padding: 1.15rem 1.25rem;
-  }
-
-  .selected {
-    padding: 1.25rem;
-  }
-
-  .featured {
-    grid-column: 1 / -1;
-  }
-
-  article {
     display: flex;
-    flex-direction: column;
-    block-size: 100%;
   }
 
-  .meta {
-    margin-bottom: 0.45rem;
-    font-size: 0.78rem;
-    color: var(--fg-muted);
-  }
-
-  .selected .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.75rem;
-    margin-bottom: 0.65rem;
-    font-size: 0.82rem;
-  }
-
-  h3 {
-    font-size: 1.12rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .selected h3 {
-    font-size: clamp(1.18rem, 1rem + 0.5vw, 1.4rem);
-    margin-bottom: 0.45rem;
-  }
-
-  .outcome {
-    margin: 0 0 0.65rem;
-    font-size: 0.92rem;
-    font-weight: 600;
-    line-height: 1.45;
-  }
-
-  .description {
-    margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.62;
-    color: var(--fg-muted);
-  }
-
-  .selected .description {
-    max-width: 62ch;
-    font-size: 0.95rem;
-    line-height: 1.66;
-  }
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    margin-block-start: auto;
-    padding-block-start: 0.85rem;
-    width: fit-content;
-    font-size: 0.9rem;
-    font-weight: 500;
-  }
-
-  .selected a {
-    padding-block-start: 1rem;
-  }
-
-  @media (max-width: 640px) {
-    a {
-      min-block-size: 44px;
-    }
+  .project > :global(.work-card) {
+    width: 100%;
   }
 </style>

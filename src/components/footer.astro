@@ -3,46 +3,47 @@ const today = new Date();
 ---
 
 <footer>
-    <div class="legal-links">
-        <a class="text-link" href="/fractional-head-of-ai">Fractional Head of AI</a>
-        <span class="separator">|</span>
-        <a class="text-link" href="/llms.txt">llms.txt</a>
-        <span class="separator">|</span>
-        <a class="text-link" href="/rss.xml">RSS</a>
-        <span class="separator">|</span>
-        <a class="text-link" href="/impressum">Impressum</a>
-        <span class="separator">|</span>
-        <a class="text-link" href="/datenschutz">Datenschutz</a>
-    </div>
-    <div class="copyright">
-        &copy; {today.getFullYear()} Constantin Luckenbach. All rights reserved.
-    </div>
+  <div class="legal-links">
+    <a class="text-link" href="/fractional-head-of-ai">Fractional Head of AI</a>
+    <span class="separator" aria-hidden="true">|</span>
+    <a class="text-link" href="/llms.txt">llms.txt</a>
+    <span class="separator" aria-hidden="true">|</span>
+    <a class="text-link" href="/rss.xml">RSS</a>
+    <span class="separator" aria-hidden="true">|</span>
+    <a class="text-link" href="/impressum">Impressum</a>
+    <span class="separator" aria-hidden="true">|</span>
+    <a class="text-link" href="/datenschutz">Datenschutz</a>
+  </div>
+  <div class="copyright">
+    &copy; {today.getFullYear()} Constantin Luckenbach. All rights reserved.
+  </div>
 </footer>
+
 <style>
-    footer {
-        padding: 1.75rem 1rem 2.5rem;
-        border-top: 1px solid #e6e6e6;
-        color: var(--fg-muted);
-        text-align: center;
-        font-size: 0.88rem;
-        line-height: 1.55;
-    }
+  footer {
+    padding: 1.75rem 1rem 2.5rem;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--fg-muted);
+    text-align: center;
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+  }
 
-    .legal-links {
-        margin-bottom: 0.45rem;
-    }
+  .legal-links {
+    margin-bottom: 0.45rem;
+  }
 
-    .legal-links a {
-        color: inherit;
-    }
+  .legal-links a {
+    color: inherit;
+  }
 
-    .separator {
-        margin: 0 0.5rem;
-    }
+  .separator {
+    margin: 0 0.5rem;
+  }
 
-    .copyright {
-        max-width: 30rem;
-        margin: 0 auto;
-        text-wrap: pretty;
-    }
+  .copyright {
+    max-width: 30rem;
+    margin: 0 auto;
+    text-wrap: pretty;
+  }
 </style>

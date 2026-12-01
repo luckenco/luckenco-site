@@ -5,14 +5,15 @@ import SocialLinks from "./social-links.astro";
 
 interface Props {
   heading?: "h1" | "h3";
+  socialNavLabel?: string;
 }
 
-const { heading: Heading = "h1" } = Astro.props;
+const { heading: Heading = "h1", socialNavLabel } = Astro.props;
 const ProofHeading = Heading === "h1" ? "h2" : "h4";
 ---
 
 <section class="hero" aria-labelledby="home-title">
-  <p class="hero-kicker">Principal Systems &amp; AI Engineer</p>
+  <p class="hero-kicker mono-accent">Principal Systems &amp; AI Engineer</p>
 
   <div class="hero-copy">
     <Heading class="hero-title" id="home-title">
@@ -43,7 +44,7 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
 
     <div class="hero-contact">
       <CopyEmail />
-      <SocialLinks />
+      <SocialLinks label={socialNavLabel} />
     </div>
   </div>
 </section>
@@ -55,8 +56,6 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
 
   .hero-kicker {
     margin: 0 0 1.25rem;
-    font-size: 0.85rem;
-    color: var(--fg-muted);
   }
 
   .hero-copy {
@@ -74,16 +73,18 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
     grid-area: title;
     max-width: 15ch;
     margin-bottom: 2rem;
-    font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.45rem);
-    font-weight: 650;
+    font-size: var(--text-h1);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
   }
 
   .hero-support {
     grid-area: support;
     align-self: end;
     margin-bottom: 1.5rem;
-    font-size: 1.05rem;
-    line-height: 1.66;
+    font-size: var(--text-lg);
+    line-height: var(--leading-body);
     color: var(--fg-muted);
   }
 
@@ -100,8 +101,8 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
   .hero-proof {
     grid-area: proof;
     margin: 0;
-    font-size: 0.86rem;
-    line-height: 1.65;
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
     color: var(--fg-muted);
   }
 
@@ -112,6 +113,7 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
 
   .proof-stat {
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
     color: var(--fg);
   }
 
@@ -139,7 +141,7 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
     }
 
     .hero-support {
-      font-size: 1rem;
+      font-size: var(--text-base);
     }
   }
 </style>
