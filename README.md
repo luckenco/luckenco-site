@@ -9,6 +9,8 @@ bun install
 bun run dev
 ```
 
+Open `/design` while running `bun run dev` to browse the live component gallery. Astro does not register that route in production builds or previews.
+
 `bun run build` creates the static site. Cloudflare Pages also deploys the handlers in `functions/` for homepage Markdown negotiation and the public MCP endpoint.
 
 ## DNS-AID setup

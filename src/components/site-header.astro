@@ -1,0 +1,60 @@
+---
+interface Props {
+  variant?: "home" | "services";
+}
+
+const { variant = "home" } = Astro.props;
+---
+
+<header class:list={["masthead", { services: variant === "services" }]}>
+  <a class="text-link" href="/">Constantin Luckenbach</a>
+  <nav aria-label="Site navigation">
+    {variant === "services" && <a class="text-link" href="/#sicher-ki">sicher ki</a>}
+    <a class="text-link" href="/work">work</a>
+    <a class="text-link" href="/writing">writing</a>
+  </nav>
+</header>
+
+<style>
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 0.25rem 0 1.25rem;
+    border-bottom: 1px solid #e4e4e7;
+    font-size: 0.9rem;
+  }
+
+  .masthead:not(.services) > a {
+    font-weight: 500;
+  }
+
+  .services {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+
+  nav {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 767px) {
+    .masthead {
+      gap: 0.75rem;
+      padding-bottom: 0.75rem;
+      font-size: 0.78rem;
+    }
+
+    nav {
+      gap: 1rem;
+    }
+  }
+</style>

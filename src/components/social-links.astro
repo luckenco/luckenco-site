@@ -1,0 +1,48 @@
+---
+import SocialGitHub from "./social-github.astro";
+import SocialInstagram from "./social-instagram.astro";
+import SocialLinkedIn from "./social-linkedin.astro";
+import SocialX from "./social-x.astro";
+import SocialYouTube from "./social-youtube.astro";
+---
+
+<nav aria-label="Social links">
+  <ul class="social-links">
+    <SocialGitHub />
+    <SocialLinkedIn />
+    <SocialYouTube />
+    <SocialInstagram />
+    <SocialX />
+  </ul>
+</nav>
+
+<style>
+  .social-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem;
+    margin: 0 0 0 -13px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social-links :global(a) {
+    color: var(--fg-muted);
+  }
+
+  .social-links :global(a:hover) {
+    color: var(--fg);
+  }
+
+  .social-links :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (max-width: 767px) {
+    .social-links {
+      margin-top: 0.75rem;
+    }
+  }
+</style>

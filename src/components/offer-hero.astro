@@ -1,0 +1,59 @@
+---
+import CopyEmail from "./copy-email.astro";
+import PrimaryLink from "./primary-link.astro";
+
+interface Props {
+  heading?: "h1" | "h3";
+}
+
+const { heading: Heading = "h1" } = Astro.props;
+---
+
+<header class="offer-hero">
+  <p class="kicker mono-accent">Fractional Leadership · Principal Engineering</p>
+  <Heading class="hero-title">Fractional Head of AI</Heading>
+  <p class="lead">
+    Part-time AI leadership for founders, CTOs, and digital agencies who need
+    someone to own roadmap, architecture, build-vs-buy, and production
+    execution—without hiring a full-time executive too early.
+  </p>
+  <div class="hero-actions">
+    <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external mono>
+      Book an introductory call
+    </PrimaryLink>
+    <CopyEmail />
+  </div>
+</header>
+
+<style>
+  .offer-hero {
+    padding: 3rem 0 2rem;
+    max-width: 44rem;
+  }
+
+  .kicker {
+    margin: 0 0 0.85rem;
+    font-size: 0.84rem;
+    color: var(--fg-muted);
+  }
+
+  .hero-title {
+    font-size: clamp(2.15rem, 1.5rem + 2.2vw, 3.2rem);
+    font-weight: 700;
+    margin: 0 0 1.15rem;
+  }
+
+  .lead {
+    font-size: 1.08rem;
+    line-height: 1.68;
+    color: var(--fg-muted);
+    margin: 0 0 1.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.25rem;
+  }
+</style>

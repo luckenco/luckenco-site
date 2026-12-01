@@ -1,0 +1,31 @@
+---
+interface Props {
+  id: string;
+  kicker: string;
+}
+
+const { id, kicker } = Astro.props;
+---
+
+<header>
+  <p class="mono-accent">{kicker}</p>
+  <h2 id={id}><slot /></h2>
+</header>
+
+<style>
+  header {
+    max-width: 38rem;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    font-size: 0.84rem;
+    color: var(--fg-muted);
+  }
+
+  h2 {
+    font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem);
+    margin-bottom: 0;
+  }
+</style>
