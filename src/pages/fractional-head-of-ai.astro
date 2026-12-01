@@ -123,7 +123,7 @@ const jsonLd = [
       <ul class="card-grid">
         {
           responsibilities.map((item) => (
-            <Card variant="responsibility" title={item.title} description={item.text} />
+            <Card title={item.title} description={item.text} />
           ))
         }
       </ul>
@@ -134,7 +134,7 @@ const jsonLd = [
       <ol class="steps-grid">
         {
           steps.map((step) => (
-            <Card variant="step" label={step.index} title={step.title} description={step.text} />
+            <Card label={step.index} title={step.title} description={step.text} />
           ))
         }
       </ol>
@@ -155,7 +155,7 @@ const jsonLd = [
   .section {
     margin-top: 3.5rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #e4e4e7;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .section:first-of-type {
@@ -164,14 +164,14 @@ const jsonLd = [
   }
 
   .section h2 {
-    font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem);
+    font-size: var(--text-h2);
     margin: 0 0 1.25rem;
   }
 
   .prose p {
     color: var(--fg-muted);
-    font-size: 0.98rem;
-    line-height: 1.72;
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
   }
 
   .card-grid,

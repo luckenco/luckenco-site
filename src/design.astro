@@ -9,6 +9,7 @@ import FaqList from "./components/faq-list.astro";
 import HomeHero from "./components/home-hero.astro";
 import OfferHero from "./components/offer-hero.astro";
 import PrimaryLink from "./components/primary-link.astro";
+import PrincipleList from "./components/principle-list.astro";
 import ProjectCard from "./components/project-card.astro";
 import SectionHeading from "./components/section-heading.astro";
 import SicherKiCallout from "./components/sicher-ki-callout.astro";
@@ -25,19 +26,46 @@ const sections = [
   { id: "foundations", label: "Foundations" },
   { id: "navigation", label: "Navigation & actions" },
   { id: "headers", label: "Page headers" },
-  { id: "cards", label: "Cards" },
+  { id: "cards", label: "Cards & lists" },
   { id: "facts-and-faq", label: "Facts & FAQ" },
   { id: "callout", label: "Sicher KI" },
   { id: "writing", label: "Writing" },
 ];
 
-const colors = ["--bg", "--fg", "--fg-muted", "--border", "--focus"];
+const colorTokens = [
+  { token: "--bg", role: "Page background" },
+  { token: "--surface-subtle", role: "Subtle panel / code block" },
+  { token: "--surface-code", role: "Inline code / hover fill" },
+  { token: "--border-subtle", role: "Cards & section rules" },
+  { token: "--border-strong", role: "Callout frame & underlines" },
+  { token: "--fg-muted", role: "Secondary text & metadata" },
+  { token: "--fg", role: "Primary ink & actions" },
+];
+
 const workWithImage = clientSystems.find((project) => project.image);
 const writingEntries = [
   { href: "/writing/macos-escape-hatch", title: "macOS escape hatch" },
   {
     href: "/writing/fighting-forward-head-posture",
     title: "Fighting forward head posture",
+  },
+];
+
+const principleExamples = [
+  {
+    title: "I build what I advise",
+    description:
+      "Plain text lists communicate working principles without competing with framed cards.",
+  },
+  {
+    title: "The right tool, not just AI",
+    description:
+      "Shares the card title and 16px body scale while keeping the layout open and borderless.",
+  },
+  {
+    title: "Built so you can replace me",
+    description:
+      "Use a plain list whenever items belong to a continuous statement rather than standalone objects.",
   },
 ];
 ---
@@ -47,7 +75,7 @@ const writingEntries = [
     <header class="intro">
       <p class="mono-accent">Local development · /design</p>
       <h1>Design system</h1>
-      <p>A live reference for the components and styles used on the site.</p>
+      <p>A live reference for the tokens, typography roles, and components used across the site.</p>
       <nav aria-label="Design system sections">
         {sections.map(({ id, label }) => <a class="text-link" href={`#${id}`}>{label}</a>)}
       </nav>
@@ -55,106 +83,252 @@ const writingEntries = [
 
     <section class="group" aria-labelledby="foundations">
       <SectionHeading id="foundations" kicker="01">Foundations</SectionHeading>
-      <ul class="swatches" aria-label="Color tokens">
-        {colors.map((color) => (
-          <li>
-            <span class="swatch" style={`background: var(${color})`} aria-hidden="true"></span>
-            <code>{color}</code>
-          </li>
-        ))}
-      </ul>
-      <div class="prose">
-        <p><strong>Inter</strong> is used for headings and body text.</p>
-        <p class="mono-accent">Berkeley Mono is used for labels and utility text.</p>
-        <p>Body text uses a readable measure. An <a href="/work">inline link</a> stays underlined; a standalone link underlines on hover.</p>
+
+      <div class="subgroup">
+        <h3>Color &amp; surface tokens</h3>
+        <ul class="swatches" aria-label="Color and surface tokens">
+          {colorTokens.map(({ token, role }) => (
+            <li class="swatch-item">
+              <span class="swatch" style={`background: var(${token})`} aria-hidden="true"></span>
+              <code>{token}</code>
+              <span class="swatch-role">{role}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="subgroup">
+        <h3>Typography roles</h3>
+        <p class="usage-note">
+          <strong>Inter</strong> handles headings, body copy, navigation, and CTAs.{" "}
+          <strong>Berkeley Mono</strong> handles kickers, IDs, step numbers, dates, and utility metadata.
+        </p>
+        <dl class="type-specimens">
+          <div class="type-row">
+            <dt class="mono-accent">Display / H1 · --text-h1</dt>
+            <dd class="specimen-h1">Hands-on AI and systems engineering</dd>
+          </div>
+          <div class="type-row">
+            <dt class="mono-accent">Section / H2 · --text-h2</dt>
+            <dd class="specimen-h2">Systems I’ve shipped.</dd>
+          </div>
+          <div class="type-row">
+            <dt class="mono-accent">Card title · --text-card-title (18px)</dt>
+            <dd class="specimen-card-title">Architecture &amp; data boundaries</dd>
+          </div>
+          <div class="type-row">
+            <dt class="mono-accent">Lead / Prose · --text-lg (17–18px)</dt>
+            <dd class="specimen-lead">Long-form paragraphs and hero leads use a comfortable 65ch measure.</dd>
+          </div>
+          <div class="type-row">
+            <dt class="mono-accent">Body / Cards · --text-base (16px)</dt>
+            <dd class="specimen-body">
+              Default body copy starts at 16px. An <a href="/work">inline link</a> keeps a stable underline; a{" "}
+              <a class="text-link" href="/work">standalone text link</a> underlines on hover.
+            </dd>
+          </div>
+          <div class="type-row">
+            <dt class="mono-accent">UI / Links · --text-sm (14px)</dt>
+            <dd class="specimen-sm">Navigation, card actions, footer links, and primary CTAs.</dd>
+          </div>
+          <div class="type-row">
+            <dt class="mono-accent">Meta / Mono · --text-xs (13px)</dt>
+            <dd class="mono-accent">01 · Principal Systems &amp; AI Engineer · 2026-03-01</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
     <section class="group" aria-labelledby="navigation">
       <SectionHeading id="navigation" kicker="02">Navigation &amp; actions</SectionHeading>
       <div class="examples">
-        <SiteHeader />
-        <SiteHeader variant="services" />
-        <div class="row">
-          <a class="text-link page-back-link" href="/">← home</a>
-          <a class="text-link" href="/work">View all projects</a>
-          <PrimaryLink href="/work">View work</PrimaryLink>
-          <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external mono>Book an introductory call</PrimaryLink>
-          <CopyEmail />
+        <div class="example-block">
+          <p class="example-label mono-accent">Masthead · Default (Inter, used on homepage &amp; subpages)</p>
+          <SiteHeader navLabel="Default masthead example" />
         </div>
-        <SocialLinks />
+
+        <div class="example-block">
+          <p class="example-label mono-accent">Masthead · Services (same typography, adds Sicher KI anchor)</p>
+          <SiteHeader variant="services" navLabel="Services masthead example" />
+        </div>
+
+        <div class="example-block">
+          <p class="example-label mono-accent">Actions · Role determines treatment, not page template</p>
+          <div class="action-grid">
+            <div class="action-item">
+              <span class="action-caption mono-accent">Primary CTA</span>
+              <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>Book an introductory call</PrimaryLink>
+            </div>
+            <div class="action-item">
+              <span class="action-caption mono-accent">Internal primary</span>
+              <PrimaryLink href="/work">View work</PrimaryLink>
+            </div>
+            <div class="action-item">
+              <span class="action-caption mono-accent">Copy action (44px target)</span>
+              <CopyEmail />
+            </div>
+            <div class="action-item">
+              <span class="action-caption mono-accent">Text link</span>
+              <a class="text-link standalone-demo" href="/work">View all projects</a>
+            </div>
+            <div class="action-item">
+              <span class="action-caption mono-accent">Back link</span>
+              <a class="text-link page-back-link" href="/">← home</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="example-block">
+          <p class="example-label mono-accent">Social links · 44×44px icon targets</p>
+          <SocialLinks label="Example social links" />
+        </div>
       </div>
     </section>
 
     <section class="group" aria-labelledby="headers">
       <SectionHeading id="headers" kicker="03">Page headers</SectionHeading>
       <div class="examples">
-        <HomeHero heading="h3" />
-        <OfferHero heading="h3" />
+        <div class="example-block">
+          <p class="example-label mono-accent">Home hero · Split editorial layout sharing the global H1 &amp; lead scale</p>
+          <HomeHero heading="h3" socialNavLabel="Home hero social links" />
+        </div>
+        <div class="example-block">
+          <p class="example-label mono-accent">Offer hero · Single-column layout for service pages</p>
+          <OfferHero heading="h3" />
+        </div>
       </div>
     </section>
 
     <section class="group" aria-labelledby="cards">
-      <SectionHeading id="cards" kicker="04">Cards</SectionHeading>
-      <h3>Content cards</h3>
-      <ul class="grid">
-        <Card variant="engagement" title="Technical leadership" description="Architecture reviews, project scoping, and hands-on delivery." links={[{ href: "/fractional-head-of-ai", label: "Fractional Head of AI →" }]} />
-        <Card variant="writing" label="Writing" title="An essay or interview" description="Writing cards can link to one or more related pieces." links={[{ href: "/writing", label: "Read more →" }, { href: "/rss.xml", label: "Subscribe via RSS →" }]} />
-        <Card variant="responsibility" title="Architecture & data boundaries" description="Define where data lives and who can access it." />
-        <Card variant="step" label="01" title="Introductory call" description="Start with the problem, constraints, and existing systems." />
-        <Card variant="principle" title="I stay in the code" description="The borderless variant is used for working principles." />
-      </ul>
-      <h3>Homepage project cards</h3>
-      <ul class="grid">
-        {clientSystems.slice(0, 1).map((project) => <ProjectCard project={project} number={1} featured />)}
-        {clientSystems.slice(1, 2).map((project) => <ProjectCard project={project} number={2} />)}
-        {openSourceAndProducts.slice(0, 1).map((project) => <ProjectCard project={project} />)}
-      </ul>
-      <h3>Work cards</h3>
-      <div class="grid work-grid">
-        {workWithImage && <WorkCard {...workWithImage} />}
-        {clientSystems.slice(0, 2).map((project) => <WorkCard {...project} />)}
+      <SectionHeading id="cards" kicker="04">Cards &amp; lists</SectionHeading>
+
+      <div class="subgroup">
+        <h3>Content cards</h3>
+        <p class="usage-note">
+          One default card treatment. Category labels, step numbers, and links are optional content—not separate card styles. Use <code>featured</code> only when one card genuinely leads a group.
+        </p>
+        <ul class="grid">
+          <Card
+            heading="h4"
+            featured
+            label="Featured"
+            title="Technical leadership"
+            description="Architecture reviews, project scoping, and hands-on delivery."
+            links={[{ href: "/fractional-head-of-ai", label: "Fractional Head of AI →" }]}
+          />
+          <Card
+            heading="h4"
+            label="Writing"
+            title="An essay or interview"
+            description="Writing cards use the same default frame with an optional mono label and one or more links."
+            links={[
+              { href: "/writing", label: "Read more →" },
+              { href: "/rss.xml", label: "Subscribe via RSS →" },
+            ]}
+          />
+          <Card
+            heading="h4"
+            title="Architecture & data boundaries"
+            description="Define where data lives and who can access it."
+          />
+          <Card
+            heading="h4"
+            label="01"
+            title="Introductory call"
+            description="Start with the problem, constraints, and existing systems."
+          />
+        </ul>
+      </div>
+
+      <div class="subgroup">
+        <h3>Plain text list (Principles)</h3>
+        <p class="usage-note">
+          Borderless list for short principles or expectations that should read as continuous copy rather than framed cards.
+        </p>
+        <PrincipleList items={principleExamples} heading="h4" />
+      </div>
+
+      <div class="subgroup">
+        <h3>Project &amp; work cards</h3>
+        <p class="usage-note">
+          One shared structure (<code>meta → title → outcome → description → link</code>) across homepage and <code>/work</code>. Only span full width when a card includes imagery.
+        </p>
+        <ul class="grid">
+          {clientSystems.slice(0, 1).map((project) => (
+            <ProjectCard project={project} number={1} heading="h4" />
+          ))}
+          {clientSystems.slice(1, 2).map((project) => (
+            <ProjectCard project={project} number={2} heading="h4" />
+          ))}
+          {openSourceAndProducts.slice(0, 1).map((project) => (
+            <ProjectCard project={project} heading="h4" />
+          ))}
+          {openSourceAndProducts.slice(1, 2).map((project) => (
+            <ProjectCard project={project} heading="h4" />
+          ))}
+        </ul>
+        <div class="grid work-grid">
+          {workWithImage && <WorkCard {...workWithImage} id={undefined} heading="h4" />}
+        </div>
       </div>
     </section>
 
     <section class="group" aria-labelledby="facts-and-faq">
       <SectionHeading id="facts-and-faq" kicker="05">Facts &amp; FAQ</SectionHeading>
       <div class="examples">
-        <FactList label="Engagement summary" facts={[
-          { label: "Entry", value: "Scoped 40-hour starting block." },
-          { label: "Format", value: "Remote or on-site." },
-          { label: "First step", value: "Introductory call." },
-        ]} />
-        <FaqList entries={[homepageFaq[0], fractionalFaq[0]]} />
+        <div class="example-block">
+          <p class="example-label mono-accent">Fact list · Scannable key-value metadata strip</p>
+          <FactList
+            label="Engagement summary"
+            facts={[
+              { label: "Entry", value: "Scoped 40-hour starting block." },
+              { label: "Format", value: "Remote or on-site." },
+              { label: "First step", value: "Introductory call." },
+            ]}
+          />
+        </div>
+        <div class="example-block">
+          <p class="example-label mono-accent">FAQ list · Bordered definition list at 16px body scale</p>
+          <FaqList entries={[homepageFaq[0], fractionalFaq[0]]} />
+        </div>
       </div>
     </section>
 
     <section class="group callout-group" aria-labelledby="callout">
       <SectionHeading id="callout" kicker="06">Sicher KI callout</SectionHeading>
-      <SicherKiCallout locale="en" />
+      <p class="usage-note">
+        Co-founded consultancy feature. Preserves Sicher KI brand blue while sharing the site’s borders, surfaces, and type scale.
+      </p>
+      <SicherKiCallout locale="en" heading="h3" />
     </section>
 
     <section class="group" aria-labelledby="writing">
       <SectionHeading id="writing" kicker="07">Writing</SectionHeading>
       <div class="examples">
-        <WritingList entries={writingEntries} />
-        <article class="prose">
-          <ArticleHeading
-            title="A sample article"
-            description="The article layout includes a title, description, dates, and readable prose."
-            status="work in progress"
-            publishedTime="2026-03-01"
-            modifiedTime="2026-03-02"
-            heading="h3"
-          />
-          <ArticleBody>
-            <p>This is how a paragraph, <code>inline code</code>, and an <a href="/writing">inline link</a> appear in article prose.</p>
-            <blockquote>Block quotes have a simple rule and use the surrounding type.</blockquote>
-            <pre><code>bun run dev</code></pre>
-            <VideoEmbed src="https://www.youtube-nocookie.com/embed/syJYZm5OZhE" title="Example video: Huberman on forward head posture" />
-          </ArticleBody>
-          <AuthorSignoff />
-        </article>
+        <div class="example-block">
+          <p class="example-label mono-accent">Writing list · Index of articles</p>
+          <WritingList entries={writingEntries} />
+        </div>
+        <div class="example-block">
+          <p class="example-label mono-accent">Article layout · Editorial header, 65ch prose, code, media &amp; signoff</p>
+          <article class="prose">
+            <ArticleHeading
+              title="A sample article"
+              description="The article layout includes a title, description, dates, and readable prose."
+              status="work in progress"
+              publishedTime="2026-03-01"
+              modifiedTime="2026-03-02"
+              heading="h3"
+            />
+            <ArticleBody>
+              <p>This is how a paragraph, <code>inline code</code>, and an <a href="/writing">inline link</a> appear in article prose.</p>
+              <blockquote>Block quotes have a simple rule and use the surrounding type.</blockquote>
+              <pre><code>bun run dev</code></pre>
+              <VideoEmbed src="https://www.youtube-nocookie.com/embed/syJYZm5OZhE" title="Example video: Huberman on forward head posture" />
+            </ArticleBody>
+            <AuthorSignoff />
+          </article>
+        </div>
       </div>
     </section>
   </div>
@@ -168,52 +342,186 @@ const writingEntries = [
 
   .intro p {
     color: var(--fg-muted);
+    max-width: var(--measure-prose);
   }
 
-  .intro nav,
-  .row {
+  .intro nav {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 1.25rem;
+    font-size: var(--text-sm);
   }
 
   .group {
-    border-top: 1px solid #e4e4e7;
-    margin-top: 3rem;
-    padding-top: 1.5rem;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 3.5rem;
+    padding-top: 1.75rem;
+  }
+
+  .subgroup {
+    margin-bottom: 2.25rem;
+  }
+
+  .subgroup:last-child {
+    margin-bottom: 0;
+  }
+
+  .subgroup h3 {
+    margin: 0 0 0.45rem;
+  }
+
+  .usage-note {
+    margin: 0 0 1.25rem;
+    max-width: var(--measure-prose);
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+    color: var(--fg-muted);
   }
 
   .examples {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 2.25rem;
   }
 
-  .swatches,
-  .grid {
-    padding: 0;
-    list-style: none;
-    margin: 0 0 1.75rem;
+  .example-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .example-label {
+    margin: 0;
   }
 
   .swatches {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
     gap: 1rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .swatch-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
   }
 
   .swatch {
     display: block;
+    width: 100%;
     height: 2.5rem;
-    border: 1px solid #d4d4d8;
-    margin-bottom: 0.3rem;
+    border: 1px solid var(--border-strong);
+  }
+
+  .swatch-item code {
+    width: fit-content;
+    font-size: var(--text-xs);
+  }
+
+  .swatch-role {
+    font-size: var(--text-xs);
+    color: var(--fg-muted);
+    line-height: 1.4;
+  }
+
+  .type-specimens {
+    margin: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+    gap: 0.5rem 1.5rem;
+    align-items: baseline;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .type-row dt,
+  .type-row dd {
+    margin: 0;
+  }
+
+  .specimen-h1 {
+    font-size: var(--text-h1);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .specimen-h2 {
+    font-size: var(--text-h2);
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .specimen-card-title {
+    font-size: var(--text-card-title);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .specimen-lead {
+    font-size: var(--text-lg);
+    line-height: var(--leading-body);
+    color: var(--fg-muted);
+  }
+
+  .specimen-body {
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+  }
+
+  .specimen-sm {
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+    color: var(--fg-muted);
+  }
+
+  .action-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1.25rem 2rem;
+  }
+
+  .action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
+  .action-caption {
+    margin: 0;
+  }
+
+  .standalone-demo {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    font-size: var(--text-sm);
+    font-weight: 500;
   }
 
   .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.9rem;
+    padding: 0;
+    margin: 0 0 1rem;
+    list-style: none;
+  }
+
+  .grid:last-child {
+    margin-bottom: 0;
   }
 
   .work-grid :global(.work-card--with-image) {
@@ -225,7 +533,8 @@ const writingEntries = [
   }
 
   @media (max-width: 767px) {
-    .grid {
+    .grid,
+    .type-row {
       grid-template-columns: 1fr;
     }
   }

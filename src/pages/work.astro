@@ -3,14 +3,13 @@ import WorkCard from "../components/work-card.astro";
 import {
   clientSystems,
   openSourceAndProducts,
-  projects,
   venturesAndPartners,
 } from "../data/work";
 import BaseLayout from "../layouts/base-layout.astro";
 import { breadcrumbSchema, workCollectionSchema } from "../lib/seo/schema";
 
 const jsonLd = [
-  workCollectionSchema(projects),
+  workCollectionSchema([...clientSystems, ...openSourceAndProducts]),
   breadcrumbSchema([
     { name: "Home", path: "/" },
     { name: "Work", path: "/work" },
@@ -72,19 +71,19 @@ const jsonLd = [
   }
 
   h1 {
-    font-size: clamp(2.2rem, 1.6rem + 2vw, 2.9rem);
+    font-size: var(--text-h1);
     margin: 0 0 1.25rem;
   }
 
   h2 {
-    font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+    font-size: var(--text-h2);
     margin: 0 0 1.25rem;
   }
 
   .cta-section p {
     max-width: var(--measure-prose);
-    font-size: 1.05rem;
-    line-height: 1.66;
+    font-size: var(--text-lg);
+    line-height: var(--leading-body);
     margin: 0;
     color: var(--fg-muted);
   }

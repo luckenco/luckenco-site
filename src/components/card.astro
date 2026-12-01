@@ -1,4 +1,6 @@
 ---
+import { splitTrailingArrow } from "../lib/link-label";
+
 interface Link {
   href: string;
   label: string;
@@ -6,30 +8,44 @@ interface Link {
 }
 
 interface Props {
-  variant: "engagement" | "writing" | "responsibility" | "step" | "principle";
   title: string;
   description: string;
   label?: string;
   links?: readonly Link[];
+  featured?: boolean;
+  heading?: "h3" | "h4";
 }
 
-const { variant, title, description, label, links = [] } = Astro.props;
+const {
+  title,
+  description,
+  label,
+  links = [],
+  featured = false,
+  heading: Heading = "h3",
+} = Astro.props;
 ---
 
-<li class:list={["card", variant]}>
-  {label && <p class:list={["label", { "mono-accent": variant === "step" }]}>{label}</p>}
-  <h3>{title}</h3>
-  <p class="description">{description}</p>
+<li class:list={["card", { "card--featured": featured }]}>
+  {label && <p class="card__label mono-accent">{label}</p>}
+  <Heading class="card__title">{title}</Heading>
+  <p class="card__description">{description}</p>
   {links.length > 0 && (
-    <div class="links">
-      {links.map(({ href, label, external }) => (
-        <a
-          class="text-link"
-          href={href}
-          target={external ? "_blank" : undefined}
-          rel={external ? "noopener noreferrer" : undefined}
-        >{label}</a>
-      ))}
+    <div class="card__links">
+      {links.map(({ href, label: linkLabel, external }) => {
+        const { text, arrow } = splitTrailingArrow(linkLabel);
+        return (
+          <a
+            class="text-link"
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
+          >
+            {text}
+            {arrow && <span aria-hidden="true">{arrow}</span>}
+          </a>
+        );
+      })}
     </div>
   )}
 </li>
@@ -38,95 +54,55 @@ const { variant, title, description, label, links = [] } = Astro.props;
   .card {
     display: flex;
     flex-direction: column;
-    border: 1px solid #e4e4e7;
+    gap: 0.5rem;
     padding: 1.25rem;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg);
   }
 
-  .engagement {
+  .card--featured {
     border-top: 2px solid var(--fg);
-    padding-top: 1.35rem;
+    background: var(--surface-subtle);
   }
 
-  .engagement,
-  .step {
-    background: #fafafa;
-  }
-
-  .principle {
-    border: 0;
-    padding: 0;
-    max-width: 48ch;
-  }
-
-  h3 {
-    font-size: 1.08rem;
-    margin: 0 0 0.5rem;
-  }
-
-  .engagement h3 {
-    font-size: 1.1rem;
-    line-height: 1.25;
-    margin-bottom: 0.65rem;
-  }
-
-  .writing h3 {
-    font-size: 1.15rem;
-  }
-
-  .principle h3 {
-    font-size: 1.05rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .description {
+  .card__label {
     margin: 0;
-    font-size: 0.93rem;
-    line-height: 1.64;
+  }
+
+  .card__title {
+    margin: 0;
+    font-size: var(--text-card-title);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .card__description {
+    margin: 0;
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
     color: var(--fg-muted);
   }
 
-  .engagement .description,
-  .principle .description {
-    line-height: 1.65;
-  }
-
-  .writing .description,
-  .principle .description {
-    font-size: 0.94rem;
-  }
-
-  .label {
-    margin: 0 0 0.5rem;
-    font-size: 0.78rem;
-    color: var(--fg-muted);
-  }
-
-  .step .label {
-    font-size: 0.8rem;
-  }
-
-  .links {
+  .card__links {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1rem;
     margin-block-start: auto;
-    padding-block-start: 1rem;
+    padding-block-start: 0.75rem;
   }
 
-  .engagement .links {
-    padding-block-start: 0.9rem;
-  }
-
-  .links a {
+  .card__links a {
     display: inline-flex;
     align-items: center;
-    font-size: 0.9rem;
+    gap: 0.3em;
+    font-size: var(--text-sm);
     font-weight: 500;
   }
 
   @media (max-width: 640px) {
-    .writing .links a {
+    .card__links a {
       min-block-size: 44px;
     }
   }

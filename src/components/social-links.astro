@@ -4,9 +4,15 @@ import SocialInstagram from "./social-instagram.astro";
 import SocialLinkedIn from "./social-linkedin.astro";
 import SocialX from "./social-x.astro";
 import SocialYouTube from "./social-youtube.astro";
+
+interface Props {
+  label?: string;
+}
+
+const { label = "Social links" } = Astro.props;
 ---
 
-<nav aria-label="Social links">
+<nav aria-label={label}>
   <ul class="social-links">
     <SocialGitHub />
     <SocialLinkedIn />

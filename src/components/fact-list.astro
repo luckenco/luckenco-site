@@ -9,9 +9,9 @@ const { label, facts } = Astro.props;
 
 <section class="facts" aria-label={label}>
   <dl class="facts-grid">
-    {facts.map(({ label, value }) => (
+    {facts.map(({ label: factLabel, value }) => (
       <div class="fact-item">
-        <dt class="mono-accent">{label}</dt>
+        <dt class="mono-accent">{factLabel}</dt>
         <dd>{value}</dd>
       </div>
     ))}
@@ -20,8 +20,8 @@ const { label, facts } = Astro.props;
 
 <style>
   .facts {
-    border-top: 1px solid #e4e4e7;
-    border-bottom: 1px solid #e4e4e7;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
     padding: 1.5rem 0;
   }
 
@@ -33,15 +33,13 @@ const { label, facts } = Astro.props;
   }
 
   .fact-item dt {
-    font-size: 0.78rem;
-    color: var(--fg-muted);
     margin-bottom: 0.35rem;
   }
 
   .fact-item dd {
     margin: 0;
-    font-size: 0.94rem;
-    line-height: 1.5;
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
     color: var(--fg);
   }
 </style>

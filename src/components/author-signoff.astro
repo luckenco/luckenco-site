@@ -13,12 +13,12 @@ import CopyEmail from "./copy-email.astro";
   </p>
   <div class="author-actions">
     <a
-      class="author-cta"
+      class="text-link author-cta"
       href="https://cal.com/luckenbach/quick-chat"
       target="_blank"
       rel="noopener noreferrer"
     >
-      Start a conversation ↗
+      Start a conversation <span aria-hidden="true">↗</span>
     </a>
     <CopyEmail />
   </div>
@@ -28,19 +28,17 @@ import CopyEmail from "./copy-email.astro";
   .author-signoff {
     margin-top: 4rem;
     padding-top: 1.75rem;
-    border-top: 1px solid #e4e4e7;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .author-kicker {
     margin: 0 0 0.5rem;
-    font-size: 0.82rem;
-    color: var(--fg-muted);
   }
 
   .author-bio {
     margin: 0 0 1rem;
-    font-size: 0.95rem;
-    line-height: 1.66;
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
     color: var(--fg-muted);
   }
 
@@ -54,9 +52,10 @@ import CopyEmail from "./copy-email.astro";
   .author-cta {
     display: inline-flex;
     align-items: center;
+    gap: 0.3em;
     min-block-size: 44px;
-    font-family: var(--font-mono);
-    font-size: 0.88rem;
-    letter-spacing: -0.015em;
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 500;
   }
 </style>

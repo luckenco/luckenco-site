@@ -16,6 +16,18 @@ const {
   status,
   heading: Heading = "h1",
 } = Astro.props;
+
+const dateFormatter = new Intl.DateTimeFormat("en-CA", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  timeZone: "UTC",
+});
+
+const formatDate = (value: string) => {
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? value : dateFormatter.format(parsed);
+};
 ---
 
 <header>
@@ -23,17 +35,16 @@ const {
   <Heading class="heading">{title}</Heading>
   <p class="subheading">{description}</p>
   {publishedTime && (
-    <div class="metadata">
-      <time datetime={publishedTime}>{publishedTime.slice(0, 10)}</time>
-      {modifiedTime && <time datetime={modifiedTime}>(updated: {modifiedTime.slice(0, 10)})</time>}
+    <div class="metadata mono-accent">
+      <time datetime={publishedTime}>{formatDate(publishedTime)}</time>
+      {modifiedTime && <time datetime={modifiedTime}>(updated: {formatDate(modifiedTime)})</time>}
     </div>
   )}
 </header>
 
 <style>
   .status {
-    margin-bottom: 1rem;
-    color: var(--fg-muted);
+    margin: 0 0 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -44,18 +55,19 @@ const {
   }
 
   .heading {
-    font-size: clamp(2.35rem, 5vw, 3.4rem);
+    font-size: var(--text-h1);
     font-weight: 700;
-    letter-spacing: -0.05em;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
     margin: 0 0 1rem;
-    max-width: 14ch;
+    max-width: 15ch;
   }
 
   .subheading {
     max-width: var(--measure-compact);
-    font-size: clamp(1.1rem, 1vw + 1rem, 1.35rem);
+    font-size: var(--text-lg);
     font-weight: 400;
-    line-height: 1.65;
+    line-height: var(--leading-body);
     margin: 0 0 1.25rem;
     color: var(--fg-muted);
   }
@@ -65,20 +77,12 @@ const {
     flex-wrap: wrap;
     gap: 0.5rem;
     align-items: center;
-    font-size: var(--font-size-meta);
-    color: var(--fg-muted);
     margin-top: 0;
-    font-family: var(--font-mono);
-    letter-spacing: -0.015em;
   }
 
   @media (max-width: 480px) {
-    .heading {
-      font-size: clamp(2rem, 10vw, 2.5rem);
-    }
-
     .subheading {
-      font-size: 1rem;
+      font-size: var(--text-base);
     }
 
     header {
