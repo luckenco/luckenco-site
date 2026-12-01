@@ -9,19 +9,19 @@ export const homepageFaq: readonly FaqEntry[] = [
     id: "agency-partnering",
     question: "Do you work with digital agencies and product studios?",
     answer:
-      "Yes. I regularly work with agencies and product studios: joining client pitch and feasibility calls, scoping AI and backend requirements honestly, evaluating technical options or candidates, and building the systems layer.",
+      "Yes. I can join your client call and help you figure out what’s feasible before you quote. I can also review technical options or candidates and build the backend alongside your team.",
   },
   {
     id: "how-engagements-start",
     question: "How does a typical engagement start?",
     answer:
-      "Every project starts with a free intro call to go through your problem, constraints, and existing systems. From there, we pick either a scoped advisory or Fractional Head of AI block (typically 40 hours), an assessment workshop, or a scoped production build.",
+      "We start with a free call about what you want to get done and how your systems work today. Then we decide what would help most: a workshop to assess your options, part-time technical leadership, or a project to build a specific system.",
   },
   {
     id: "remote-and-onsite",
     question: "Where are you based, and do you work internationally?",
     answer:
-      "I am based in Tübingen, Germany, bilingual in English and German, and work with teams across Europe and internationally. Most work runs remotely, with on-site workshops and integration work when being in the room helps.",
+      "I’m based in Tübingen, Germany, and work in English and German. I work remotely with teams internationally and can come on-site in Europe for workshops or work that’s easier in person.",
   },
 ] as const;
 
@@ -30,24 +30,31 @@ export const fractionalFaq: readonly FaqEntry[] = [
     id: "what-is-fractional-head-of-ai",
     question: "What does a Fractional Head of AI actually own?",
     answer:
-      "Roadmap, architecture, build-vs-buy decisions (SaaS, custom code, or local/EU models), evaluation standards, vendor and hiring reviews, and hands-on production delivery, without hiring a full-time executive too early.",
+      "I lead the technical work on AI part-time. I help decide what to build first, how it fits your existing systems, and when it makes more sense to buy a tool. I also help you assess vendors and candidates and decide how to test whether the system works.",
   },
   {
     id: "hands-on-code",
     question: "Do you only advise, or do you also write production code?",
     answer:
-      "I stay in the code. Slides and architecture diagrams are the easy part. I make the hard technical calls and ship alongside your engineers so the system holds up under real traffic.",
+      "I write production code alongside your engineers. That can mean building a missing piece, fixing what’s blocking a release, or making a prototype reliable enough for real users.",
+  },
+  {
+    id: "working-with-your-team",
+    question:
+      "Can you work with our existing CTO or engineers? What if we don’t have an AI lead yet?",
+    answer:
+      "Yes. I lead the AI work we agree on, while your CTO keeps responsibility for the rest of engineering. If you don’t have an AI lead, I can set priorities and lead the first build. Either way, I need a point of contact who knows your systems and can arrange access.",
   },
   {
     id: "minimum-scope",
     question: "How is a fractional engagement structured?",
     answer:
-      "Most fractional work starts with a scoped 40-hour block to set architecture, priorities, and a first production milestone. If ongoing leadership makes sense after that, we move to a monthly retainer. Handover and docs are built in from day one so your team is never locked in.",
+      "Most engagements start with a 40-hour block. Before we begin, we agree on what those hours should accomplish, such as choosing a design for your first AI feature or getting a stalled integration ready to test. You can stop there or continue month to month. Your team keeps the code and documentation.",
   },
   {
     id: "data-and-privacy",
     question: "How do you handle sensitive data and compliance constraints?",
     answer:
-      "Security and data boundaries live in code, not prompts. Depending on your requirements, we deploy on your own infrastructure, in European cloud environments, or with vetted model providers under strict access control and PII handling.",
+      "We decide where your data can go and what the AI needs to see. I enforce those rules in code, rather than asking the AI to follow them. Depending on those rules, we can run the system on your own servers, in a European cloud, or with a model provider that meets your requirements.",
   },
 ] as const;
