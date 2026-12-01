@@ -1,6 +1,5 @@
 ---
 import Card from "../components/card.astro";
-import CopyEmail from "../components/copy-email.astro";
 import FaqList from "../components/faq-list.astro";
 import HomeHero from "../components/home-hero.astro";
 import PrimaryLink from "../components/primary-link.astro";
@@ -191,17 +190,11 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
     <section class="closing-cta" aria-labelledby="closing-cta-title">
       <div class="closing-cta-copy">
         <h2 id="closing-cta-title">Working on something hard?</h2>
-        <p>
-          Book a free intro call to walk through your project, or send a note
-          directly.
-        </p>
+        <p>Book a free intro call to walk through your project.</p>
       </div>
-      <div class="closing-cta-actions">
-        <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
-          Book a quick call
-        </PrimaryLink>
-        <CopyEmail />
-      </div>
+      <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
+        Book a quick call
+      </PrimaryLink>
     </section>
   </div>
 </BaseLayout>
@@ -247,13 +240,6 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
     margin: 0;
     font-size: var(--text-base);
     color: var(--fg-muted);
-  }
-
-  .closing-cta-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
   }
 
   .engagements-grid {
