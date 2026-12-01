@@ -129,6 +129,14 @@ a:hover {
   border-bottom-width: 2px;
 }
 
+a.text-link {
+  border-bottom: none;
+}
+
+.text-link:hover {
+  text-decoration: underline solid 1px;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--focus);
