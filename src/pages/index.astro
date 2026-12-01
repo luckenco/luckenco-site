@@ -1,7 +1,9 @@
 ---
 import Card from "../components/card.astro";
+import CopyEmail from "../components/copy-email.astro";
 import FaqList from "../components/faq-list.astro";
 import HomeHero from "../components/home-hero.astro";
+import PrimaryLink from "../components/primary-link.astro";
 import ProjectCard from "../components/project-card.astro";
 import SectionHeading from "../components/section-heading.astro";
 import SicherKiCallout from "../components/sicher-ki-callout.astro";
@@ -76,6 +78,24 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
 
     <HomeHero />
 
+    <section class="selected-work" aria-labelledby="selected-work-title">
+      <SectionHeading id="selected-work-title" kicker="Selected projects">
+        Systems I’ve shipped.
+      </SectionHeading>
+
+      <ul class="selected-work-list">
+        {
+          selectedSystems.map((project, index) => (
+            <ProjectCard project={project} number={index + 1} featured={index === 0} />
+          ))
+        }
+      </ul>
+
+      <p class="section-more">
+        <a class="text-link" href="/work">View all projects</a>
+      </p>
+    </section>
+
     <section class="engagements" aria-labelledby="engagements-title">
       <SectionHeading id="engagements-title" kicker="When teams bring me in">
         From the first technical call to running in production.
@@ -95,38 +115,6 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
       </ul>
     </section>
 
-    <SicherKiCallout locale="en" />
-
-    <section class="selected-work" aria-labelledby="selected-work-title">
-      <SectionHeading id="selected-work-title" kicker="Selected projects">
-        Systems I’ve shipped.
-      </SectionHeading>
-
-      <ul class="selected-work-list">
-        {
-          selectedSystems.map((project, index) => (
-            <ProjectCard project={project} number={index + 1} featured={index === 0} />
-          ))
-        }
-      </ul>
-
-      <p class="section-more">
-        <a class="text-link" href="/work">View all projects</a>
-      </p>
-    </section>
-
-    <section class="craft" aria-labelledby="craft-title">
-      <SectionHeading id="craft-title" kicker="Open source & craft">
-        Tools and products I build on the side.
-      </SectionHeading>
-
-      <ul class="craft-grid">
-        {
-          openSourceAndProducts.map((project) => <ProjectCard project={project} />)
-        }
-      </ul>
-    </section>
-
     <section class="principles" aria-labelledby="principles-title">
       <SectionHeading id="principles-title" kicker="How I work">
         What you can expect.
@@ -137,6 +125,20 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
           principles.map((principle) => (
             <Card variant="principle" title={principle.title} description={principle.text} />
           ))
+        }
+      </ul>
+    </section>
+
+    <SicherKiCallout locale="en" />
+
+    <section class="craft" aria-labelledby="craft-title">
+      <SectionHeading id="craft-title" kicker="Open source & craft">
+        Tools and products I build on the side.
+      </SectionHeading>
+
+      <ul class="craft-grid">
+        {
+          openSourceAndProducts.map((project) => <ProjectCard project={project} />)
         }
       </ul>
     </section>
@@ -192,6 +194,22 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
 
       <FaqList entries={homepageFaq} />
     </section>
+
+    <section class="closing-cta" aria-labelledby="closing-cta-title">
+      <div class="closing-cta-copy">
+        <h2 id="closing-cta-title">Working on something hard?</h2>
+        <p>
+          Book a free intro call to walk through your project, or send a note
+          directly.
+        </p>
+      </div>
+      <div class="closing-cta-actions">
+        <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
+          Book a quick call
+        </PrimaryLink>
+        <CopyEmail />
+      </div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -211,10 +229,38 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
   .craft,
   .principles,
   .writing-feature,
-  .faq-section {
+  .faq-section,
+  .closing-cta {
     margin-top: 4rem;
     padding-top: 1.5rem;
     border-top: 1px solid #e4e4e7;
+  }
+
+  .closing-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding-bottom: 1rem;
+  }
+
+  .closing-cta-copy h2 {
+    font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.75rem);
+    margin: 0 0 0.35rem;
+  }
+
+  .closing-cta-copy p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--fg-muted);
+  }
+
+  .closing-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
   }
 
   .engagements-grid {
@@ -268,7 +314,8 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
     .selected-work,
     .craft,
     .principles,
-    .writing-feature {
+    .writing-feature,
+    .closing-cta {
       margin-top: 3rem;
     }
 
