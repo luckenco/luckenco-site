@@ -13,13 +13,13 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22.12.0
+          node-version: "26"
 
       - name: Install Bun
         uses: oven-sh/setup-bun@v2
 
-      - name: Build step
-        run: "bun i --frozen-lockfile && bun run build"
+      - name: Check and build
+        run: "bun i --frozen-lockfile && bun run check && bun run build"
 
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
