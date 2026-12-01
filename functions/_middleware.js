@@ -7,38 +7,74 @@ const LINK_HEADER = [
 
 const MARKDOWN = `# Constantin Luckenbach
 
-I build systems that connect AI, data, and the real world.
+Principal Systems & AI Engineer · Co-founder, Sicher KI.
 
-Nationwide property data. Scanner hardware to interactive 3D. AI that handles real phone calls.
+Demos are easy. Production systems aren't.
 
-Across projects, my systems have delivered **120% first-year ROI**, reduced data-entry errors by **78%**, and lowered the risk of regulatory shutdowns.
+I help founders, technical leaders, and digital agencies scope, architect, and ship consequential AI and software systems—from the first client meeting to reliable operation in production.
 
-## Selected work
+Recent work includes cutting 3D ML training time **20x** at Vertex GmbH, reducing manual invoice review by **52%** at VisualRetail, and shipping live voice AI, retrieval, and legacy-system bridges for automotive dealerships.
 
-### Property Data Pipeline
+## When teams bring me in
 
-Turned nationwide listing data from Switzerland's three largest property platforms into one clean, usable dataset.
+1. **Technical Leadership & Partnering** — Fractional Head of AI, architecture reviews, build-vs-buy decisions, engineering-talent evaluation, and joining client/scoping meetings alongside founders and digital agencies.
+2. **Production AI & Operational Data** — Moving voice agents, document workflows, and multi-tenant retrieval past the prototype stage with real evaluation harnesses, deterministic guardrails, and clear data boundaries.
+3. **Hard Real-World Integrations** — Connecting modern software to legacy enterprise systems without usable APIs, closed hardware, and on-premises or European hosting requirements.
 
-### shapeID
+## Sicher KI
 
-Connected scanner hardware to a mobile app that turns captures into private, interactive 3D models.
+Most full consulting, assessment, and implementation engagements happen through [Sicher KI](https://sicher-ki.de/), the two-founder consultancy I run with Philipp Parzer.
 
-[Visit shapeID](https://shapeid.io/?ref=luckenco)
+## Selected systems
 
 ### LISA
 
-Built live-call, knowledge-ingestion, AWS infrastructure, and legacy-software integration systems for an automotive AI company.
+Live German phone reception, multi-tenant retrieval, document ingestion, cloud infrastructure, and zero-trust bridges into legacy dealership software.
 
 [Visit LISA](https://lisa.aicompany.at/)
 
+### Vertex GmbH
+
+Cut 3D Gaussian Splatting training time 20x, built an instant 3D print quoting and containerized slicing backend, and delivered an AI-assisted event system.
+
+[Read case study](https://sicher-ki.de/projekte/vertex-gmbh-3d-und-event-optimierung)
+
+### VisualRetail Group
+
+Stateless invoice automation embedded directly inside Email and SharePoint, cutting manually reviewed documents by 52%.
+
+[Read case study](https://sicher-ki.de/projekte/visualretail-group-hong-kong-rechnungsautomatisierung)
+
+### shapeID
+
+Reverse-engineered a multi-camera 3D body scanner workflow and built capture, cloud GPU reconstruction, and backend infrastructure for private interactive 3D models.
+
+[Visit shapeID](https://shapeid.io/?ref=luckenco)
+
+### WIELAND-1
+
+Mobile-first coding agent environment built with Philipp Parzer for security-conscious teams and operators in the field.
+
+[Read the Wieland Manifesto](https://luckenbachparzer.com/wieland-manifesto)
+
+## Open source & craft
+
+- [rsai.dev](https://rsai.dev?ref=luckenco): Published Rust LLM library with compile-time schema and tool safety.
+- [StackScout](https://github.com/luckenco/stackscout): Rust & Tree-sitter semantic call-graph diff daemon for coding-agent review.
+- [ttrs](https://github.com/luckenco/ttrs): Local-first time & retainer tracker with one Rust core running natively on SQLite and in Cloudflare Durable Objects.
+
 ## Writing
 
+- [The Wieland Manifesto](https://luckenbachparzer.com/wieland-manifesto)
 - [Fighting forward head posture (kill your nerd neck)](/writing/fighting-forward-head-posture)
 - [All writing](/writing)
 
 ## Contact
 
-- [Book a quick call](https://cal.com/luckenbach/quick-chat)
+- Email: c@luckenbach.io
+- [Start a conversation](https://cal.com/luckenbach/quick-chat)
+- [Sicher KI](https://sicher-ki.de/)
+- [Luckenbach Parzer](https://luckenbachparzer.com/)
 - [GitHub](https://github.com/luckenco)
 - [LinkedIn](https://linkedin.com/in/luckenco)
 - [YouTube](https://www.youtube.com/@cluckenbach)

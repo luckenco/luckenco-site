@@ -1,3 +1,3 @@
 export const SITE_TITLE = "Constantin Luckenbach";
 export const SITE_DESCRIPTION =
-  "Systems engineering across AI, data, hardware, and the real world.";
+  "Principal systems & AI engineer and co-founder of Sicher KI. Scoping, architecting, and shipping production AI, operational data, and hard integration systems.";
