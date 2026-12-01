@@ -24,6 +24,7 @@ const { href, external = false } = Astro.props;
     justify-content: center;
     gap: 0.45rem;
     min-block-size: 46px;
+    max-inline-size: 100%;
     padding: 0.55rem 1rem;
     border: 1px solid var(--fg);
     background: var(--fg);
@@ -33,10 +34,17 @@ const { href, external = false } = Astro.props;
     font-weight: 500;
     line-height: 1.3;
     text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .primary-link:hover {
+  .primary-link:active {
     background: var(--fg-hover);
-    border-color: var(--fg-hover);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .primary-link:hover {
+      background: var(--fg-hover);
+      border-color: var(--fg-hover);
+    }
   }
 </style>

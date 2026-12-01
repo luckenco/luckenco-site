@@ -9,7 +9,7 @@ bun install
 bun run dev
 ```
 
-Open `/design` while running `bun run dev` to browse the live component gallery. Astro does not register that route in production builds or previews.
+Open `/design` while running `bun run dev` to browse the live component gallery. Use its data switch (or `/design?data=worst`) to test long text, missing media, and empty or single-item lists. Astro does not register the route in production builds or previews.
 
 `bun run build` creates the static site. Cloudflare Pages also deploys the handlers in `functions/` for homepage Markdown negotiation and the public MCP endpoint.
 

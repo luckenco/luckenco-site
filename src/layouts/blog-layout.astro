@@ -40,8 +40,8 @@ const {
   <body class="font-sans">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <main id="main-content">
-      <a href="/writing" class="page-back-link back-link">← writing</a>
       <div class="content">
+        <a href="/writing" class="page-back-link back-link">← writing</a>
         <slot />
         <AuthorSignoff />
       </div>
@@ -53,7 +53,6 @@ const {
 <style>
   main {
     min-height: 100vh;
-    position: relative;
     max-width: 72rem;
     margin: 0 auto;
     padding: 1.5rem 1rem 0;
@@ -62,24 +61,10 @@ const {
   .content {
     width: min(100%, var(--measure-prose));
     margin: 0 auto;
-    padding: 4.5rem 0 4rem;
+    padding-bottom: 4rem;
   }
 
   .back-link {
-    position: fixed;
-    top: 2rem;
-    left: 2rem;
-  }
-
-  @media (max-width: 640px) {
-    .back-link {
-      position: static;
-      display: block;
-      margin: 0 0 1.5rem;
-    }
-
-    .content {
-      padding: 0 0 4rem;
-    }
+    margin-block-end: 1.5rem;
   }
 </style>

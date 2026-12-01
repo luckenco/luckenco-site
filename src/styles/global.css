@@ -94,8 +94,7 @@ body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--fg);
-  word-wrap: break-word;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   line-height: var(--leading-body);
   text-rendering: optimizeLegibility;
 }
@@ -203,23 +202,52 @@ a {
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0.15);
 }
 
-a:hover {
-  text-decoration-color: var(--fg);
-}
-
 a.text-link {
   text-decoration: none;
 }
 
-a.text-link:hover {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 1px;
+.page-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 44px;
+  color: var(--fg-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-mono);
+  text-decoration: none;
+}
+
+a:active {
+  text-decoration-color: var(--fg);
+}
+
+a.text-link:active,
+.page-back-link:active {
+  text-decoration: underline 1px;
   text-underline-offset: 0.22em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration-color: var(--fg);
+  }
+
+  a.text-link:hover,
+  .page-back-link:hover {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .page-back-link:hover {
+    color: var(--fg);
+  }
 }
 
 button {
   touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0.15);
 }
 
@@ -254,26 +282,6 @@ p {
   letter-spacing: var(--tracking-mono);
   font-variant-numeric: tabular-nums;
   color: var(--fg-muted);
-}
-
-.page-back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-block-size: 44px;
-  color: var(--fg-muted);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-mono);
-  text-decoration: none;
-}
-
-.page-back-link:hover {
-  color: var(--fg);
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
 }
 
 .legal-page {

@@ -8,7 +8,12 @@ const { entries } = Astro.props;
 
 <ul class="writing-list">
   {entries.map(({ href, title }) => (
-    <li><a class="text-link" href={href}>{title}</a></li>
+    <li>
+      <a class="text-link" href={href}>
+        <span class="marker" aria-hidden="true">&gt;</span>
+        <span>{title.trim() || "Untitled article"}</span>
+      </a>
+    </li>
   ))}
 </ul>
 
@@ -20,15 +25,10 @@ const { entries } = Astro.props;
   }
 
   .writing-list li {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.75rem 0;
     border-bottom: 1px solid var(--border-subtle);
   }
 
-  .writing-list li:before {
-    content: ">";
+  .marker {
     color: var(--fg-muted);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
@@ -36,6 +36,11 @@ const { entries } = Astro.props;
   }
 
   a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    min-block-size: 44px;
+    padding-block: 0.75rem;
     color: inherit;
     font-size: var(--text-card-title);
     font-weight: 500;

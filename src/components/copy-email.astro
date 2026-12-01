@@ -6,149 +6,140 @@ interface Props {
 const { email = "c@luckenbach.io" } = Astro.props;
 ---
 
-<button
-  type="button"
-  class="copy-email"
-  data-copy-email={email}
-  aria-label={`Copy ${email} to clipboard`}
->
-  <span class="copy-email__text" translate="no">{email}</span>
-  <svg
-    class="copy-email__icon copy-email__icon--copy"
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
+<div class="email-contact">
+  <a class="email-address" href={`mailto:${email}`} translate="no">{email}</a>
+  <button
+    type="button"
+    class="copy-email"
+    data-copy-email={email}
+    aria-label={`Copy ${email} to clipboard`}
+    hidden
   >
-    <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-  </svg>
-  <svg
-    class="copy-email__icon copy-email__icon--check"
-    width="14"
-    height="14"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2.2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M20 6 9 17l-5-5"></path>
-  </svg>
-</button>
+    <svg
+      class="copy-email__icon--copy"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+    </svg>
+    <svg
+      class="copy-email__icon--check"
+      width="14"
+      height="14"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6 9 17l-5-5"></path>
+    </svg>
+  </button>
+</div>
 
-<script is:inline>
-  if (!window.__luckenbachCopyEmailBound) {
-    window.__luckenbachCopyEmailBound = true;
-    let toastTimer;
-    const buttonTimers = new WeakMap();
+<script>
+  if (navigator.clipboard?.writeText) {
+    const toast = document.createElement("div");
+    toast.className = "copy-email-toast";
+    toast.setAttribute("role", "status");
+    document.body.append(toast);
+    let toastTimer: number;
 
-    const getToast = () => {
-      let toast = document.getElementById("copy-email-toast");
-      if (!toast) {
-        toast = document.createElement("div");
-        toast.id = "copy-email-toast";
-        toast.className = "copy-email-toast";
-        toast.setAttribute("role", "status");
-        toast.setAttribute("aria-live", "polite");
-        document.body.appendChild(toast);
-      }
-      return toast;
-    };
-
-    const showToast = (message) => {
-      const toast = getToast();
+    function showToast(message: string) {
       toast.textContent = message;
-      toast.setAttribute("data-visible", "true");
+      toast.setAttribute("data-visible", "");
       window.clearTimeout(toastTimer);
       toastTimer = window.setTimeout(() => {
         toast.removeAttribute("data-visible");
-      }, 2200);
-    };
+        toast.textContent = "";
+      }, 3000);
+    }
 
-    document.addEventListener("click", async (event) => {
-      const btn = event.target?.closest?.("[data-copy-email]");
-      if (!btn) return;
-      const email = btn.getAttribute("data-copy-email");
-      if (!email) return;
+    for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy-email]")) {
+      const email = button.dataset.copyEmail;
+      if (!email) continue;
+      button.hidden = false;
+      let resetTimer: number;
 
-      try {
-        await navigator.clipboard.writeText(email);
-        btn.setAttribute("data-copied", "true");
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+        } catch {
+          button.removeAttribute("data-copied");
+          showToast("Couldn’t copy. Select the address to copy it manually.");
+          return;
+        }
         showToast(`Copied ${email}`);
-        const prevTimer = buttonTimers.get(btn);
-        if (prevTimer) window.clearTimeout(prevTimer);
-        buttonTimers.set(
-          btn,
-          window.setTimeout(() => {
-            btn.removeAttribute("data-copied");
-            buttonTimers.delete(btn);
-          }, 1800),
-        );
-      } catch {
-        window.location.href = `mailto:${email}`;
-      }
-    });
+        button.setAttribute("data-copied", "");
+        window.clearTimeout(resetTimer);
+        resetTimer = window.setTimeout(() => button.removeAttribute("data-copied"), 1800);
+      });
+    }
   }
 </script>
 
 <style>
-  .copy-email {
+  .email-contact {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
+    max-inline-size: 100%;
+  }
+
+  .email-address {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    letter-spacing: var(--tracking-mono);
+  }
+
+  .copy-email {
+    flex: none;
+    inline-size: 44px;
     min-block-size: 44px;
     padding: 0;
     border: 0;
     background: transparent;
     color: var(--fg-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    letter-spacing: var(--tracking-mono);
     cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .copy-email:hover {
+  .copy-email:not([hidden]) {
+    display: grid;
+    place-items: center;
+  }
+
+  .copy-email:active {
+    background: var(--surface-code);
     color: var(--fg);
   }
 
-  .copy-email__text {
-    border-bottom: 1px solid var(--border-strong);
-    padding-bottom: 1px;
-  }
-
-  .copy-email:hover .copy-email__text,
-  .copy-email[data-copied="true"] .copy-email__text {
-    border-bottom-color: var(--fg);
-  }
-
-  .copy-email[data-copied="true"] {
-    color: var(--fg);
-  }
-
-  .copy-email__icon {
-    flex-shrink: 0;
-    opacity: 0.65;
-  }
-
-  .copy-email:hover .copy-email__icon,
-  .copy-email[data-copied="true"] .copy-email__icon {
-    opacity: 1;
+  @media (hover: hover) and (pointer: fine) {
+    .copy-email:hover {
+      background: var(--surface-subtle);
+      color: var(--fg);
+    }
   }
 
   .copy-email__icon--check,
-  .copy-email[data-copied="true"] .copy-email__icon--copy {
+  .copy-email[data-copied] .copy-email__icon--copy {
     display: none;
   }
 
-  .copy-email[data-copied="true"] .copy-email__icon--check {
+  .copy-email[data-copied] .copy-email__icon--check {
     display: block;
   }
 
@@ -157,6 +148,7 @@ const { email = "c@luckenbach.io" } = Astro.props;
     left: 50%;
     bottom: 1.5rem;
     z-index: 1000;
+    max-inline-size: calc(100% - 2rem);
     padding: 0.55rem 0.95rem;
     border: 1px solid var(--fg);
     background: var(--fg);
@@ -170,7 +162,7 @@ const { email = "c@luckenbach.io" } = Astro.props;
     transform: translateX(-50%);
   }
 
-  :global(.copy-email-toast[data-visible="true"]) {
+  :global(.copy-email-toast[data-visible]) {
     opacity: 1;
   }
 </style>
