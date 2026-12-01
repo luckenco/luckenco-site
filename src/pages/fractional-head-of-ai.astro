@@ -1,5 +1,9 @@
 ---
-import CopyEmail from "../components/copy-email.astro";
+import Card from "../components/card.astro";
+import FactList from "../components/fact-list.astro";
+import FaqList from "../components/faq-list.astro";
+import OfferHero from "../components/offer-hero.astro";
+import SiteHeader from "../components/site-header.astro";
 import { fractionalFaq } from "../data/faq";
 import BaseLayout from "../layouts/base-layout.astro";
 import {
@@ -87,48 +91,11 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <article class="offer-shell">
-    <header class="masthead">
-      <a href="/">Constantin Luckenbach</a>
-      <nav aria-label="Site navigation">
-        <a href="/#sicher-ki">sicher ki</a>
-        <a href="/work">work</a>
-        <a href="/writing">writing</a>
-      </nav>
-    </header>
+    <SiteHeader variant="services" />
 
-    <header class="offer-hero">
-      <p class="kicker mono-accent">Fractional Leadership · Principal Engineering</p>
-      <h1>Fractional Head of AI</h1>
-      <p class="lead">
-        Part-time AI leadership for founders, CTOs, and digital agencies who need
-        someone to own roadmap, architecture, build-vs-buy, and production
-        execution—without hiring a full-time executive too early.
-      </p>
-      <div class="hero-actions">
-        <a
-          class="cta-primary"
-          href="https://cal.com/luckenbach/quick-chat"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Book an introductory call ↗
-        </a>
-        <CopyEmail />
-      </div>
-    </header>
+    <OfferHero />
 
-    <section class="facts" aria-label="Engagement summary">
-      <dl class="facts-grid">
-        {
-          facts.map((fact) => (
-            <div class="fact-item">
-              <dt class="mono-accent">{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </section>
+    <FactList label="Engagement summary" facts={facts} />
 
     <section class="section" aria-labelledby="when-it-fits">
       <h2 id="when-it-fits">When a Fractional Head of AI makes sense</h2>
@@ -156,10 +123,7 @@ const jsonLd = [
       <ul class="card-grid">
         {
           responsibilities.map((item) => (
-            <li class="card">
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
+            <Card variant="responsibility" title={item.title} description={item.text} />
           ))
         }
       </ul>
@@ -170,11 +134,7 @@ const jsonLd = [
       <ol class="steps-grid">
         {
           steps.map((step) => (
-            <li class="step-card">
-              <p class="mono-accent step-index">{step.index}</p>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
+            <Card variant="step" label={step.index} title={step.title} description={step.text} />
           ))
         }
       </ol>
@@ -182,16 +142,7 @@ const jsonLd = [
 
     <section class="section" aria-labelledby="faq-title">
       <h2 id="faq-title">Frequently asked questions</h2>
-      <dl class="faq-list">
-        {
-          fractionalFaq.map((entry) => (
-            <div class="faq-item" id={entry.id}>
-              <dt>{entry.question}</dt>
-              <dd>{entry.answer}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <FaqList entries={fractionalFaq} />
     </section>
   </article>
 </BaseLayout>
@@ -199,106 +150,6 @@ const jsonLd = [
 <style>
   .offer-shell {
     width: min(100%, 980px);
-  }
-
-  .masthead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding: 0.25rem 0 1.25rem;
-    border-bottom: 1px solid #e4e4e7;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-  }
-
-  .masthead a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    border: 0;
-  }
-
-  .masthead a:hover {
-    text-decoration: underline;
-  }
-
-  .masthead nav {
-    display: flex;
-    gap: 1.5rem;
-  }
-
-  .offer-hero {
-    padding: 3rem 0 2rem;
-    max-width: 44rem;
-  }
-
-  .kicker {
-    margin: 0 0 0.85rem;
-    font-size: 0.84rem;
-    color: var(--fg-muted);
-  }
-
-  h1 {
-    font-size: clamp(2.15rem, 1.5rem + 2.2vw, 3.2rem);
-    margin: 0 0 1.15rem;
-  }
-
-  .lead {
-    font-size: 1.08rem;
-    line-height: 1.68;
-    color: var(--fg-muted);
-    margin: 0 0 1.5rem;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem 1.25rem;
-  }
-
-  .cta-primary {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 46px;
-    padding: 0.6rem 1.1rem;
-    border: 1px solid var(--fg);
-    background: var(--fg);
-    color: var(--bg);
-    font-family: var(--font-mono);
-    font-size: 0.88rem;
-  }
-
-  .cta-primary:hover {
-    border-width: 1px;
-    background: #27272a;
-  }
-
-  .facts {
-    border-top: 1px solid #e4e4e7;
-    border-bottom: 1px solid #e4e4e7;
-    padding: 1.5rem 0;
-  }
-
-  .facts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-    gap: 1.25rem;
-    margin: 0;
-  }
-
-  .fact-item dt {
-    font-size: 0.78rem;
-    color: var(--fg-muted);
-    margin-bottom: 0.35rem;
-  }
-
-  .fact-item dd {
-    margin: 0;
-    font-size: 0.94rem;
-    line-height: 1.5;
-    color: var(--fg);
   }
 
   .section {
@@ -340,73 +191,7 @@ const jsonLd = [
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .card,
-  .step-card {
-    border: 1px solid #e4e4e7;
-    padding: 1.25rem;
-    background: #fff;
-  }
-
-  .step-card {
-    background: #fafafa;
-  }
-
-  .step-index {
-    margin: 0 0 0.5rem;
-    font-size: 0.8rem;
-    color: var(--fg-muted);
-  }
-
-  .card h3,
-  .step-card h3 {
-    font-size: 1.08rem;
-    margin: 0 0 0.5rem;
-  }
-
-  .card p,
-  .step-card p {
-    margin: 0;
-    font-size: 0.93rem;
-    line-height: 1.64;
-    color: var(--fg-muted);
-  }
-
-  .faq-list {
-    margin: 0;
-    border-top: 1px solid #e4e4e7;
-  }
-
-  .faq-item {
-    padding: 1.25rem 0;
-    border-bottom: 1px solid #e4e4e7;
-  }
-
-  .faq-item dt {
-    font-size: 1.04rem;
-    font-weight: 600;
-    line-height: 1.4;
-    margin-bottom: 0.45rem;
-  }
-
-  .faq-item dd {
-    margin: 0;
-    max-width: 66ch;
-    font-size: 0.95rem;
-    line-height: 1.66;
-    color: var(--fg-muted);
-  }
-
   @media (max-width: 767px) {
-    .masthead {
-      gap: 0.75rem;
-      padding-bottom: 0.75rem;
-      font-size: 0.78rem;
-    }
-
-    .masthead nav {
-      gap: 1rem;
-    }
-
     .card-grid,
     .steps-grid {
       grid-template-columns: 1fr;

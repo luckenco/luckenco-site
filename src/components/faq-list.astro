@@ -1,0 +1,45 @@
+---
+import type { FaqEntry } from "../data/faq";
+
+interface Props {
+  entries: readonly FaqEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<dl>
+  {entries.map(({ id, question, answer }) => (
+    <div id={id}>
+      <dt>{question}</dt>
+      <dd>{answer}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  dl {
+    margin: 0;
+    border-top: 1px solid #e4e4e7;
+  }
+
+  div {
+    padding: 1.15rem 0;
+    border-bottom: 1px solid #e4e4e7;
+  }
+
+  dt {
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.4rem;
+  }
+
+  dd {
+    margin: 0;
+    max-width: 66ch;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--fg-muted);
+  }
+</style>

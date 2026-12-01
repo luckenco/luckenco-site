@@ -1,0 +1,83 @@
+<section class="content">
+  <slot />
+</section>
+
+<style>
+  .content {
+    width: 100%;
+    font-size: var(--font-size-body-lg);
+    line-height: 1.8;
+  }
+
+  .content :global(h1),
+  .content :global(h2),
+  .content :global(h3),
+  .content :global(h4),
+  .content :global(h5),
+  .content :global(h6) {
+    margin: 2.75rem 0 1rem;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    font-family: var(--font-sans);
+  }
+
+  .content :global(p) {
+    margin: 0 0 1.15rem;
+    max-width: none;
+  }
+
+  .content :global(ul),
+  .content :global(ol) {
+    margin: 0 0 1.5rem;
+    padding-left: 1.35rem;
+  }
+
+  .content :global(blockquote) {
+    margin: 2rem 0;
+    font-size: 1.04em;
+  }
+
+  .content :global(pre),
+  .content :global(picture),
+  .content :global(img) {
+    margin: 1.25rem 0;
+    width: 100%;
+  }
+
+  .content :global(h1) {
+    font-size: clamp(1.65rem, 2vw, 2rem);
+  }
+
+  .content :global(h2) {
+    font-size: clamp(1.35rem, 1.4vw + 1rem, 1.8rem);
+  }
+
+  .content :global(h3) {
+    font-size: clamp(1.18rem, 1vw + 1rem, 1.4rem);
+  }
+
+  .content :global(li) {
+    margin-bottom: 0.55rem;
+    line-height: 1.75;
+  }
+
+  .content :global(code),
+  .content :global(pre) {
+    font-family: var(--font-mono);
+  }
+
+  .content :global(pre) {
+    box-sizing: border-box;
+    overflow-x: auto;
+  }
+
+  @media (max-width: 480px) {
+    .content :global(h1) {
+      font-size: 1.45rem;
+    }
+
+    .content :global(h2) {
+      font-size: 1.25rem;
+    }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+interface Props {
+  href: string;
+  external?: boolean;
+  mono?: boolean;
+}
+
+const { href, external = false, mono = false } = Astro.props;
+---
+
+<a
+  class:list={["primary-link", { mono }]}
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener noreferrer" : undefined}
+>
+  <slot />
+  {external && <span aria-hidden="true">↗</span>}
+</a>
+
+<style>
+  .primary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 46px;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background-color 150ms;
+  }
+
+  .primary-link:hover {
+    border-width: 1px;
+    background: #27272a;
+  }
+
+  .mono {
+    gap: 0.5ch;
+    padding: 0.6rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 400;
+  }
+</style>

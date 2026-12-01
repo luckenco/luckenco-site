@@ -1,0 +1,145 @@
+---
+import CopyEmail from "./copy-email.astro";
+import PrimaryLink from "./primary-link.astro";
+import SocialLinks from "./social-links.astro";
+
+interface Props {
+  heading?: "h1" | "h3";
+}
+
+const { heading: Heading = "h1" } = Astro.props;
+const ProofHeading = Heading === "h1" ? "h2" : "h4";
+---
+
+<section class="hero" aria-labelledby="home-title">
+  <p class="hero-kicker">Principal Systems &amp; AI Engineer</p>
+
+  <div class="hero-copy">
+    <Heading class="hero-title" id="home-title">
+      Hands-on AI and systems engineering, from first call to handover.
+    </Heading>
+
+    <p class="hero-support">
+      Engineering with business experience. I help founders, CTOs, and
+      agencies scope, build, and ship reliable AI systems.
+    </p>
+
+    <div class="hero-actions">
+      <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
+        Book a quick call
+      </PrimaryLink>
+    </div>
+
+    <section class="hero-proof" aria-labelledby="hero-proof-title">
+      <ProofHeading id="hero-proof-title" class="sr-only">Selected outcomes</ProofHeading>
+      <p>
+        Recent work: speeding up 3D ML training{" "}
+        <span class="proof-stat">20×</span> at Vertex GmbH, cutting manual
+        invoice review by <span class="proof-stat">52%</span> at
+        VisualRetail, and shipping live voice AI and legacy-system bridges
+        for automotive dealerships.
+      </p>
+    </section>
+
+    <div class="hero-contact">
+      <CopyEmail />
+      <SocialLinks />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 3.25rem 0 1rem;
+  }
+
+  .hero-kicker {
+    margin: 0 0 1.25rem;
+    font-size: 0.85rem;
+    color: var(--fg-muted);
+  }
+
+  .hero-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-areas:
+      "title support"
+      "title actions"
+      "proof socials";
+    column-gap: 3rem;
+    text-align: start;
+  }
+
+  .hero-title {
+    grid-area: title;
+    max-width: 15ch;
+    margin-bottom: 2rem;
+    font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.45rem);
+    font-weight: 650;
+  }
+
+  .hero-support {
+    grid-area: support;
+    align-self: end;
+    margin-bottom: 1.5rem;
+    font-size: 1.05rem;
+    line-height: 1.66;
+    color: var(--fg-muted);
+  }
+
+  .hero-actions {
+    grid-area: actions;
+    align-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-proof {
+    grid-area: proof;
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--fg-muted);
+  }
+
+  .hero-proof p {
+    margin: 0;
+    max-width: 56ch;
+  }
+
+  .proof-stat {
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  .hero-contact {
+    grid-area: socials;
+    align-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      padding: 2rem 0 0;
+    }
+
+    .hero-copy {
+      display: block;
+    }
+
+    .hero-title {
+      max-width: 22ch;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-support {
+      font-size: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,93 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  status?: string;
+  heading?: "h1" | "h3";
+}
+
+const {
+  title,
+  description,
+  publishedTime,
+  modifiedTime,
+  status,
+  heading: Heading = "h1",
+} = Astro.props;
+---
+
+<header>
+  {status && <p class="status mono-accent">{status}</p>}
+  <Heading class="heading">{title}</Heading>
+  <p class="subheading">{description}</p>
+  {publishedTime && (
+    <div class="metadata">
+      <time datetime={publishedTime}>{publishedTime.slice(0, 10)}</time>
+      {modifiedTime && <time datetime={modifiedTime}>(updated: {modifiedTime.slice(0, 10)})</time>}
+    </div>
+  )}
+</header>
+
+<style>
+  .status {
+    margin-bottom: 1rem;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  header {
+    margin-bottom: 3rem;
+    text-align: left;
+  }
+
+  .heading {
+    font-size: clamp(2.35rem, 5vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    margin: 0 0 1rem;
+    max-width: 14ch;
+  }
+
+  .subheading {
+    max-width: var(--measure-compact);
+    font-size: clamp(1.1rem, 1vw + 1rem, 1.35rem);
+    font-weight: 400;
+    line-height: 1.65;
+    margin: 0 0 1.25rem;
+    color: var(--fg-muted);
+  }
+
+  .metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: var(--font-size-meta);
+    color: var(--fg-muted);
+    margin-top: 0;
+    font-family: var(--font-mono);
+    letter-spacing: -0.015em;
+  }
+
+  @media (max-width: 480px) {
+    .heading {
+      font-size: clamp(2rem, 10vw, 2.5rem);
+    }
+
+    .subheading {
+      font-size: 1rem;
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    .metadata {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>

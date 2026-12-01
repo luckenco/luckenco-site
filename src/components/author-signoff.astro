@@ -1,0 +1,62 @@
+---
+import CopyEmail from "./copy-email.astro";
+---
+
+<aside class="author-signoff" aria-label="About the author">
+  <p class="author-kicker mono-accent">Written by Constantin Luckenbach</p>
+  <p class="author-bio">
+    Principal Systems &amp; AI Engineer, Fractional Head of AI, and
+    co-founder of{" "}
+    <a href="https://sicher-ki.de" target="_blank" rel="noopener noreferrer">Sicher KI</a>.
+    I help founders, technical leaders, and digital agencies scope,
+    architect, and ship production AI and software systems.
+  </p>
+  <div class="author-actions">
+    <a
+      class="author-cta"
+      href="https://cal.com/luckenbach/quick-chat"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Start a conversation ↗
+    </a>
+    <CopyEmail />
+  </div>
+</aside>
+
+<style>
+  .author-signoff {
+    margin-top: 4rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid #e4e4e7;
+  }
+
+  .author-kicker {
+    margin: 0 0 0.5rem;
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+  }
+
+  .author-bio {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    line-height: 1.66;
+    color: var(--fg-muted);
+  }
+
+  .author-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+  }
+
+  .author-cta {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    letter-spacing: -0.015em;
+  }
+</style>
