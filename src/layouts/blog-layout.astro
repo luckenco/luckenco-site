@@ -2,57 +2,79 @@
 import BaseHead from "../components/base-head.astro";
 import Footer from "../components/footer.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
+import type { Schema } from "../lib/seo/schema";
 
-const { title = SITE_TITLE, description = SITE_DESCRIPTION } = Astro.props;
+interface Props {
+  title?: string;
+  description?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  jsonLd?: Schema | readonly Schema[];
+}
+
+const {
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+} = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
-    <head>
-        <BaseHead title={title} description={description} />
-    </head>
-    <body class="font-sans">
-        <a class="skip-link" href="#main-content">Skip to content</a>
-        <main id="main-content">
-            <a href="/writing" class="page-back-link back-link">← writing</a>
-            <div class="content">
-                <slot />
-            </div>
-        </main>
-        <Footer />
-    </body>
+  <head>
+    <BaseHead
+      title={title}
+      description={description}
+      ogType="article"
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      jsonLd={jsonLd}
+    />
+  </head>
+  <body class="font-sans">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <main id="main-content">
+      <a href="/writing" class="page-back-link back-link">← writing</a>
+      <div class="content">
+        <slot />
+      </div>
+    </main>
+    <Footer />
+  </body>
 </html>
 
 <style>
-    main {
-        min-height: 100vh;
-        position: relative;
-        max-width: 72rem;
-        margin: 0 auto;
-        padding: 1.5rem 1rem 0;
+  main {
+    min-height: 100vh;
+    position: relative;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 0;
+  }
+
+  .content {
+    width: min(100%, var(--measure-prose));
+    margin: 0 auto;
+    padding: 4.5rem 0 4rem;
+  }
+
+  .back-link {
+    position: fixed;
+    top: 2rem;
+    left: 2rem;
+  }
+
+  @media (max-width: 640px) {
+    .back-link {
+      position: static;
+      display: block;
+      margin: 0 0 1.5rem;
     }
 
     .content {
-        width: min(100%, var(--measure-prose));
-        margin: 0 auto;
-        padding: 4.5rem 0 4rem;
+      padding: 0 0 4rem;
     }
-
-    .back-link {
-        position: fixed;
-        top: 2rem;
-        left: 2rem;
-    }
-
-    @media (max-width: 640px) {
-        .back-link {
-            position: static;
-            display: block;
-            margin: 0 0 1.5rem;
-        }
-
-        .content {
-            padding: 0 0 4rem;
-        }
-    }
+  }
 </style>

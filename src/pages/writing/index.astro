@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/base-layout.astro";
+import { breadcrumbSchema } from "../../lib/seo/schema";
 
 const posts = await getCollection("blog", ({ data }) => {
   return data.published;
@@ -31,6 +32,11 @@ const standalone = [
 <BaseLayout
     title="Writing | Constantin Luckenbach"
     description="Writing and explorations by Constantin Luckenbach."
+    markdownAlternate="/writing.md"
+    jsonLd={breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Writing", path: "/writing" },
+    ])}
 >
     <div class="writing-index">
         <a href="/" class="page-back-link back-link">← home</a>

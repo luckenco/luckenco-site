@@ -1,5 +1,14 @@
 {
   "version": 1,
-  "include": ["/", "/mcp"],
+  "include": [
+    "/",
+    "/work",
+    "/work/",
+    "/writing",
+    "/writing/",
+    "/fractional-head-of-ai",
+    "/fractional-head-of-ai/",
+    "/mcp"
+  ],
   "exclude": []
 }

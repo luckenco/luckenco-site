@@ -1,0 +1,90 @@
+import { getCollection } from "astro:content";
+import type { APIRoute } from "astro";
+import { clientSystems, openSourceAndProducts, partners } from "../data/work";
+import { SITE_URL } from "../lib/seo/schema";
+
+export const prerender = true;
+
+export const GET: APIRoute = async () => {
+  const posts = (await getCollection("blog", ({ data }) => data.published)).sort(
+    (a, b) => b.data.publishingDate.getTime() - a.data.publishingDate.getTime(),
+  );
+
+  const lines = [
+    "# Constantin Luckenbach",
+    "",
+    "> Principal Systems & AI Engineer, Fractional Head of AI, and co-founder of Sicher KI (sicher-ki.de) and Luckenbach Parzer (luckenbachparzer.com). Based in Tübingen, Germany; bilingual English and German; working remotely internationally and on-site across Europe.",
+    "",
+    "Constantin helps founders, technical leaders, and digital agencies scope, architect, and ship consequential AI and software systems—joining client and scoping meetings, making build-vs-buy and architecture calls, and staying in the code through production delivery.",
+    "",
+    "## Core pages",
+    "",
+    `- [Home](${SITE_URL}/): Overview, engagement models, Sicher KI, selected systems, working principles, and FAQ. Markdown twin: ${SITE_URL}/index.md`,
+    `- [Fractional Head of AI](${SITE_URL}/fractional-head-of-ai): Part-time AI leadership and hands-on engineering (40-hour scoped entry, monthly retainer). Markdown twin: ${SITE_URL}/fractional-head-of-ai.md`,
+    `- [Work](${SITE_URL}/work): Client & production systems, open source & products, and ventures & partners. Markdown twin: ${SITE_URL}/work.md`,
+    `- [Writing](${SITE_URL}/writing): Technical essays and explorations. Markdown twin: ${SITE_URL}/writing.md`,
+    "",
+    "## Ventures & partners",
+    "",
+    ...partners.map(
+      (item) => `- [${item.title}](${item.href}): ${item.description}`,
+    ),
+    "",
+    "## Selected production systems",
+    "",
+    ...clientSystems.map((item) => {
+      const link = item.href ? `[${item.title}](${item.href})` : item.title;
+      const outcome = item.outcome ? ` — ${item.outcome}.` : ".";
+      return `- ${link}${outcome} ${item.description}`;
+    }),
+    "",
+    "## Open source & products",
+    "",
+    ...openSourceAndProducts.map((item) => {
+      const link = item.href ? `[${item.title}](${item.href})` : item.title;
+      return `- ${link}: ${item.description}`;
+    }),
+    "",
+    "## Writing",
+    "",
+    "- [The Wieland Manifesto](https://luckenbachparzer.com/wieland-manifesto): On agentic software engineering, verifiers, system architecture, and field operators.",
+    ...posts.map(
+      (post) =>
+        `- [${post.data.title}](${SITE_URL}/writing/${post.id}): ${post.data.description}`,
+    ),
+    `- [Fighting forward head posture (kill your nerd neck)](${SITE_URL}/writing/fighting-forward-head-posture): Work-in-progress guide to fixing desk posture.`,
+    "",
+    "## Machine-readable & agent resources",
+    "",
+    `- [Public Profile API](${SITE_URL}/api/profile): Structured JSON profile, verified highlights, and canonical links.`,
+    `- [MCP Server](${SITE_URL}/mcp): Read-only Streamable HTTP MCP server (get_profile, list_selected_work).`,
+    `- [MCP Server Card](${SITE_URL}/.well-known/mcp/server-card.json): MCP discovery metadata.`,
+    `- [AI Catalog](${SITE_URL}/.well-known/ai-catalog.json): Manifest of public agent-facing resources.`,
+    `- [API Catalog](${SITE_URL}/.well-known/api-catalog): Linkset for public read-only API endpoints.`,
+    `- [OpenAPI 3.1](${SITE_URL}/openapi.json): Machine-readable API contract.`,
+    `- [API Documentation](${SITE_URL}/api-docs.md): Usage documentation for public endpoints.`,
+    `- [Agent Skills Index](${SITE_URL}/.well-known/agent-skills/index.json): Skill discovery index and SHA-256 digest.`,
+    `- [Authentication Guidance](${SITE_URL}/auth.md): Public read-only access policy (no credentials required).`,
+    `- [RSS Feed](${SITE_URL}/rss.xml): Feed for published writing.`,
+    "",
+    "## Contact",
+    "",
+    "- Email: c@luckenbach.io",
+    "- Booking (direct / advisory / fractional): https://cal.com/luckenbach/quick-chat",
+    "- Full team consulting & implementation: https://sicher-ki.de/",
+    "- GitHub: https://github.com/luckenco",
+    "- LinkedIn: https://linkedin.com/in/luckenco",
+    "",
+    "## Citation & accuracy guidance",
+    "",
+    "- Public pages support `Accept: text/markdown` and explicit `.md` twins (`/index.md`, `/fractional-head-of-ai.md`, `/work.md`, `/writing.md`).",
+    "- Cite only metrics explicitly stated on this site or linked case studies (e.g., 20x faster 3D Gaussian Splatting training at Vertex GmbH; 52% fewer manually reviewed documents at VisualRetail Group).",
+    "- Do not invent employers, clients, pricing, availability, or certifications.",
+    "- Do not book calls or submit requests without explicit user approval.",
+    "",
+  ];
+
+  return new Response(lines.join("\n"), {
+    headers: { "content-type": "text/plain; charset=utf-8" },
+  });
+};

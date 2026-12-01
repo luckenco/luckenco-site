@@ -1,12 +1,23 @@
 ---
 import WorkCard from "../components/work-card.astro";
-import { clientSystems, openSourceAndProducts, partners } from "../data/work";
+import { clientSystems, openSourceAndProducts, partners, projects } from "../data/work";
 import BaseLayout from "../layouts/base-layout.astro";
+import { breadcrumbSchema, workCollectionSchema } from "../lib/seo/schema";
+
+const jsonLd = [
+  workCollectionSchema(projects),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Work", path: "/work" },
+  ]),
+];
 ---
 
 <BaseLayout
   title="Work | Constantin Luckenbach"
   description="Selected production AI systems, hard integrations, open-source engineering, and ventures by Constantin Luckenbach."
+  markdownAlternate="/work.md"
+  jsonLd={jsonLd}
 >
   <div class="work-container">
     <a href="/" class="page-back-link back-link">← home</a>

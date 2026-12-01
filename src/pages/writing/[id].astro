@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import BlogLayout from "../../layouts/blog-layout.astro";
+import { articleSchema, breadcrumbSchema } from "../../lib/seo/schema";
 
 export const prerender = true;
 
@@ -18,9 +19,33 @@ const { Content } = await render(post);
 const formatDate = (date: Date) => {
   return date.toISOString().split("T")[0];
 };
+
+const path = `/writing/${post.id}`;
+const publishedTime = post.data.publishingDate.toISOString();
+const modifiedTime = post.data.updateDate?.toISOString();
+const jsonLd = [
+  articleSchema({
+    path,
+    title: post.data.title,
+    description: post.data.description,
+    publishedTime,
+    modifiedTime,
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Writing", path: "/writing" },
+    { name: post.data.title, path },
+  ]),
+];
 ---
 
-<BlogLayout title={`${post.data.title} | Constantin Luckenbach`} description={post.data.description}>
+<BlogLayout
+  title={`${post.data.title} | Constantin Luckenbach`}
+  description={post.data.description}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+  jsonLd={jsonLd}
+>
     <article>
         <header>
             <h1 class="heading">{post.data.title}</h1>

@@ -1,12 +1,31 @@
 ---
 import BlogLayout from "../../layouts/blog-layout.astro";
+import { articleSchema, breadcrumbSchema } from "../../lib/seo/schema";
 
 export const prerender = true;
+
+const path = "/writing/fighting-forward-head-posture";
+const pageTitle = "Fighting forward head posture (kill your nerd neck)";
+const pageDescription =
+  "Notes on fixing forward head posture and nerd neck.";
+const jsonLd = [
+  articleSchema({
+    path,
+    title: pageTitle,
+    description: pageDescription,
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Writing", path: "/writing" },
+    { name: pageTitle, path },
+  ]),
+];
 ---
 
 <BlogLayout
-    title="Fighting forward head posture (kill your nerd neck) | Constantin Luckenbach"
-    description="Notes on fixing forward head posture and nerd neck."
+    title={`${pageTitle} | Constantin Luckenbach`}
+    description={pageDescription}
+    jsonLd={jsonLd}
 >
     <article>
         <header>
