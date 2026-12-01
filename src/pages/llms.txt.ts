@@ -6,7 +6,9 @@ import { SITE_URL } from "../lib/seo/schema";
 export const prerender = true;
 
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection("blog", ({ data }) => data.published)).sort(
+  const posts = (
+    await getCollection("blog", ({ data }) => data.published)
+  ).sort(
     (a, b) => b.data.publishingDate.getTime() - a.data.publishingDate.getTime(),
   );
 
@@ -48,16 +50,18 @@ export const GET: APIRoute = async () => {
     "## Writing",
     "",
     "- [The Wieland Manifesto](https://luckenbachparzer.com/wieland-manifesto): On agentic software engineering, verifiers, system architecture, and field operators.",
+    "- [Sicher KI Podcast (DE)](https://sicher-ki.de/podcast): Weekly German AI podcast with Philipp Parzer covering new models, tools, and practical takeaways.",
+    "- [KI-Briefing (DE)](https://sicher-ki.de/ki-briefing): Daily German AI briefing published through Sicher KI.",
     ...posts.map(
       (post) =>
-        `- [${post.data.title}](${SITE_URL}/writing/${post.id}): ${post.data.description}`,
+        `- [${post.data.title}](${SITE_URL}/writing/${post.id}): ${post.data.description} (Markdown twin: ${SITE_URL}/writing/${post.id}.md)`,
     ),
     `- [Fighting forward head posture (kill your nerd neck)](${SITE_URL}/writing/fighting-forward-head-posture): Work-in-progress guide to fixing desk posture.`,
     "",
     "## Machine-readable & agent resources",
     "",
     `- [Public Profile API](${SITE_URL}/api/profile): Structured JSON profile, verified highlights, and canonical links.`,
-    `- [MCP Server](${SITE_URL}/mcp): Read-only Streamable HTTP MCP server (get_profile, list_selected_work).`,
+    `- [MCP Server](${SITE_URL}/mcp): Read-only Streamable HTTP MCP server (get_profile, list_selected_work, get_faq).`,
     `- [MCP Server Card](${SITE_URL}/.well-known/mcp/server-card.json): MCP discovery metadata.`,
     `- [AI Catalog](${SITE_URL}/.well-known/ai-catalog.json): Manifest of public agent-facing resources.`,
     `- [API Catalog](${SITE_URL}/.well-known/api-catalog): Linkset for public read-only API endpoints.`,

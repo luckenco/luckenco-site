@@ -1,11 +1,7 @@
 ---
 import "../styles/global.css";
-import {
-  DEFAULT_OG_IMAGE,
-  DEFAULT_OG_IMAGE_ALT,
-  SITE_NAME,
-} from "../consts";
-import { SITE_URL, type Schema, siteSchema } from "../lib/seo/schema";
+import { DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_NAME } from "../consts";
+import { type Schema, SITE_URL, siteSchema } from "../lib/seo/schema";
 import JsonLd from "./json-ld.astro";
 
 interface Props {
@@ -42,11 +38,7 @@ const {
 
 const socialImageURL = new URL(image, Astro.site ?? SITE_URL);
 const isProduction = Astro.site?.origin === Astro.url.origin;
-const extraSchemas = jsonLd
-  ? Array.isArray(jsonLd)
-    ? jsonLd
-    : [jsonLd]
-  : [];
+const extraSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!-- Global -->
@@ -65,6 +57,11 @@ const extraSchemas = jsonLd
 
 <link rel="canonical" href={canonicalURL} />
 {noindex && <meta name="robots" content="noindex, follow" />}
+
+<!-- Cross-platform identity verification -->
+<link rel="me" href="https://github.com/luckenco" />
+<link rel="me" href="https://linkedin.com/in/luckenco" />
+<link rel="me" href="https://x.com/luckenco" />
 
 <!-- Feeds & Agent Discovery -->
 {

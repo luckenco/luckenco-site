@@ -58,6 +58,39 @@ const WORK = [
   },
 ];
 
+const FAQ = [
+  {
+    topic: "solo-vs-sicher-ki",
+    question: "Should I reach out to you directly or through Sicher KI?",
+    answer:
+      "Reach out directly for Principal Systems & AI Engineering, Fractional Head of AI, technical advisory, or a senior partner joining client scoping and architecture calls. For full end-to-end consulting, assessments, and implementation with a two-founder delivery team, Constantin works with Philipp Parzer through Sicher KI (https://sicher-ki.de/).",
+  },
+  {
+    topic: "agency-partnering",
+    question: "Do you work with digital agencies and product studios?",
+    answer:
+      "Yes. Constantin regularly joins client pitch and feasibility meetings, scopes complex AI or backend work honestly, evaluates options or engineering talent, and delivers the hard systems layer as a technical partner.",
+  },
+  {
+    topic: "how-engagements-start",
+    question: "How does a typical engagement start?",
+    answer:
+      "Every engagement starts with a free introductory call, followed by either a scoped Fractional Head of AI / advisory block (typically 40 hours), an assessment workshop via Sicher KI, or a clearly scoped production implementation.",
+  },
+  {
+    topic: "fractional-head-of-ai",
+    question: "What does a Fractional Head of AI actually own?",
+    answer:
+      "Roadmap, architecture, build-vs-buy decisions (SaaS vs. custom vs. local/EU models), evaluation standards, vendor and engineering-talent assessment, and hands-on production delivery—starting with a scoped 40-hour block and continuing monthly as needed.",
+  },
+  {
+    topic: "remote-and-onsite",
+    question: "Where are you based, and do you work internationally?",
+    answer:
+      "Based in Tübingen, Germany; bilingual in English and German; working remotely internationally and on-site across Europe.",
+  },
+];
+
 const TOOLS = [
   {
     name: "get_profile",
@@ -73,6 +106,16 @@ const TOOLS = [
     name: "list_selected_work",
     description:
       "List selected systems projects and concise descriptions of their outcomes.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    },
+  },
+  {
+    name: "get_faq",
+    description:
+      "Get answers to common questions about working with Constantin directly vs. Sicher KI, agency partnering, Fractional Head of AI scope, and availability.",
     inputSchema: {
       type: "object",
       properties: {},
@@ -144,6 +187,12 @@ export async function onRequest(context) {
     if (params?.name === "list_selected_work") {
       return result(id, {
         content: [{ type: "text", text: JSON.stringify(WORK, null, 2) }],
+      });
+    }
+
+    if (params?.name === "get_faq") {
+      return result(id, {
+        content: [{ type: "text", text: JSON.stringify(FAQ, null, 2) }],
       });
     }
 

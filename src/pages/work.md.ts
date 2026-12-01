@@ -13,7 +13,9 @@ export const GET: APIRoute = () => {
       ...(item.outcome ? [`**${item.outcome}**`, ""] : []),
       item.description,
       "",
-      ...(item.href && item.linkLabel ? [`[${item.linkLabel}](${item.href})`, ""] : []),
+      ...(item.href && item.linkLabel
+        ? [`[${item.linkLabel}](${item.href})`, ""]
+        : []),
     ]);
 
   const lines = [

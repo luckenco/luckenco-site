@@ -14,7 +14,9 @@ const escapeXml = (value: string) =>
     .replaceAll("'", "&apos;");
 
 export const GET: APIRoute = async () => {
-  const posts = (await getCollection("blog", ({ data }) => data.published)).sort(
+  const posts = (
+    await getCollection("blog", ({ data }) => data.published)
+  ).sort(
     (a, b) => b.data.publishingDate.getTime() - a.data.publishingDate.getTime(),
   );
 
