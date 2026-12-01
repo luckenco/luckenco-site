@@ -1,5 +1,9 @@
 import type { APIRoute } from "astro";
-import { clientSystems, openSourceAndProducts, partners } from "../data/work";
+import {
+  clientSystems,
+  openSourceAndProducts,
+  venturesAndPartners,
+} from "../data/work";
 import { SITE_URL } from "../lib/seo/schema";
 
 export const prerender = true;
@@ -26,7 +30,7 @@ export const GET: APIRoute = () => {
     "",
     "# Work — Constantin Luckenbach",
     "",
-    "I partner with founders, engineering leaders, and digital agencies on consequential AI and software systems—from technical scoping and architecture through production delivery. For full team engagements, I work through [Sicher KI](https://sicher-ki.de/).",
+    "Taking on select projects in AI systems, automation, and software built for real production constraints. For larger team builds, I work with Philipp Parzer through [Sicher KI](https://sicher-ki.de/).",
     "",
     "## Client & Production Systems",
     "",
@@ -36,7 +40,7 @@ export const GET: APIRoute = () => {
     ...renderItems(openSourceAndProducts),
     "## Ventures & Partners",
     "",
-    ...renderItems(partners),
+    ...renderItems(venturesAndPartners),
   ];
 
   return new Response(lines.join("\n"), {

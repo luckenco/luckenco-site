@@ -13,25 +13,12 @@ export type WorkCardItem = {
 
 export const clientSystems: WorkCardItem[] = [
   {
-    id: "vienna-ai-company",
-    title: "LISA",
-    category: "Automotive AI Platform",
-    outcome:
-      "Live phone reception, multi-tenant retrieval, and legacy DMS bridges",
-    description:
-      "Helped move an investor-backed automotive AI platform from demos into live dealership pilots—owning the German voice call system and evaluation harness, core knowledge retrieval and document ingestion, cloud infrastructure, and zero-trust bridges into legacy dealership software without usable APIs.",
-    image: "/img/lisa.png",
-    imageAlt: "LISA logo",
-    href: "https://lisa.aicompany.at/",
-    linkLabel: "Visit LISA →",
-  },
-  {
     id: "vertex",
     title: "Vertex GmbH",
-    category: "3D ML & Print Commerce",
-    outcome: "20× faster 3D training · ~41% faster container slicing benchmark",
+    category: "3D Scanning & Printing",
+    outcome: "3D model training in 1/20 of the original time",
     description:
-      "Cut 3D Gaussian Splatting training time by a factor of 20 by connecting a closed 3D scanner workflow to cloud GPU pipelines, built an instant 3D print quoting and containerized slicing backend, and delivered an AI-assisted event operations system.",
+      "Vertex’s scanner processed 3D captures locally, and training was slow. I connected the closed scanner system to cloud GPUs and sped up Gaussian Splatting training. I also built instant 3D print quotes and an AI-assisted event operations system.",
     href: "https://sicher-ki.de/projekte/vertex-gmbh-3d-und-event-optimierung",
     linkLabel: "Read case study →",
   },
@@ -41,39 +28,42 @@ export const clientSystems: WorkCardItem[] = [
     category: "Operations Automation",
     outcome: "52% fewer documents requiring manual review",
     description:
-      "Built a stateless Rust and Azure Document Intelligence invoice pipeline embedded directly inside Email and SharePoint—reconciling international trade documents against ERP price lists and routing only edge cases to the team.",
+      "The team spent time manually checking trade invoices. I built a pipeline that checks invoice prices against the company’s price lists and sends exceptions to the team, inside the email and SharePoint workflow they already used.",
     href: "https://sicher-ki.de/projekte/visualretail-group-hong-kong-rechnungsautomatisierung",
     linkLabel: "Read case study →",
+  },
+  {
+    id: "vienna-ai-company",
+    title: "LISA",
+    category: "Automotive AI Platform",
+    outcome:
+      "Live phone reception, multi-tenant retrieval, and legacy DMS bridges",
+    description:
+      "Backed by automotive-industry investors, LISA moved from demos into live dealership pilots. I built the German voice call system and eval harness, knowledge retrieval and document ingestion, AWS infrastructure, and a zero-trust bridge to legacy dealership software without a usable API.",
+    image: "/img/lisa.png",
+    imageAlt: "LISA logo",
+    href: "https://lisa.aicompany.at/",
+    linkLabel: "Visit LISA →",
   },
   {
     id: "shapeid",
     title: "shapeID",
     category: "Hardware-to-Cloud 3D",
-    outcome: "End-to-end capture, GPU reconstruction, and mobile platform",
+    outcome: "View a private, interactive 3D body scan on your phone",
     description:
-      "Reverse-engineered a multi-camera 3D body scanner protocol and built the native desktop capture controller, cloud GPU Gaussian splatting pipeline, and Rust/Cloudflare backend serving private interactive 3D models to a mobile app.",
+      "I connected a multi-camera body scanner to the mobile app by building the desktop capture controller, cloud GPU reconstruction pipeline, and backend that delivers the finished model.",
     image: "/img/shape.png",
     imageAlt: "shapeID logo",
     href: "https://shapeid.io/?ref=luckenco",
     linkLabel: "Visit shapeID →",
   },
   {
-    id: "wieland",
-    title: "WIELAND-1",
-    category: "Agentic Software Engineering",
-    outcome: "Mobile-first coding agent environment for high-trust teams",
-    description:
-      "Built with Philipp Parzer: a security-focused coding agent environment designed for operators working in the field—combining sandboxed cloud execution, strict credential scoping, and native mobile dictation.",
-    href: "https://luckenbachparzer.com/wieland-manifesto",
-    linkLabel: "Read the Wieland Manifesto →",
-  },
-  {
     id: "steriscan",
     title: "SteriScan & Local Clinical AI",
     category: "On-Premises Healthcare",
-    outcome: "Clinic-hosted sterilization workflows and private on-site AI",
+    outcome: "Track sterilization tasks on the clinic’s own infrastructure",
     description:
-      "Extended an on-premises Go and PostgreSQL sterilization-tracking system with an NFC/QR mobile check-in app and transactional idempotency, alongside locally hosted AI tooling for confidential medical research.",
+      "I extended the clinic’s tracking system so staff can scan a station’s QR code, identify themselves with a tap, and record completed tasks. I also helped set up an AI research tool that processes documents on-site rather than sending them to an external AI service.",
     href: "https://sicher-ki.de/projekte/zahnarztpraxis-im-businesspark-qm-automatisierung-und-lokale-ki",
     linkLabel: "Read case study →",
   },
@@ -81,71 +71,83 @@ export const clientSystems: WorkCardItem[] = [
     id: "swiss-proptech",
     title: "Swiss PropTech Systems",
     category: "Real Estate Data & Platform",
-    outcome: "Typed public SDK, geospatial SaaS, and listing deduplication",
+    outcome: "Rent analysis, natural-hazard data, and fewer duplicate listings",
     description:
-      "Served as Tech Lead at a Swiss PropTech company—building rent-analysis SaaS flows, a typed natural-hazards client SDK, cloud infrastructure, and property-listing deduplication experiments across nationwide data.",
+      "As tech lead, I built workflows for analyzing rents, a client library for accessing natural-hazard data, and a system to identify duplicate property listings across Switzerland.",
   },
   {
     id: "sales-to-crm-ai-agent",
-    title: "Field-Notes-to-CRM Extraction",
-    category: "Applied AI & Evaluation",
-    outcome: "93.2% combined benchmark pass rate · ~3s extraction latency",
+    title: "Sales Notes to CRM",
+    category: "AI Extraction & Evaluation",
+    outcome: "93.2% combined benchmark pass rate · ~3s per extraction",
     description:
-      "Engineered a structured extraction pipeline turning unstructured sales notes into CRM entities, paired with an automated multi-model benchmark and LLM-as-a-judge completeness harness.",
+      "I built a pipeline that turns free-form sales notes into structured CRM records, with automated tests to compare models and check whether the extracted records were complete.",
   },
 ];
 
 export const openSourceAndProducts: WorkCardItem[] = [
   {
-    id: "rsai",
-    title: "rsai.dev",
-    category: "Open Source · Rust",
-    outcome: "Compile-time type safety for LLM outputs and tool loops",
+    id: "repsquid",
+    title: "Repsquid",
+    category: "iOS App",
+    outcome: "Fast, distraction-free workout tracking on iPhone",
     description:
-      "Published Rust LLM library (crates.io) using procedural macros, strict JSON Schema normalization across providers, dependency-injected tools, and bounded execution guarantees.",
-    image: "/img/rsai.png",
-    imageAlt: "rsai.dev logo",
-    href: "https://rsai.dev?ref=luckenco",
-    linkLabel: "View rsai.dev →",
+      "An iPhone workout tracker built to stay out of your way at the gym. Log sets and rest timers straight from the Lock Screen, with your training history synced across devices.",
+    href: "https://repsquid.com/",
+    linkLabel: "Visit Repsquid →",
   },
   {
     id: "stackscout",
     title: "StackScout",
-    category: "Developer Tooling · Rust",
-    outcome: "Semantic call-graph diffs for coding-agent review",
+    category: "Developer Tool",
+    outcome: "See what AI-written changes touch beyond the diff",
     description:
-      "Resident Rust and Tree-sitter call-graph diff daemon over Unix sockets with OS peer authentication, immutable snapshots, and bounded traversal built specifically for reviewing agent-authored changes.",
+      "StackScout compares which functions call one another before and after a code change, so reviewers can spot changes a line-by-line diff doesn’t make obvious.",
     href: "https://github.com/luckenco/stackscout",
     linkLabel: "View on GitHub →",
   },
   {
     id: "ttrs",
     title: "ttrs",
-    category: "Distributed Systems · Rust / Wasm",
-    outcome:
-      "One Rust core running natively on SQLite and in Cloudflare Durable Objects",
+    category: "Productivity Tool",
+    outcome: "Offline-first time and retainer tracking",
     description:
-      "Local-first time and retainer tracker whose shared Rust domain core compiles to WebAssembly inside Cloudflare SQLite Durable Objects, with fsync’d write journals, idempotency receipts, and verified R2 backups.",
+      "Log hours and track retainers without an internet connection. ttrs syncs across devices and keeps automatic backups.",
     href: "https://github.com/luckenco/ttrs",
     linkLabel: "View on GitHub →",
   },
   {
-    id: "repsquid",
-    title: "Repsquid",
-    category: "Native iOS · Swift 6",
-    outcome: "Shipped consumer App Store product",
+    id: "rsai",
+    title: "rsai.dev",
+    category: "Open Source Library",
+    outcome: "Safer, more predictable AI integrations in Rust",
     description:
-      "Solo-built native iOS workout tracker featuring SwiftData/CloudKit sync with automated schema-drift checks, interactive Lock Screen Live Activities, StoreKit 2, and visual-regression CI.",
+      "An open-source Rust library that makes AI model outputs and tool calls predictable. Catches mismatched data shapes before code ships and keeps agent loops from running away.",
+    image: "/img/rsai.png",
+    imageAlt: "rsai.dev logo",
+    href: "https://rsai.dev?ref=luckenco",
+    linkLabel: "View rsai.dev →",
   },
 ];
 
-export const partners: WorkCardItem[] = [
+const wieland: WorkCardItem = {
+  id: "wieland",
+  title: "WIELAND-1",
+  category: "Venture Project · Developer Tools",
+  outcome: "Run cloud coding agents from a phone",
+  description:
+    "I co-created WIELAND-1 with Philipp Parzer for developers working away from their desks. Agents run in isolated cloud environments with limited credentials, and the mobile interface supports dictation.",
+  href: "https://luckenbachparzer.com/wieland-manifesto",
+  linkLabel: "Read the Wieland Manifesto →",
+};
+
+export const venturesAndPartners: WorkCardItem[] = [
   {
     id: "partner-sicher-ki",
     title: "Sicher KI",
     category: "Co-founded Consultancy",
     description:
-      "Two-founder AI and software consultancy run with Philipp Parzer—delivering AI assessments, custom production systems, local/EU deployments, and Fractional Head of AI leadership.",
+      "Two-founder AI and software consultancy with Philipp Parzer. AI assessments, custom production systems, local or EU deployments, and Fractional Head of AI.",
     image: "/img/sicher.png",
     imageAlt: "Sicher KI logo",
     href: "https://www.sicher-ki.de/",
@@ -156,16 +158,19 @@ export const partners: WorkCardItem[] = [
     title: "Luckenbach Parzer",
     category: "Co-founded Venture",
     description:
-      "Joint venture with Philipp Parzer building MIMIR-1 (terrain reconstruction and realistic training simulation) and WIELAND-1 (mobile-first coding agent environment for security-conscious teams).",
+      "I co-founded this venture with Philipp Parzer. Our projects include MIMIR-1, a system for terrain reconstruction and training simulation.",
+    image: "/img/luckenbach-parzer.png",
+    imageAlt: "Luckenbach Parzer website screenshot",
     href: "https://luckenbachparzer.com/",
     linkLabel: "Visit luckenbachparzer.com →",
   },
+  wieland,
   {
     id: "partner-adler-studio",
     title: "adler.studio",
     category: "Partner Studio",
     description:
-      "Vienna-based product and design studio founded by Philipp Parzer—long-term partner across client platforms, 3D products, and Sicher KI.",
+      "Vienna-based product and design studio founded by Philipp Parzer. Long-term partner across client platforms, 3D products, and Sicher KI.",
     image: "/img/adler.png",
     imageAlt: "adler.studio logo",
     href: "https://www.adler.studio/?ref=luckenbach",
@@ -176,4 +181,5 @@ export const partners: WorkCardItem[] = [
 export const projects: WorkCardItem[] = [
   ...clientSystems,
   ...openSourceAndProducts,
+  wieland,
 ];

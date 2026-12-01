@@ -49,12 +49,12 @@ const WORK = [
   {
     name: "shapeID",
     result:
-      "Reverse-engineered a multi-camera 3D scanner workflow and built capture, GPU reconstruction, and backend infrastructure for private interactive 3D models.",
+      "Connected a multi-camera 3D scanner workflow to capture, GPU reconstruction, and backend infrastructure for private interactive 3D models.",
   },
   {
     name: "WIELAND-1",
     result:
-      "Mobile-first coding agent environment built with Philipp Parzer for security-conscious teams (https://luckenbachparzer.com/wieland-manifesto).",
+      "Mobile-first coding agent environment for security-conscious teams (https://luckenbachparzer.com/wieland-manifesto).",
   },
 ];
 
