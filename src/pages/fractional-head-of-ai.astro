@@ -1,4 +1,5 @@
 ---
+import CopyEmail from "../components/copy-email.astro";
 import { fractionalFaq } from "../data/faq";
 import BaseLayout from "../layouts/base-layout.astro";
 import {
@@ -112,7 +113,7 @@ const jsonLd = [
         >
           Book an introductory call ↗
         </a>
-        <a class="cta-secondary" href="mailto:c@luckenbach.io">c@luckenbach.io</a>
+        <CopyEmail />
       </div>
     </header>
 
@@ -272,22 +273,6 @@ const jsonLd = [
   .cta-primary:hover {
     border-width: 1px;
     background: #27272a;
-  }
-
-  .cta-secondary {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    font-family: var(--font-mono);
-    font-size: 0.88rem;
-    color: var(--fg-muted);
-    border-bottom: 1px solid #d4d4d8;
-  }
-
-  .cta-secondary:hover {
-    color: var(--fg);
-    border-bottom-color: var(--fg);
-    border-bottom-width: 1px;
   }
 
   .facts {

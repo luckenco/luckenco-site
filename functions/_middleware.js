@@ -14,6 +14,15 @@ const MARKDOWN_TWINS = new Map([
   ["/fractional-head-of-ai", "/fractional-head-of-ai.md"],
 ]);
 
+function resolveMarkdownTwin(normalized) {
+  const direct = MARKDOWN_TWINS.get(normalized);
+  if (direct) return direct;
+  if (/^\/writing\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(normalized)) {
+    return `${normalized}.md`;
+  }
+  return null;
+}
+
 function normalizePath(pathname) {
   return pathname.replace(/\/+$/, "") || "/";
 }
@@ -53,7 +62,7 @@ export async function onRequest(context) {
   }
 
   const normalized = normalizePath(url.pathname);
-  const twinPath = MARKDOWN_TWINS.get(normalized);
+  const twinPath = resolveMarkdownTwin(normalized);
   if (!twinPath) {
     return context.next();
   }

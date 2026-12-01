@@ -1,0 +1,103 @@
+---
+interface Props {
+  email?: string;
+}
+
+const { email = "c@luckenbach.io" } = Astro.props;
+---
+
+<span class="copy-email" data-copy-email>
+  <a class="copy-email__link" href={`mailto:${email}`}>{email}</a>
+  <button
+    type="button"
+    class="copy-email__btn"
+    data-email={email}
+    aria-label={`Copy ${email}`}
+  >
+    copy
+  </button>
+</span>
+
+<script is:inline>
+  if (!window.__luckenbachCopyEmailBound) {
+    window.__luckenbachCopyEmailBound = true;
+    document.addEventListener("click", async (event) => {
+      const btn = event.target?.closest?.(".copy-email__btn");
+      if (!btn) return;
+      const email = btn.getAttribute("data-email");
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        const prev = btn.textContent;
+        btn.textContent = "copied";
+        btn.setAttribute("data-copied", "true");
+        window.setTimeout(() => {
+          btn.textContent = prev || "copy";
+          btn.removeAttribute("data-copied");
+        }, 1800);
+      } catch {
+        // Fallback: select via promptless mailto if clipboard is unavailable.
+      }
+    });
+  }
+</script>
+
+<style>
+  .copy-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    letter-spacing: -0.015em;
+  }
+
+  .copy-email__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: var(--fg-muted);
+    border-bottom: 1px solid #d4d4d8;
+  }
+
+  .copy-email__link:hover {
+    color: var(--fg);
+    border-bottom-color: var(--fg);
+    border-bottom-width: 1px;
+  }
+
+  .copy-email__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 28px;
+    padding: 0.15rem 0.5rem;
+    border: 1px solid #d4d4d8;
+    background: #fafafa;
+    color: var(--fg-muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: border-color 150ms, color 150ms, background-color 150ms;
+  }
+
+  .copy-email__btn:hover {
+    border-color: var(--fg);
+    color: var(--fg);
+    background: #fff;
+  }
+
+  .copy-email__btn[data-copied="true"] {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  @media (max-width: 640px) {
+    .copy-email__btn {
+      min-block-size: 36px;
+      padding: 0.25rem 0.65rem;
+    }
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from "../layouts/base-layout.astro";
+---
+
+<BaseLayout
+  title="Page not found | Constantin Luckenbach"
+  description="The page you requested does not exist on luckenbach.io."
+  noindex={true}
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <p class="kicker mono-accent">404</p>
+    <h1 id="not-found-title">This page doesn’t exist.</h1>
+    <p class="message">
+      It may have moved or been removed. Here are the main places on this site:
+    </p>
+    <nav aria-label="Main pages" class="links mono-accent">
+      <a href="/">← Home</a>
+      <a href="/fractional-head-of-ai">Fractional Head of AI →</a>
+      <a href="/work">Work →</a>
+      <a href="/writing">Writing →</a>
+    </nav>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    width: min(100%, 38rem);
+    padding: 2rem 0;
+  }
+
+  .kicker {
+    margin: 0 0 0.75rem;
+    color: var(--fg-muted);
+    font-size: 0.88rem;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 1.5rem + 2vw, 2.9rem);
+    margin: 0 0 0.9rem;
+  }
+
+  .message {
+    margin: 0 0 1.75rem;
+    color: var(--fg-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+  }
+</style>

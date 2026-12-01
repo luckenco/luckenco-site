@@ -2,6 +2,7 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
 const EXCLUDED_SITEMAP_PATHS = new Set([
+  "/404/",
   "/agb/",
   "/datenschutz/",
   "/impressum/",

@@ -1,4 +1,5 @@
 ---
+import CopyEmail from "../components/copy-email.astro";
 import SicherKiCallout from "../components/sicher-ki-callout.astro";
 import { homepageFaq } from "../data/faq";
 import { clientSystems, openSourceAndProducts } from "../data/work";
@@ -70,10 +71,7 @@ const principles = [
     text: "Open technologies, clear documentation, and tested deployments so your own team can run and extend what we build without depending on me.",
   },
 ] as const;
-const homeJsonLd = [
-  profilePageSchema(),
-  faqSchema("/", homepageFaq),
-];
+const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
 ---
 
 <BaseLayout markdownAlternate="/index.md" jsonLd={homeJsonLd}>
@@ -111,7 +109,7 @@ const homeJsonLd = [
             <span class="hero-cta-label">Start a conversation</span>
             <span aria-hidden="true">↗</span>
           </a>
-          <a class="hero-email" href="mailto:c@luckenbach.io">c@luckenbach.io</a>
+          <CopyEmail />
         </div>
 
         <section class="hero-proof" aria-labelledby="hero-proof-title">
@@ -405,6 +403,34 @@ const homeJsonLd = [
         </li>
 
         <li class="writing-card">
+          <p class="writing-tag mono-accent">Weekly Podcast &amp; Daily Briefing · DE</p>
+          <h3>Sicher KI Podcast &amp; KI-Briefing</h3>
+          <p class="writing-description">
+            Every Monday, Philipp Parzer and I unpack the week’s real AI news,
+            models, and engineering takeaways—paired with our daily KI-Briefing
+            (in German).
+          </p>
+          <div class="writing-links-row">
+            <a
+              class="writing-link"
+              href="https://sicher-ki.de/podcast"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch podcast ↗
+            </a>
+            <a
+              class="writing-link"
+              href="https://sicher-ki.de/ki-briefing"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read KI-Briefing ↗
+            </a>
+          </div>
+        </li>
+
+        <li class="writing-card">
           <p class="writing-tag mono-accent">In my free time</p>
           <h3>Fighting forward head posture (kill your nerd neck)</h3>
           <p class="writing-description">
@@ -539,22 +565,6 @@ const homeJsonLd = [
   .hero-cta:hover {
     border-width: 1px;
     background: #27272a;
-  }
-
-  .hero-email {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    font-family: var(--font-mono);
-    font-size: 0.88rem;
-    color: var(--fg-muted);
-    border-bottom: 1px solid #d4d4d8;
-  }
-
-  .hero-email:hover {
-    color: var(--fg);
-    border-bottom-color: var(--fg);
-    border-bottom-width: 1px;
   }
 
   .hero-proof {
@@ -831,8 +841,21 @@ const homeJsonLd = [
 
   .writing-cards {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.9rem;
+  }
+
+  .writing-links-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+  }
+
+  .writing-links-row .writing-link {
+    margin-block-start: 0;
+    padding-block-start: 0;
   }
 
   .writing-card {
@@ -898,7 +921,8 @@ const homeJsonLd = [
   }
 
   @media (max-width: 820px) {
-    .engagements-grid {
+    .engagements-grid,
+    .writing-cards {
       grid-template-columns: 1fr;
     }
   }
