@@ -1,6 +1,10 @@
 import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
-import { clientSystems, openSourceAndProducts, partners } from "../data/work";
+import {
+  clientSystems,
+  openSourceAndProducts,
+  venturesAndPartners,
+} from "../data/work";
 import { SITE_URL } from "../lib/seo/schema";
 
 export const prerender = true;
@@ -28,7 +32,7 @@ export const GET: APIRoute = async () => {
     "",
     "## Ventures & partners",
     "",
-    ...partners.map(
+    ...venturesAndPartners.map(
       (item) => `- [${item.title}](${item.href}): ${item.description}`,
     ),
     "",

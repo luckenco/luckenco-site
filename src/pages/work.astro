@@ -1,11 +1,10 @@
 ---
-import CopyEmail from "../components/copy-email.astro";
 import WorkCard from "../components/work-card.astro";
 import {
   clientSystems,
   openSourceAndProducts,
-  partners,
   projects,
+  venturesAndPartners,
 } from "../data/work";
 import BaseLayout from "../layouts/base-layout.astro";
 import { breadcrumbSchema, workCollectionSchema } from "../lib/seo/schema";
@@ -26,24 +25,15 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <div class="work-container">
-    <a href="/" class="page-back-link back-link">← home</a>
+    <a href="/" class="text-link page-back-link back-link">← home</a>
     <h1>work</h1>
 
     <section class="work-section cta-section">
       <p>
-        I partner with founders, engineering leaders, and digital agencies on
-        consequential AI and software systems—from technical scoping and
-        architecture through production delivery. For full team engagements, I
-        work through <a href="https://sicher-ki.de" target="_blank" rel="noopener noreferrer">Sicher KI</a>.
+        Taking on select projects in AI systems, automation, and software built
+        for real production constraints. For larger team builds, I work with
+        Philipp Parzer through <a href="https://sicher-ki.de" target="_blank" rel="noopener noreferrer">Sicher KI</a>.
       </p>
-      <div class="cta-links">
-        <a
-          href="https://cal.com/luckenbach/quick-chat"
-          target="_blank"
-          rel="noopener noreferrer">Start a conversation →</a
-        >
-        <CopyEmail />
-      </div>
     </section>
 
     <section class="work-section">
@@ -63,7 +53,7 @@ const jsonLd = [
     <section class="work-section">
       <h2>Ventures &amp; Partners</h2>
       <div class="work-list">
-        {partners.map((item) => <WorkCard {...item} />)}
+        {venturesAndPartners.map((item) => <WorkCard {...item} />)}
       </div>
     </section>
   </div>
@@ -93,20 +83,10 @@ const jsonLd = [
 
   .cta-section p {
     max-width: var(--measure-prose);
-    font-size: var(--font-size-body-lg);
-    line-height: 1.72;
-    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    line-height: 1.66;
+    margin: 0;
     color: var(--fg-muted);
-  }
-
-  .cta-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
-    font-family: var(--font-mono);
-    font-size: var(--font-size-utility);
-    letter-spacing: -0.015em;
   }
 
   .work-section {
