@@ -1,21 +1,22 @@
 ---
 interface Props {
-  src: string;
+  youtubeId: string;
   title: string;
 }
 
-const { src, title } = Astro.props;
+const { youtubeId, title } = Astro.props;
 ---
 
 <div class="video-embed">
   <iframe
-    src={src}
+    src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
     title={title}
     loading="lazy"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
     allowfullscreen
   ></iframe>
 </div>
+<a class="video-fallback" href={`https://www.youtube.com/watch?v=${youtubeId}`}>Watch on YouTube</a>
 
 <style>
   .video-embed {
@@ -31,5 +32,12 @@ const { src, title } = Astro.props;
     width: 100%;
     height: 100%;
     border: 0;
+  }
+
+  .video-fallback {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    font-size: var(--text-sm);
   }
 </style>

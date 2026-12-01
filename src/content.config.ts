@@ -8,7 +8,7 @@ const blog = defineCollection({
     base: new URL("../posts/", import.meta.url),
   }),
   schema: z.object({
-    title: z.string(),
+    title: z.string().trim().min(1),
     description: z.string(),
     publishingDate: z.date(),
     updateDate: z.date().optional(),

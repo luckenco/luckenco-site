@@ -37,8 +37,15 @@ const { label = "Social links" } = Astro.props;
     color: var(--fg-muted);
   }
 
-  .social-links :global(a:hover) {
+  .social-links :global(a:active) {
+    background: var(--surface-code);
     color: var(--fg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .social-links :global(a:hover) {
+      color: var(--fg);
+    }
   }
 
   .social-links :global(svg) {

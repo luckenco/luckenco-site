@@ -233,7 +233,7 @@ const principleExamples = [
               <PrimaryLink href="/work">View work</PrimaryLink>
             </div>
             <div class="action-item">
-              <span class="action-caption mono-accent">Copy action (44px target)</span>
+              <span class="action-caption mono-accent">Email link &amp; copy action</span>
               <CopyEmail email={worst ? worstEmail : undefined} />
             </div>
             <div class="action-item">
@@ -280,10 +280,10 @@ const principleExamples = [
           <Card
             heading="h4"
             featured
-            label="Featured"
-            title="Technical leadership"
-            description="Architecture reviews, project scoping, and hands-on delivery."
-            links={[{ href: "/fractional-head-of-ai", label: "Fractional Head of AI →" }]}
+            label={worst ? worstWork[0].category : "Featured"}
+            title={worst ? worstWork[0].title : "Technical leadership"}
+            description={worst ? worstWork[0].description : "Architecture reviews, project scoping, and hands-on delivery."}
+            links={[{ href: "/fractional-head-of-ai", label: worst ? `${worstAction} →` : "Fractional Head of AI →" }]}
           />
           <Card
             heading="h4"
@@ -376,18 +376,18 @@ const principleExamples = [
           <p class="example-label mono-accent">Article layout · Editorial header, 65ch prose, code, media &amp; signoff</p>
           <article class="prose">
             <ArticleHeading
-              title="A sample article"
+              title={worst ? worstWriting[0].title : "A sample article"}
               description="The article layout includes a title, description, dates, and readable prose."
-              status="work in progress"
-              publishedTime="2026-03-01"
-              modifiedTime="2026-03-02"
+              status={worst ? undefined : "work in progress"}
+              publishedTime={worst ? "2025-12-31T23:30:00-08:00" : "2026-03-01"}
+              modifiedTime={worst ? undefined : "2026-03-02"}
               heading="h3"
             />
             <ArticleBody>
               <p>This is how a paragraph, <code>inline code</code>, and an <a href="/writing">inline link</a> appear in article prose.</p>
               <blockquote>Block quotes have a simple rule and use the surrounding type.</blockquote>
               <pre><code>bun run dev</code></pre>
-              <VideoEmbed src="https://www.youtube-nocookie.com/embed/syJYZm5OZhE" title="Example video: Huberman on forward head posture" />
+              <VideoEmbed youtubeId="syJYZm5OZhE" title="Example video: Huberman on forward head posture" />
             </ArticleBody>
             <AuthorSignoff />
           </article>
@@ -419,6 +419,11 @@ const principleExamples = [
     border-radius: 0.4rem;
     background: #e9e9e9;
     font: 0.8125rem / 1.2 system-ui, sans-serif;
+  }
+
+  /* The Astro toolbar has an invisible hit area above the bottom edge. */
+  :global(body:has(astro-dev-toolbar)) .fixture-switch {
+    bottom: max(104px, env(safe-area-inset-bottom, 0px));
   }
 
   .fixture-switch a {
@@ -642,7 +647,7 @@ const principleExamples = [
   @media (max-width: 767px) {
     .grid,
     .type-row {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

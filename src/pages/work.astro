@@ -60,9 +60,7 @@ const jsonLd = [
 
 <style>
   .back-link {
-    position: absolute;
-    top: 2rem;
-    left: 2rem;
+    margin-block-end: 1rem;
   }
 
   .work-container {
@@ -94,7 +92,7 @@ const jsonLd = [
 
   .work-list {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
     align-items: stretch;
   }
@@ -110,14 +108,6 @@ const jsonLd = [
 
     .work-list :global(.work-card--with-image) {
       grid-column: span 2;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .back-link {
-      position: static;
-      display: block;
-      margin-bottom: 1.5rem;
     }
   }
 </style>

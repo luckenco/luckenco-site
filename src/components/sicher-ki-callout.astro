@@ -395,7 +395,7 @@ const TESTIMONIALS = [
     color: var(--bg);
   }
 
-  .consultation:hover {
+  .consultation:active {
     background: #00106f;
   }
 
@@ -405,7 +405,7 @@ const TESTIMONIALS = [
     color: var(--fg);
   }
 
-  .visit:hover {
+  .visit:active {
     background: var(--surface-code);
   }
 
@@ -466,8 +466,22 @@ const TESTIMONIALS = [
     text-decoration: none;
   }
 
-  .testimonial:hover {
+  .testimonial:active {
     border-color: #001489;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .consultation:hover {
+      background: #00106f;
+    }
+
+    .visit:hover {
+      background: var(--surface-code);
+    }
+
+    .testimonial:hover {
+      border-color: #001489;
+    }
   }
 
   .quote {

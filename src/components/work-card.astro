@@ -1,4 +1,5 @@
 ---
+import { getImage } from "astro:assets";
 import type { WorkCardItem } from "../data/work";
 import { splitTrailingArrow } from "../lib/link-label";
 
@@ -21,15 +22,21 @@ const {
   inactive = false,
   image,
   imageAlt,
-  imageWidth,
-  imageHeight,
   index,
   showOutcome = true,
   showImage = true,
   heading: Heading = "h3",
 } = Astro.props as Props;
 
-const hasImage = Boolean(showImage && image);
+const media = showImage ? image : undefined;
+const responsive = media?.format
+  ? await getImage({
+      src: media,
+      format: "webp",
+      width: 640,
+      widths: [320, 480, 640, 960, 1280],
+    })
+  : undefined;
 const hasIndex = index !== undefined;
 const formattedLink = linkLabel ? splitTrailingArrow(linkLabel) : undefined;
 ---
@@ -40,17 +47,19 @@ const formattedLink = linkLabel ? splitTrailingArrow(linkLabel) : undefined;
     "work-card",
     {
       "work-card--inactive": inactive,
-      "work-card--with-image": hasImage,
+      "work-card--with-image": media,
     },
   ]}
 >
-  {hasImage && image && (
+  {media && (
     <img
       class="work-card__image"
-      src={image}
+      src={responsive?.src ?? media.src}
+      srcset={responsive?.srcSet.attribute}
+      sizes={responsive && "(max-width: 767px) calc(100vw - 2rem - 2px), 11.5rem"}
       alt={imageAlt ?? `${title} logo`}
-      width={imageWidth}
-      height={imageHeight}
+      width={media.width}
+      height={media.height}
       loading="lazy"
       decoding="async"
     />
@@ -79,6 +88,23 @@ const formattedLink = linkLabel ? splitTrailingArrow(linkLabel) : undefined;
     )}
   </div>
 </article>
+
+<script>
+  function removeImage(image: HTMLImageElement) {
+    image.closest(".work-card")?.classList.remove("work-card--with-image");
+    image.remove();
+  }
+
+  document.addEventListener("error", ({ target }) => {
+    if (target instanceof HTMLImageElement && target.matches(".work-card__image")) {
+      removeImage(target);
+    }
+  }, true);
+
+  for (const image of document.querySelectorAll<HTMLImageElement>(".work-card__image")) {
+    if (image.complete && !image.naturalWidth) removeImage(image);
+  }
+</script>
 
 <style>
   .work-card {
@@ -158,6 +184,7 @@ const formattedLink = linkLabel ? splitTrailingArrow(linkLabel) : undefined;
     margin-block-start: auto;
     padding-block-start: 0.75rem;
     width: fit-content;
+    max-inline-size: 100%;
     font-size: var(--text-sm);
     font-weight: 500;
   }
