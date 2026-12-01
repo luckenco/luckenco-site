@@ -27,8 +27,9 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
 
     <div class="hero-actions">
       <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
-        Book a quick call
+        See times for a free call
       </PrimaryLink>
+      <p class="hero-call-note">10 minutes, no prep needed.</p>
     </div>
 
     <section class="hero-proof" aria-labelledby="hero-proof-title">
@@ -96,6 +97,12 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
     align-items: center;
     gap: 0.5rem 1.25rem;
     margin-bottom: 1.5rem;
+  }
+
+  .hero-call-note {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
   }
 
   .hero-proof {

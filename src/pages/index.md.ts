@@ -82,7 +82,7 @@ export const GET: APIRoute = () => {
     "## Contact",
     "",
     "- Email: c@luckenbach.io",
-    "- [Book a quick call](https://cal.com/luckenbach/quick-chat)",
+    "- [See times for a free call](https://cal.com/luckenbach/quick-chat) (10 minutes, no prep needed)",
     "- [Luckenbach Parzer](https://luckenbachparzer.com/)",
     `- [All work](${SITE_URL}/work)`,
     `- [Writing](${SITE_URL}/writing)`,
