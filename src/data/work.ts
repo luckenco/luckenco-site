@@ -7,8 +7,13 @@ export type WorkCardItem = {
   href?: string;
   linkLabel?: string;
   inactive?: boolean;
-  image?: string;
-  imageAlt?: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    fit?: "cover" | "contain";
+  };
 };
 
 export const clientSystems: WorkCardItem[] = [
@@ -40,8 +45,13 @@ export const clientSystems: WorkCardItem[] = [
       "Live phone reception, multi-tenant retrieval, and legacy DMS bridges",
     description:
       "Backed by automotive-industry investors, LISA moved from demos into live dealership pilots. I built the German voice call system and eval harness, knowledge retrieval and document ingestion, AWS infrastructure, and a zero-trust bridge to legacy dealership software without a usable API.",
-    image: "/img/lisa.png",
-    imageAlt: "LISA logo",
+    image: {
+      src: "/img/lisa-thumbnail.webp",
+      alt: "Illustrated avatar of the LISA voice assistant",
+      width: 400,
+      height: 400,
+      fit: "contain",
+    },
     href: "https://lisa.aicompany.at/",
     linkLabel: "Visit LISA →",
   },
@@ -52,8 +62,12 @@ export const clientSystems: WorkCardItem[] = [
     outcome: "View a private, interactive 3D body scan on your phone",
     description:
       "I connected a multi-camera body scanner to the mobile app by building the desktop capture controller, cloud GPU reconstruction pipeline, and backend that delivers the finished model.",
-    image: "/img/shape.png",
-    imageAlt: "shapeID logo",
+    image: {
+      src: "/img/shape.png",
+      alt: "shapeID logo",
+      width: 2361,
+      height: 2361,
+    },
     href: "https://shapeid.io/?ref=luckenco",
     linkLabel: "Visit shapeID →",
   },
@@ -123,8 +137,12 @@ export const openSourceAndProducts: WorkCardItem[] = [
     outcome: "Safer, more predictable AI integrations in Rust",
     description:
       "An open-source Rust library that makes AI model outputs and tool calls predictable. Catches mismatched data shapes before code ships and keeps agent loops from running away.",
-    image: "/img/rsai.png",
-    imageAlt: "rsai.dev logo",
+    image: {
+      src: "/img/rsai.png",
+      alt: "rsai.dev logo",
+      width: 2270,
+      height: 2270,
+    },
     href: "https://rsai.dev?ref=luckenco",
     linkLabel: "View rsai.dev →",
   },
@@ -148,8 +166,12 @@ export const venturesAndPartners: WorkCardItem[] = [
     category: "Co-founded Consultancy",
     description:
       "Two-founder AI and software consultancy with Philipp Parzer. AI assessments, custom production systems, local or EU deployments, and Fractional Head of AI.",
-    image: "/img/sicher.png",
-    imageAlt: "Sicher KI logo",
+    image: {
+      src: "/img/sicher.png",
+      alt: "Sicher KI logo",
+      width: 2316,
+      height: 2316,
+    },
     href: "https://www.sicher-ki.de/",
     linkLabel: "Visit sicher-ki.de →",
   },
@@ -159,8 +181,12 @@ export const venturesAndPartners: WorkCardItem[] = [
     category: "Co-founded Venture",
     description:
       "I co-founded this venture with Philipp Parzer. Our projects include MIMIR-1, a system for terrain reconstruction and training simulation.",
-    image: "/img/luckenbach-parzer.png",
-    imageAlt: "Luckenbach Parzer website screenshot",
+    image: {
+      src: "/img/luckenbach-parzer.png",
+      alt: "Luckenbach Parzer website screenshot",
+      width: 2400,
+      height: 2400,
+    },
     href: "https://luckenbachparzer.com/",
     linkLabel: "Visit luckenbachparzer.com →",
   },
@@ -171,8 +197,12 @@ export const venturesAndPartners: WorkCardItem[] = [
     category: "Partner Studio",
     description:
       "Vienna-based product and design studio founded by Philipp Parzer. Long-term partner across client platforms, 3D products, and Sicher KI.",
-    image: "/img/adler.png",
-    imageAlt: "adler.studio logo",
+    image: {
+      src: "/img/adler.png",
+      alt: "adler.studio logo",
+      width: 1858,
+      height: 1858,
+    },
     href: "https://www.adler.studio/?ref=luckenbach",
     linkLabel: "Visit adler.studio →",
   },

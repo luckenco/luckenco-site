@@ -13,7 +13,6 @@ const {
   linkLabel,
   inactive = false,
   image,
-  imageAlt,
 } = Astro.props as Props;
 const hasImage = Boolean(image);
 ---
@@ -29,7 +28,18 @@ const hasImage = Boolean(image);
     },
   ]}
 >
-  {image && <img class="work-card__image" src={image} alt={imageAlt ?? `${title} logo`} loading="lazy" decoding="async" />}
+  {image && (
+    <img
+      class="work-card__image"
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      style={`object-fit: ${image.fit ?? "cover"}`}
+      loading="lazy"
+      decoding="async"
+    />
+  )}
   <div class="work-card__content">
     {category && <p class="work-card__category">{category}</p>}
     <h3>{title}</h3>
@@ -62,7 +72,6 @@ const hasImage = Boolean(image);
     width: 11.5rem;
     height: auto;
     display: block;
-    object-fit: cover;
     object-position: center;
     border-right: 1px solid #e4e4e7;
   }
