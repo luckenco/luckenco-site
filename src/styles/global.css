@@ -58,6 +58,14 @@
   box-sizing: border-box;
 }
 
+html {
+  /* No gray tap flash; links and buttons provide their own :active feedback. */
+  -webkit-tap-highlight-color: transparent;
+  /* Stop iOS from inflating text in landscape. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 @font-face {
   font-family: "Berkeley Mono";
   src:
@@ -91,7 +99,7 @@ body {
   font-size: var(--text-base);
   margin: 0;
   padding: 0;
-  min-height: 100vh;
+  min-height: 100svh;
   background: var(--bg);
   color: var(--fg);
   overflow-wrap: anywhere;
@@ -199,7 +207,6 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.15);
 }
 
 a.text-link {
@@ -248,7 +255,6 @@ button {
   touch-action: manipulation;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0.15);
 }
 
 a:focus-visible,

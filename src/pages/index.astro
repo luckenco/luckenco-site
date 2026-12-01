@@ -26,10 +26,8 @@ const getSystem = (id: string) => {
 };
 
 const selectedSystemIds = [
-  "wieland",
   "vertex",
   "visualretail-invoice-automation",
-  "shapeid",
   "vienna-ai-company",
 ] as const;
 
@@ -91,11 +89,13 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
             <ProjectCard project={project} number={index + 1} />
           ))
         }
+        <Card
+          label="Project portfolio"
+          title="Other engagements"
+          description="On-premises clinical AI, hardware-to-cloud 3D scanning, real-estate data pipelines, and open-source tools."
+          links={[{ href: "/work", label: "View all work →" }]}
+        />
       </ul>
-
-      <p class="section-more">
-        <a class="text-link" href="/work">View all projects</a>
-      </p>
     </section>
 
     <section class="engagements" aria-labelledby="engagements-title">
@@ -248,10 +248,24 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
     gap: 0.9rem;
   }
 
+  /* 6-column track: row 1 = two halves, row 2 = LISA (2/3) + more-work tile (1/3) */
   .selected-work-list {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0.9rem;
+  }
+
+  .selected-work-list > :global(li:nth-child(1)),
+  .selected-work-list > :global(li:nth-child(2)) {
+    grid-column: span 3;
+  }
+
+  .selected-work-list > :global(li:nth-child(3)) {
+    grid-column: span 4;
+  }
+
+  .selected-work-list > :global(li:nth-child(4)) {
+    grid-column: span 2;
   }
 
   .section-more {
@@ -279,6 +293,11 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
     .writing-cards {
       grid-template-columns: 1fr;
     }
+
+    .selected-work-list > :global(li:nth-child(3)),
+    .selected-work-list > :global(li:nth-child(4)) {
+      grid-column: span 3;
+    }
   }
 
   @media (max-width: 640px) {
@@ -295,6 +314,10 @@ const homeJsonLd = [profilePageSchema(), faqSchema("/", homepageFaq)];
     .craft-grid,
     .writing-cards {
       grid-template-columns: 1fr;
+    }
+
+    .selected-work-list > :global(li:nth-child(n)) {
+      grid-column: auto;
     }
 
     .section-more a {
