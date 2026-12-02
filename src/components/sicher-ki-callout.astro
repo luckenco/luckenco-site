@@ -4,8 +4,14 @@ interface Props {
   heading?: "h2" | "h3";
 }
 const { locale = "en", heading: Heading = "h2" } = Astro.props;
-const SICHER_KI_URL = "https://sicher-ki.de";
-const SICHER_KI_BOOKING_URL = "https://calendar.app.google/4BqgsoXJ7e7ULbH26";
+const SICHER_KI_URL = {
+  en: "https://sicher-ki.de/en",
+  de: "https://sicher-ki.de",
+};
+const BOOKING_URL = {
+  en: "https://cal.com/luckenbach/quick-chat",
+  de: "https://calendar.app.google/4BqgsoXJ7e7ULbH26",
+};
 
 const COPY = {
   heading: {
@@ -21,7 +27,7 @@ const COPY = {
     de: "Ergebnisse aus Projekten",
   },
   bookConsultation: {
-    en: "Book a free intro call",
+    en: "Book a free intro call with Constantin",
     de: "Gratis Erstgespräch buchen",
   },
   visitPage: {
@@ -39,7 +45,10 @@ const COPY = {
 } as const;
 
 const TESTIMONIAL = {
-  href: "https://sicher-ki.de/projekte/vertex-gmbh-3d-und-event-optimierung",
+  href: {
+    en: "https://sicher-ki.de/en/projects/vertex-gmbh-3d-and-event-optimization",
+    de: "https://sicher-ki.de/projekte/vertex-gmbh-3d-und-event-optimierung",
+  },
   ariaLabel: "Vertex GmbH case study — Christoph Grebe",
   logo: {
     src: "/sicher-ki/testimonials/vertex-wordmark.webp",
@@ -155,7 +164,7 @@ const TESTIMONIAL = {
       <p class="testimonial-label mono-accent">{COPY.testimonialLabel[locale]}</p>
 
       <a
-        href={TESTIMONIAL.href}
+        href={TESTIMONIAL.href[locale]}
         target="_blank"
         rel="noopener noreferrer"
         class="testimonial"
@@ -220,7 +229,7 @@ const TESTIMONIAL = {
 
       <div class="callout-actions">
         <a
-          href={SICHER_KI_BOOKING_URL}
+          href={BOOKING_URL[locale]}
           target="_blank"
           rel="noopener noreferrer"
           class="consultation"
@@ -230,7 +239,7 @@ const TESTIMONIAL = {
         </a>
 
         <a
-          href={SICHER_KI_URL}
+          href={SICHER_KI_URL[locale]}
           target="_blank"
           rel="noopener noreferrer"
           class="visit"

@@ -344,6 +344,8 @@ p {
 
 .lang-switch {
   display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
   margin: 0 0 2rem;
   font-family: var(--font-mono);
   font-size: var(--text-sm);

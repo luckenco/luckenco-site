@@ -6,6 +6,8 @@ const EXCLUDED_SITEMAP_PATHS = new Set([
   "/agb/",
   "/datenschutz/",
   "/impressum/",
+  "/legal-notice/",
+  "/privacy/",
   "/terms/",
 ]);
 
