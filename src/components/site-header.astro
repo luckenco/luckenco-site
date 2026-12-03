@@ -4,13 +4,43 @@ interface Props {
 }
 
 const { navLabel = "Site navigation" } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+
+const navItems = [
+  { href: "/work", label: "work", isCurrent: pathname === "/work" },
+  {
+    href: "/writing",
+    label: "writing",
+    isCurrent: pathname === "/writing" || pathname.startsWith("/writing/"),
+  },
+  {
+    href: "/hire-me",
+    label: "hire me",
+    isCurrent: pathname === "/hire-me",
+  },
+] as const;
 ---
 
 <header class="masthead">
-  <a class="text-link masthead__brand" href="/">Constantin Luckenbach</a>
+  <a
+    class="text-link masthead__brand"
+    href="/"
+    aria-current={pathname === "/" ? "page" : undefined}
+  >
+    Constantin Luckenbach
+  </a>
   <nav aria-label={navLabel}>
-    <a class="text-link" href="/work">work</a>
-    <a class="text-link" href="/writing">writing</a>
+    {
+      navItems.map(({ href, label, isCurrent }) => (
+        <a
+          class="text-link"
+          href={href}
+          aria-current={isCurrent ? "page" : undefined}
+        >
+          {label}
+        </a>
+      ))
+    }
   </nav>
 </header>
 
@@ -46,6 +76,12 @@ const { navLabel = "Site navigation" } = Astro.props;
   nav a {
     justify-content: center;
     min-inline-size: 44px;
+  }
+
+  nav a[aria-current="page"] {
+    font-weight: 600;
+    text-decoration: underline 1.5px;
+    text-underline-offset: 0.28em;
   }
 
   @media (max-width: 767px) {

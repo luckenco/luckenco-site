@@ -1,15 +1,12 @@
 import type { APIRoute } from "astro";
-import { homepageFaq } from "../data/faq";
-import { openSourceAndProducts, projects } from "../data/work";
+import { projects } from "../data/work";
 import { SITE_URL } from "../lib/seo/schema";
 
 export const prerender = true;
 
 const selectedIds = [
-  "wieland",
   "vertex",
   "visualretail-invoice-automation",
-  "shapeid",
   "vienna-ai-company",
 ] as const;
 
@@ -22,7 +19,7 @@ export const GET: APIRoute = () => {
 
   const lines = [
     "---",
-    'title: "Constantin Luckenbach — Principal Systems & AI Engineer"',
+    'title: "Constantin Luckenbach | Principal Systems & AI Engineer"',
     `canonical: "${SITE_URL}/"`,
     "---",
     "",
@@ -32,15 +29,11 @@ export const GET: APIRoute = () => {
     "",
     "Hands-on AI and systems engineering, from first call to handover.",
     "",
-    "Engineering with business experience. I help founders, CTOs, and agencies scope, build, and ship reliable AI systems.",
+    "I help founders, CTOs, and managing directors scope, build, and ship reliable AI systems. Co-founder of [Sicher KI](https://sicher-ki.de/en) and [Luckenbach Parzer](https://luckenbachparzer.com/); based in Tübingen, working remotely worldwide.",
     "",
     "Recent work: accelerating 3D ML training **20x** at Vertex GmbH, cutting manual invoice review by **52%** at VisualRetail, and shipping live voice AI and legacy-system bridges for car dealerships.",
     "",
-    "## Sicher KI",
-    "",
-    "For AI assessments, consulting, and full builds, I work with Philipp Parzer through [Sicher KI](https://sicher-ki.de/en). You get systems and AI engineering alongside Philipp's product, design, and software skills. When a project needs extra capacity or niche expertise, we pull in specialists from our network.",
-    "",
-    "## Selected projects",
+    "## Selected work",
     "",
     ...selected.flatMap((item) => [
       `### ${item.title}`,
@@ -52,37 +45,26 @@ export const GET: APIRoute = () => {
         ? [`[${item.linkLabel}](${item.href})`, ""]
         : []),
     ]),
-    "## When teams bring me in",
+    `[All work & open source](${SITE_URL}/work)`,
     "",
-    `- **Technical Leadership & Partnering**: Fractional Head of AI ([details](${SITE_URL}/fractional-head-of-ai)), architecture reviews, build-vs-buy calls, and technical hiring. I join client and scope meetings with founders and digital agencies to check feasibility before anyone writes code.`,
-    "- **Production AI & Operational Data**: Taking voice agents, document pipelines, and multi-tenant search past the prototype. Proper evals, plain code where rules belong, and strict data and access boundaries.",
-    "- **Difficult Real-World Integrations**: Connecting modern software to legacy systems without usable APIs, closed hardware, and strict on-premises or European hosting rules.",
+    "## Writing & podcast",
     "",
-    "## How I work",
+    "- [The Wieland Manifesto](https://luckenbachparzer.com/wieland-manifesto): Why software engineering is shifting toward verifiers, system architecture, and operators working with agents in the field.",
+    "- [Weekly AI Podcast](https://sicher-ki.de/podcast) & [KI-Briefing](https://sicher-ki.de/ki-briefing) (DE): Every Monday, Philipp Parzer and I cover the week's AI news, models, and engineering lessons, alongside our daily KI-Briefing.",
+    `- [Fighting forward head posture (kill your nerd neck)](${SITE_URL}/writing/fighting-forward-head-posture): The Great Unshrimpening: a work-in-progress guide to fixing desk posture.`,
     "",
-    "- **I build what I advise**: I don't just review plans from the sidelines. I help make the key technical decisions, write the production code, and stay involved until the system is live.",
-    "- **The right tool, not just AI**: AI only goes where it genuinely helps. I handle everything else, including permissions and data security, with reliable, standard software.",
-    "- **Built so you can replace me**: Open tools, clear docs, and training your engineers along the way. The goal is for your own team to run and extend the system without depending on me.",
+    `[All writing](${SITE_URL}/writing)`,
     "",
-    "## Open source & craft",
+    "## Working together",
     "",
-    ...openSourceAndProducts.map((item) => {
-      const label = item.href ? `[${item.title}](${item.href})` : item.title;
-      return `- ${label}: ${item.description}`;
-    }),
+    `I take on Fractional Head of AI roles, production AI & systems builds, and full-team engagements through Sicher KI. See [Hire me](${SITE_URL}/hire-me) for engagement models, principles, and FAQ.`,
     "",
-    "## FAQ",
-    "",
-    ...homepageFaq.flatMap((entry) => [
-      `### ${entry.question}`,
-      "",
-      entry.answer,
-      "",
-    ]),
     "## Contact",
     "",
     "- Email: c@luckenbach.io",
-    "- [See times for a free call](https://cal.com/luckenbach/quick-chat) (10 minutes, no prep needed)",
+    `- [Hire me](${SITE_URL}/hire-me)`,
+    "- [Book a 10-min call](https://cal.com/luckenbach/quick-chat)",
+    "- [Sicher KI](https://sicher-ki.de/en)",
     "- [Luckenbach Parzer](https://luckenbachparzer.com/)",
     `- [All work](${SITE_URL}/work)`,
     `- [Writing](${SITE_URL}/writing)`,

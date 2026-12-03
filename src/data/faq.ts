@@ -6,10 +6,10 @@ export type FaqEntry = {
 
 export const homepageFaq: readonly FaqEntry[] = [
   {
-    id: "agency-partnering",
-    question: "Do you work with digital agencies and product studios?",
+    id: "solo-vs-sicher-ki",
+    question: "Should I reach out to you directly or through Sicher KI?",
     answer:
-      "Yes. I can join your client call and help you figure out what’s feasible before you quote. I can also review technical options or candidates and build the backend alongside your team.",
+      "Reach out to me directly first. We’ll look at what you’re building together, and if the project needs product, design, or a full delivery team, I’ll suggest bringing in Philipp Parzer and our team at Sicher KI.",
   },
   {
     id: "how-engagements-start",
@@ -21,7 +21,7 @@ export const homepageFaq: readonly FaqEntry[] = [
     id: "remote-and-onsite",
     question: "Where are you based, and do you work internationally?",
     answer:
-      "I’m based in Tübingen, Germany, and work in English and German. I work remotely with teams internationally and can come on-site in Europe for workshops or work that’s easier in person.",
+      "I’m based in Tübingen, Germany, and work in English and German. I work remotely with teams worldwide and can come on-site on request for workshops or work that’s easier in person.",
   },
 ] as const;
 

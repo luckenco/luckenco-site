@@ -8,11 +8,11 @@ const HEADERS = {
 const PROFILE = {
   name: "Constantin Luckenbach",
   description:
-    "Principal systems & AI engineer and co-founder of Sicher KI. Helps founders, technical leaders, and digital agencies scope, architect, and ship consequential AI and software systems.",
+    "Principal systems & AI engineer and co-founder of Sicher KI. Helps founders, CTOs, and managing directors scope, architect, and ship consequential AI and software systems.",
   highlights: [
     "Reduced 3D Gaussian Splatting training time by 20x for Vertex GmbH",
     "Cut manually reviewed invoices by 52% for VisualRetail Group",
-    "Built live voice AI, multi-tenant retrieval, cloud infrastructure, and legacy-system bridges for automotive dealerships (LISA)",
+    "Built live voice AI, multi-tenant retrieval, cloud infrastructure, and legacy-system bridges for car dealerships (LISA)",
     "Co-founder of Sicher KI and co-creator of WIELAND-1",
   ],
   links: {
@@ -63,13 +63,7 @@ const FAQ = [
     topic: "solo-vs-sicher-ki",
     question: "Should I reach out to you directly or through Sicher KI?",
     answer:
-      "Reach out directly for Principal Systems & AI Engineering, Fractional Head of AI, technical advisory, or a senior partner joining client scoping and architecture calls. For full end-to-end consulting, assessments, and implementation with a two-founder delivery team, Constantin works with Philipp Parzer through Sicher KI (https://sicher-ki.de/).",
-  },
-  {
-    topic: "agency-partnering",
-    question: "Do you work with digital agencies and product studios?",
-    answer:
-      "Yes. Constantin regularly joins client pitch and feasibility meetings, scopes complex AI or backend work honestly, evaluates options or engineering talent, and delivers the hard systems layer as a technical partner.",
+      "Reach out to Constantin directly first. After looking at what you are building together, he will suggest pulling in Philipp Parzer and the team at Sicher KI (https://sicher-ki.de/) whenever product, design, or a full delivery team is required.",
   },
   {
     topic: "how-engagements-start",
@@ -81,13 +75,13 @@ const FAQ = [
     topic: "fractional-head-of-ai",
     question: "What does a Fractional Head of AI actually own?",
     answer:
-      "Roadmap, architecture, build-vs-buy decisions (SaaS vs. custom vs. local/EU models), evaluation standards, vendor and engineering-talent assessment, and hands-on production delivery—starting with a scoped 40-hour block and continuing monthly as needed.",
+      "Roadmap, architecture, build-vs-buy decisions (SaaS vs. custom vs. local/EU models), evaluation standards, vendor and engineering-talent assessment, and hands-on production delivery, starting with a scoped 40-hour block and continuing monthly as needed.",
   },
   {
     topic: "remote-and-onsite",
     question: "Where are you based, and do you work internationally?",
     answer:
-      "Based in Tübingen, Germany; bilingual in English and German; working remotely internationally and on-site across Europe.",
+      "Based in Tübingen, Germany; bilingual in English and German; working remotely worldwide and on-site on request.",
   },
 ];
 
@@ -115,7 +109,7 @@ const TOOLS = [
   {
     name: "get_faq",
     description:
-      "Get answers to common questions about working with Constantin directly vs. Sicher KI, agency partnering, Fractional Head of AI scope, and availability.",
+      "Get answers to common questions about working with Constantin directly vs. Sicher KI, Fractional Head of AI scope, and availability.",
     inputSchema: {
       type: "object",
       properties: {},

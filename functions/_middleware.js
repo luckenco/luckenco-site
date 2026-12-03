@@ -9,6 +9,7 @@ const LINK_HEADER = [
 
 const MARKDOWN_TWINS = new Map([
   ["/", "/index.md"],
+  ["/hire-me", "/hire-me.md"],
   ["/work", "/work.md"],
   ["/writing", "/writing.md"],
   ["/fractional-head-of-ai", "/fractional-head-of-ai.md"],

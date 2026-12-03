@@ -21,15 +21,26 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
     </Heading>
 
     <p class="hero-support">
-      Engineering with business experience. I help founders, CTOs, and
-      agencies scope, build, and ship reliable AI systems.
+      I help founders, CTOs, and managing directors scope, build, and ship
+      reliable AI systems. Co-founder of{" "}
+      <a href="https://sicher-ki.de/en" target="_blank" rel="noopener noreferrer">Sicher KI</a>{" "}
+      and{" "}
+      <a href="https://luckenbachparzer.com/" target="_blank" rel="noopener noreferrer">Luckenbach Parzer</a>;
+      based in Tübingen, working remotely worldwide.
     </p>
 
     <div class="hero-actions">
-      <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
-        See times for a free call
+      <PrimaryLink href="/hire-me">
+        Hire me
       </PrimaryLink>
-      <p class="hero-call-note">10 minutes, no prep needed.</p>
+      <a
+        class="text-link hero-secondary-link"
+        href="https://cal.com/luckenbach/quick-chat"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Book a 10-min call <span aria-hidden="true">↗</span>
+      </a>
     </div>
 
     <section class="hero-proof" aria-labelledby="hero-proof-title">
@@ -99,10 +110,14 @@ const ProofHeading = Heading === "h1" ? "h2" : "h4";
     margin-bottom: 1.5rem;
   }
 
-  .hero-call-note {
-    margin: 0;
+  .hero-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-block-size: 44px;
     font-size: var(--text-sm);
-    color: var(--fg-muted);
+    font-weight: 500;
+    color: var(--fg);
   }
 
   .hero-proof {

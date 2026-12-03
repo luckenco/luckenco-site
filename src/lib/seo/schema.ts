@@ -33,7 +33,7 @@ export function siteSchema(): Schema {
         email: "mailto:c@luckenbach.io",
         jobTitle: "Principal Systems & AI Engineer",
         description:
-          "Principal systems and AI engineer, Fractional Head of AI, and co-founder of Sicher KI and Luckenbach Parzer. Helps founders, technical leaders, and digital agencies scope, architect, and ship production AI and software systems.",
+          "Principal systems and AI engineer, Fractional Head of AI, and co-founder of Sicher KI and Luckenbach Parzer. Helps founders, CTOs, and managing directors scope, architect, and ship production AI and software systems.",
         knowsLanguage: ["en", "de"],
         address: {
           "@type": "PostalAddress",
@@ -99,12 +99,12 @@ export function siteSchema(): Schema {
       {
         "@type": "ProfessionalService",
         "@id": SERVICE_ID,
-        name: "Constantin Luckenbach — Principal Systems & AI Engineering",
+        name: "Constantin Luckenbach | Principal Systems & AI Engineering",
         url: `${SITE_URL}/`,
         description:
-          "Fractional Head of AI, technical scoping and architecture, production AI and operational data systems, and hard legacy or hardware integrations.",
+          "Fractional Head of AI, technical scoping and architecture, production AI and operational data systems, and difficult legacy or hardware integrations.",
         provider: { "@id": PERSON_ID },
-        areaServed: ["Europe", "International"],
+        areaServed: "Worldwide",
         availableLanguage: ["English", "German"],
       },
     ],
@@ -117,7 +117,7 @@ export function profilePageSchema(): Schema {
     "@type": "ProfilePage",
     "@id": `${SITE_URL}/#profile-page`,
     url: `${SITE_URL}/`,
-    name: "Constantin Luckenbach — Principal Systems & AI Engineer",
+    name: "Constantin Luckenbach | Principal Systems & AI Engineer",
     inLanguage: "en",
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": PERSON_ID },
@@ -156,9 +156,9 @@ export function fractionalServiceSchema(): Schema {
     url: `${SITE_URL}/fractional-head-of-ai`,
     serviceType: "Fractional Head of AI & Principal AI Architecture",
     description:
-      "Part-time AI leadership and hands-on systems engineering for founders, CTOs, and digital agencies: roadmap, architecture, build-vs-buy, evaluation standards, talent assessment, and production implementation.",
+      "Part-time AI leadership and hands-on systems engineering for founders, CTOs, and managing directors: roadmap, architecture, build-vs-buy, evaluation standards, talent assessment, and production implementation.",
     provider: { "@id": PERSON_ID },
-    areaServed: ["Europe", "International"],
+    areaServed: "Worldwide",
     availableLanguage: ["English", "German"],
   };
 }

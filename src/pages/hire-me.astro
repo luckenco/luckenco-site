@@ -1,0 +1,327 @@
+---
+import CopyEmail from "../components/copy-email.astro";
+import FactList from "../components/fact-list.astro";
+import FaqList from "../components/faq-list.astro";
+import PrimaryLink from "../components/primary-link.astro";
+import PrincipleList from "../components/principle-list.astro";
+import SectionHeading from "../components/section-heading.astro";
+import SicherKiCallout from "../components/sicher-ki-callout.astro";
+import SiteHeader from "../components/site-header.astro";
+import { homepageFaq } from "../data/faq";
+import BaseLayout from "../layouts/base-layout.astro";
+import { splitTrailingArrow } from "../lib/link-label";
+import { breadcrumbSchema, faqSchema } from "../lib/seo/schema";
+
+const facts = [
+  { label: "Base", value: "Tübingen, Germany" },
+  { label: "Format", value: "Remote worldwide, on-site on request" },
+  {
+    label: "Who I work with",
+    value: "Founders, CTOs, and managing directors",
+  },
+  { label: "First step", value: "Free 10-minute intro call" },
+] as const;
+
+const engagements = [
+  {
+    title: "Technical Leadership & Advisory",
+    summary:
+      "Fractional Head of AI, architecture reviews, build-vs-buy calls, and technical hiring. I join customer, board, and scoping meetings with founders and leadership teams to check feasibility before anyone writes code.",
+    href: "/fractional-head-of-ai",
+    linkLabel: "Fractional Head of AI →",
+  },
+  {
+    title: "Production AI & Operational Data",
+    summary:
+      "Taking voice agents, document pipelines, and multi-tenant search past the prototype. That means proper evals, plain code where rules belong, and strict data and access boundaries.",
+  },
+  {
+    title: "Difficult Real-World Integrations",
+    summary:
+      "Connecting modern software to legacy systems without usable APIs, closed hardware, and strict on-premises or European hosting rules.",
+  },
+] as const;
+
+const principles = [
+  {
+    title: "I build what I advise",
+    text: "I don’t just review plans from the sidelines. I help make the key technical decisions, write the production code, and stay involved until the system is live.",
+  },
+  {
+    title: "The right tool, not just AI",
+    text: "AI only goes where it genuinely helps. I handle everything else, including permissions and data security, with reliable, standard software.",
+  },
+  {
+    title: "Built so you can replace me",
+    text: "Open tools, clear docs, and training your engineers along the way. The goal is for your own team to run and extend the system without depending on me.",
+  },
+] as const;
+
+const jsonLd = [
+  faqSchema("/hire-me", homepageFaq),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Hire me", path: "/hire-me" },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Hire me | Constantin Luckenbach"
+  description="Work with Constantin Luckenbach on Fractional Head of AI leadership, production AI and systems engineering, or full-team builds through Sicher KI."
+  markdownAlternate="/hire-me.md"
+  jsonLd={jsonLd}
+>
+  <div class="hire-shell">
+    <SiteHeader />
+
+    <header class="hire-hero">
+      <p class="kicker mono-accent">Consulting · Advisory · Implementation</p>
+      <h1 class="hero-title">Work with me.</h1>
+      <p class="lead">
+        I help founders, CTOs, and managing directors scope, architect, and ship
+        production AI and software systems, either solo, as{" "}
+        <a href="/fractional-head-of-ai">Fractional Head of AI</a>, or with a
+        full team through{" "}
+        <a href="https://sicher-ki.de/en" target="_blank" rel="noopener noreferrer">Sicher KI</a>.
+      </p>
+      <div class="hero-actions">
+        <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
+          See times for a free call
+        </PrimaryLink>
+        <CopyEmail />
+      </div>
+      <p class="hero-note">10 minutes, no prep needed.</p>
+    </header>
+
+    <FactList label="Working together overview" facts={facts} />
+
+    <section class="section section--first" aria-labelledby="engagements-title">
+      <SectionHeading id="engagements-title" kicker="When teams bring me in">
+        Where I’m most useful.
+      </SectionHeading>
+
+      <ul class="engagement-rows">
+        {
+          engagements.map((item) => {
+            const formattedLink =
+              "href" in item ? splitTrailingArrow(item.linkLabel) : undefined;
+            return (
+              <li class="engagement-row">
+                <h3 class="engagement-row__title">{item.title}</h3>
+                <div class="engagement-row__body">
+                  <p class="engagement-row__summary">{item.summary}</p>
+                  {"href" in item && formattedLink && (
+                    <a class="text-link engagement-row__link" href={item.href}>
+                      {formattedLink.text}
+                      {formattedLink.arrow && (
+                        <span aria-hidden="true">{formattedLink.arrow}</span>
+                      )}
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="principles-title">
+      <SectionHeading id="principles-title" kicker="How I work">
+        What you can expect.
+      </SectionHeading>
+
+      <PrincipleList
+        items={principles.map(({ title, text }) => ({ title, description: text }))}
+      />
+    </section>
+
+    <SicherKiCallout locale="en" />
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <SectionHeading id="faq-title" kicker="FAQ">
+        Common questions about working together.
+      </SectionHeading>
+
+      <FaqList entries={homepageFaq} />
+    </section>
+
+    <section class="closing-cta" aria-labelledby="closing-cta-title">
+      <div class="closing-cta-copy">
+        <h2 id="closing-cta-title">Working on something difficult?</h2>
+        <p>
+          Tell me what you’re working on and we’ll see if I can help. 10
+          minutes, no prep needed.
+        </p>
+      </div>
+      <div class="closing-cta-actions">
+        <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
+          See times for a free call
+        </PrimaryLink>
+        <a class="text-link closing-secondary-link" href="/work">
+          See selected work <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hire-shell {
+    inline-size: min(100%, 980px);
+  }
+
+  .hire-hero {
+    padding: 3rem 0 2rem;
+    max-inline-size: 44rem;
+  }
+
+  .kicker {
+    margin: 0 0 0.85rem;
+  }
+
+  .hero-title {
+    font-size: var(--text-h1);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+    margin: 0 0 1.15rem;
+  }
+
+  .lead {
+    font-size: var(--text-lg);
+    line-height: var(--leading-body);
+    color: var(--fg-muted);
+    margin: 0 0 1.5rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.25rem;
+  }
+
+  .hero-note {
+    margin: 0.65rem 0 0;
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+  }
+
+  .section,
+  .closing-cta {
+    margin-block-start: 5rem;
+  }
+
+  .section--first {
+    margin-block-start: 4rem;
+  }
+
+  .engagement-rows {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .engagement-row {
+    display: grid;
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    gap: 0.5rem 2.5rem;
+    align-items: baseline;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .engagement-row__title {
+    margin: 0;
+    font-size: var(--text-card-title);
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: var(--tracking-heading);
+  }
+
+  .engagement-row__body {
+    min-inline-size: 0;
+  }
+
+  .engagement-row__summary {
+    margin: 0;
+    max-inline-size: var(--measure-prose);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    color: var(--fg-muted);
+  }
+
+  .engagement-row__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    margin-block-start: 0.75rem;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .closing-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem 2rem;
+    padding-block-end: 1rem;
+  }
+
+  .closing-cta-copy {
+    max-inline-size: 34rem;
+  }
+
+  .closing-cta-copy h2 {
+    font-size: var(--text-h2);
+    margin: 0 0 0.35rem;
+  }
+
+  .closing-cta-copy p {
+    margin: 0;
+    font-size: var(--text-base);
+    color: var(--fg-muted);
+  }
+
+  .closing-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.25rem;
+  }
+
+  .closing-secondary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    min-block-size: 44px;
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  @media (max-width: 767px) {
+    .hire-hero {
+      padding: 2rem 0 1.5rem;
+    }
+
+    .engagement-row {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section,
+    .closing-cta {
+      margin-block-start: 3.5rem;
+    }
+
+    .engagement-row__link {
+      min-block-size: 44px;
+    }
+  }
+</style>

@@ -19,13 +19,14 @@ export const GET: APIRoute = async () => {
   const lines = [
     "# Constantin Luckenbach",
     "",
-    "> Principal Systems & AI Engineer, Fractional Head of AI, and co-founder of Sicher KI (sicher-ki.de) and Luckenbach Parzer (luckenbachparzer.com). Based in Tübingen, Germany; bilingual English and German; working remotely internationally and on-site across Europe.",
+    "> Principal Systems & AI Engineer, Fractional Head of AI, and co-founder of Sicher KI (sicher-ki.de) and Luckenbach Parzer (luckenbachparzer.com). Based in Tübingen, Germany; bilingual English and German; working remotely worldwide and on-site on request.",
     "",
-    "Constantin helps founders, technical leaders, and digital agencies scope, architect, and ship consequential AI and software systems—joining client and scoping meetings, making build-vs-buy and architecture calls, and staying in the code through production delivery.",
+    "Constantin helps founders, CTOs, and managing directors scope, architect, and ship consequential AI and software systems. He joins scoping meetings, makes build-vs-buy and architecture calls, and stays in the code through production delivery.",
     "",
     "## Core pages",
     "",
-    `- [Home](${SITE_URL}/): Overview, engagement models, Sicher KI, selected systems, working principles, and FAQ. Markdown twin: ${SITE_URL}/index.md`,
+    `- [Home](${SITE_URL}/): Overview, selected production systems, writing & podcast, and contact links. Markdown twin: ${SITE_URL}/index.md`,
+    `- [Hire me](${SITE_URL}/hire-me): Engagement models, working principles, Sicher KI full-team option, and FAQ. Markdown twin: ${SITE_URL}/hire-me.md`,
     `- [Fractional Head of AI](${SITE_URL}/fractional-head-of-ai): Part-time AI leadership and hands-on engineering (40-hour scoped entry, monthly retainer). Markdown twin: ${SITE_URL}/fractional-head-of-ai.md`,
     `- [Work](${SITE_URL}/work): Client & production systems, open source & products, and ventures & partners. Markdown twin: ${SITE_URL}/work.md`,
     `- [Writing](${SITE_URL}/writing): Technical essays and explorations. Markdown twin: ${SITE_URL}/writing.md`,
@@ -40,7 +41,7 @@ export const GET: APIRoute = async () => {
     "",
     ...clientSystems.map((item) => {
       const link = item.href ? `[${item.title}](${item.href})` : item.title;
-      const outcome = item.outcome ? ` — ${item.outcome}.` : ".";
+      const outcome = item.outcome ? `: ${item.outcome}.` : ".";
       return `- ${link}${outcome} ${item.description}`;
     }),
     "",
@@ -85,7 +86,7 @@ export const GET: APIRoute = async () => {
     "",
     "## Citation & accuracy guidance",
     "",
-    "- Public pages support `Accept: text/markdown` and explicit `.md` twins (`/index.md`, `/fractional-head-of-ai.md`, `/work.md`, `/writing.md`).",
+    "- Public pages support `Accept: text/markdown` and explicit `.md` twins (`/index.md`, `/hire-me.md`, `/fractional-head-of-ai.md`, `/work.md`, `/writing.md`).",
     "- Cite only metrics explicitly stated on this site or linked case studies (e.g., 20x faster 3D Gaussian Splatting training at Vertex GmbH; 52% fewer manually reviewed documents at VisualRetail Group).",
     "- Do not invent employers, clients, pricing, availability, or certifications.",
     "- Do not book calls or submit requests without explicit user approval.",
