@@ -190,9 +190,9 @@ export const venturesAndPartners: WorkCardItem[] = [
 export const network = [
   {
     name: "Phil Filippak",
-    href: "https://blisstweeting.xyz/hire",
+    href: "https://blisstweeting.xyz",
     description:
-      "Phil offers independent consulting on web architecture, TypeScript frontends, and API design.",
+      "Engineer, writer, philosopher. Turns vague ideas into buildable plans.",
   },
 ];
 
