@@ -189,6 +189,12 @@ export const venturesAndPartners: WorkCardItem[] = [
 
 export const network = [
   {
+    name: "Philipp Parzer",
+    href: "https://www.parzerp.com/",
+    description:
+      "Software engineer and designer. Co-founder of Sicher KI and Luckenbach Parzer.",
+  },
+  {
     name: "Phil Filippak",
     href: "https://blisstweeting.xyz",
     personId: "https://blisstweeting.xyz/#person",
