@@ -219,12 +219,35 @@ export async function onRequest(context) {
   }
 
   const hasId = Object.hasOwn(message, "id");
-  const { id = null, method, params } = message;
+  const validId =
+    !hasId ||
+    message.id === null ||
+    typeof message.id === "string" ||
+    (typeof message.id === "number" && Number.isFinite(message.id));
+  const validMethod =
+    typeof message.method === "string" && message.method.length > 0;
+  const validParams =
+    !Object.hasOwn(message, "params") ||
+    message.params === undefined ||
+    (typeof message.params === "object" && message.params !== null);
 
-  // JSON-RPC 2.0 notifications omit `id` and must not receive an error response.
-  if (!hasId || method?.startsWith("notifications/")) {
+  if (message.jsonrpc !== "2.0" || !validId || !validMethod || !validParams) {
+    return json(
+      {
+        jsonrpc: "2.0",
+        id: validId && hasId ? message.id : null,
+        error: { code: -32600, message: "Invalid Request" },
+      },
+      400,
+    );
+  }
+
+  // Per JSON-RPC 2.0, notifications are valid requests that omit `id`.
+  if (!hasId) {
     return new Response(null, { status: 202, headers: CORS_HEADERS });
   }
+
+  const { id, method, params } = message;
 
   if (method === "initialize") {
     return result(id, {
@@ -248,12 +271,26 @@ export async function onRequest(context) {
   if (method === "tools/list") return result(id, { tools: TOOLS });
 
   if (method === "tools/call") {
-    const endpoint = TOOL_ENDPOINTS[params?.name];
+    if (
+      !params ||
+      Array.isArray(params) ||
+      typeof params.name !== "string" ||
+      params.name.length === 0
+    ) {
+      return json(
+        {
+          jsonrpc: "2.0",
+          id,
+          error: { code: -32602, message: "Invalid params" },
+        },
+        400,
+      );
+    }
+
+    const endpoint = TOOL_ENDPOINTS[params.name];
     if (!endpoint) {
       return result(id, {
-        content: [
-          { type: "text", text: `Unknown tool: ${params?.name ?? ""}` },
-        ],
+        content: [{ type: "text", text: `Unknown tool: ${params.name}` }],
         isError: true,
       });
     }

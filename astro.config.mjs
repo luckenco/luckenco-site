@@ -20,6 +20,9 @@ function normalizeSitemapPath(pageUrl) {
 export default defineConfig({
   site: "https://luckenbach.io",
   trailingSlash: "never",
+  build: {
+    format: "file",
+  },
   integrations: [
     {
       name: "local-design-gallery",

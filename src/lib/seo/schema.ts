@@ -21,6 +21,11 @@ export function serializeSchema(value: Schema | readonly Schema[]): string {
 
 export function canonicalUrl(path: string): string {
   const url = new URL(path, SITE_URL);
+  if (url.pathname.endsWith("/index.html")) {
+    url.pathname = url.pathname.slice(0, -"/index.html".length) || "/";
+  } else if (url.pathname.endsWith(".html")) {
+    url.pathname = url.pathname.slice(0, -".html".length) || "/";
+  }
   if (url.pathname !== "/" && url.pathname.endsWith("/")) {
     url.pathname = url.pathname.replace(/\/+$/, "");
   }
@@ -128,7 +133,11 @@ function siteGraphNodes(): Schema[] {
         "Fractional Head of AI, technical scoping and architecture, production AI and operational data systems, and difficult legacy or hardware integrations.",
       provider: { "@id": PERSON_ID },
       areaServed: "Worldwide",
-      availableLanguage: ["English", "German"],
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: canonicalUrl("/hire-me"),
+        availableLanguage: ["en", "de"],
+      },
     },
   ];
 }
@@ -201,7 +210,11 @@ export function hireMePageSchema(
       url,
       provider: { "@id": PERSON_ID },
       areaServed: "Worldwide",
-      availableLanguage: ["English", "German"],
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: url,
+        availableLanguage: ["en", "de"],
+      },
       audience: {
         "@type": "BusinessAudience",
         audienceType: "Founders, CTOs, and Managing Directors",
@@ -408,7 +421,11 @@ export function fractionalServiceSchema(): Schema[] {
         "Part-time AI leadership and hands-on systems engineering for founders, CTOs, and managing directors: roadmap, architecture, build-vs-buy, evaluation standards, talent assessment, and production implementation.",
       provider: { "@id": PERSON_ID },
       areaServed: "Worldwide",
-      availableLanguage: ["English", "German"],
+      availableChannel: {
+        "@type": "ServiceChannel",
+        serviceUrl: url,
+        availableLanguage: ["en", "de"],
+      },
       audience: {
         "@type": "BusinessAudience",
         audienceType: "Founders, CTOs, and Managing Directors",
