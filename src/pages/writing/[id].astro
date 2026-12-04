@@ -8,7 +8,7 @@ import { articleSchema, breadcrumbSchema } from "../../lib/seo/schema";
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
+  const posts = await getCollection("blog", ({ data }) => data.published);
   return posts.map((post) => ({
     params: { id: post.id },
     props: { post },
@@ -21,11 +21,13 @@ const { Content } = await render(post);
 const path = `/writing/${post.id}`;
 const publishedTime = post.data.publishingDate.toISOString();
 const modifiedTime = post.data.updateDate?.toISOString();
+const wordCount = (post.body ?? "").trim().split(/\s+/).filter(Boolean).length;
 const jsonLd = [
   articleSchema({
     path,
     title: post.data.title,
     description: post.data.description,
+    wordCount,
     publishedTime,
     modifiedTime,
   }),

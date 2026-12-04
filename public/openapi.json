@@ -2,19 +2,25 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Constantin Luckenbach Public API",
-    "description": "Public, read-only profile and service status data. No authentication is required.",
-    "version": "1.0.0"
+    "description": "Public, read-only profile, work, FAQ, writing, and service status data. No authentication is required.",
+    "version": "1.1.0",
+    "contact": {
+      "name": "Constantin Luckenbach",
+      "url": "https://luckenbach.io/",
+      "email": "c@luckenbach.io"
+    }
   },
   "servers": [
     {
       "url": "https://luckenbach.io"
     }
   ],
+  "security": [],
   "paths": {
     "/api/profile": {
       "get": {
         "operationId": "getProfile",
-        "summary": "Get Constantin Luckenbach's public profile and contact links",
+        "summary": "Get Constantin Luckenbach's public profile and canonical links",
         "responses": {
           "200": {
             "description": "Public profile",
@@ -22,6 +28,60 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/work": {
+      "get": {
+        "operationId": "listWork",
+        "summary": "List selected client systems, open-source projects, ventures, and network",
+        "responses": {
+          "200": {
+            "description": "Selected work and ventures",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkCollection"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/faq": {
+      "get": {
+        "operationId": "getFaq",
+        "summary": "Get FAQ entries for hiring and Fractional Head of AI engagements",
+        "responses": {
+          "200": {
+            "description": "FAQ entries grouped by page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaqCollection"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/writing": {
+      "get": {
+        "operationId": "listWriting",
+        "summary": "List published writing, featured links, Markdown twin URLs, and RSS feed",
+        "responses": {
+          "200": {
+            "description": "Writing catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WritingCollection"
                 }
               }
             }
@@ -52,19 +112,187 @@
     "schemas": {
       "Profile": {
         "type": "object",
-        "required": ["name", "description", "highlights", "links"],
+        "required": ["name", "job_title", "description", "highlights", "links"],
         "properties": {
           "name": { "type": "string" },
+          "job_title": { "type": "string" },
           "description": { "type": "string" },
+          "location": {
+            "type": "object",
+            "required": ["city", "region", "country", "remote", "onsite"],
+            "properties": {
+              "city": { "type": "string" },
+              "region": { "type": "string" },
+              "country": { "type": "string" },
+              "remote": { "type": "boolean" },
+              "onsite": { "type": "string" }
+            }
+          },
+          "languages": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
           "highlights": {
             "type": "array",
             "items": { "type": "string" }
           },
+          "ventures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "description"],
+              "properties": {
+                "name": { "type": "string" },
+                "role": { "type": "string" },
+                "url": { "type": "string", "format": "uri" },
+                "description": { "type": "string" }
+              }
+            }
+          },
           "links": {
             "type": "object",
+            "properties": {
+              "website": { "type": "string", "format": "uri" },
+              "hire_me": { "type": "string", "format": "uri" },
+              "fractional_head_of_ai": { "type": "string", "format": "uri" },
+              "work": { "type": "string", "format": "uri" },
+              "writing": { "type": "string", "format": "uri" },
+              "rss": { "type": "string", "format": "uri" },
+              "llms_txt": { "type": "string", "format": "uri" },
+              "sicher_ki": { "type": "string", "format": "uri" },
+              "luckenbach_parzer": { "type": "string", "format": "uri" },
+              "wieland_manifesto": { "type": "string", "format": "uri" },
+              "calendar": { "type": "string", "format": "uri" },
+              "github": { "type": "string", "format": "uri" },
+              "linkedin": { "type": "string", "format": "uri" },
+              "x": { "type": "string", "format": "uri" },
+              "youtube": { "type": "string", "format": "uri" }
+            },
             "additionalProperties": {
               "type": "string",
               "format": "uri"
+            }
+          }
+        }
+      },
+      "WorkItem": {
+        "type": "object",
+        "required": ["id", "title", "description"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "category": { "type": "string" },
+          "outcome": { "type": "string" },
+          "description": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      },
+      "NetworkPerson": {
+        "type": "object",
+        "required": ["name", "url", "description"],
+        "properties": {
+          "name": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "person_id": { "type": "string", "format": "uri" },
+          "description": { "type": "string" }
+        }
+      },
+      "WorkCollection": {
+        "type": "object",
+        "required": [
+          "client_systems",
+          "open_source_and_products",
+          "ventures_and_partners",
+          "network"
+        ],
+        "properties": {
+          "client_systems": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/WorkItem" }
+          },
+          "open_source_and_products": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/WorkItem" }
+          },
+          "ventures_and_partners": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/WorkItem" }
+          },
+          "network": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/NetworkPerson" }
+          }
+        }
+      },
+      "FaqEntry": {
+        "type": "object",
+        "required": ["id", "question", "answer", "url"],
+        "properties": {
+          "id": { "type": "string" },
+          "question": { "type": "string" },
+          "answer": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      },
+      "FaqCollection": {
+        "type": "object",
+        "required": ["hire_me", "fractional_head_of_ai"],
+        "properties": {
+          "hire_me": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/FaqEntry" }
+          },
+          "fractional_head_of_ai": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/FaqEntry" }
+          }
+        }
+      },
+      "WritingCollection": {
+        "type": "object",
+        "required": ["rss", "featured", "articles"],
+        "properties": {
+          "rss": { "type": "string", "format": "uri" },
+          "featured": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["title", "kind", "language", "description", "url"],
+              "properties": {
+                "title": { "type": "string" },
+                "kind": { "type": "string" },
+                "language": { "type": "string" },
+                "description": { "type": "string" },
+                "url": { "type": "string", "format": "uri" }
+              }
+            }
+          },
+          "articles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "title",
+                "description",
+                "published",
+                "url",
+                "markdown_url"
+              ],
+              "properties": {
+                "id": { "type": "string" },
+                "title": { "type": "string" },
+                "description": { "type": "string" },
+                "status": { "type": "string" },
+                "published": { "type": "string", "format": "date" },
+                "updated": { "type": "string", "format": "date" },
+                "url": { "type": "string", "format": "uri" },
+                "markdown_url": { "type": "string", "format": "uri" }
+              }
             }
           }
         }

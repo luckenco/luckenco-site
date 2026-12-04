@@ -16,7 +16,7 @@
       "description": "Curated overview of Constantin Luckenbach's positioning, ventures, selected production systems, writing, and citation guidance.",
       "trustManifest": {
         "identity": "urn:air:luckenbach.io:docs:llms-txt",
-        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+        "privacyPolicyUrl": "https://luckenbach.io/privacy"
       }
     },
     {
@@ -28,7 +28,7 @@
       "description": "Read-only JSON profile with verified highlights and canonical links.",
       "trustManifest": {
         "identity": "urn:air:luckenbach.io:api:profile",
-        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+        "privacyPolicyUrl": "https://luckenbach.io/privacy"
       }
     },
     {
@@ -40,7 +40,7 @@
       "description": "Machine-readable schema for read-only public endpoints.",
       "trustManifest": {
         "identity": "urn:air:luckenbach.io:api:openapi",
-        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+        "privacyPolicyUrl": "https://luckenbach.io/privacy"
       }
     },
     {
@@ -52,7 +52,7 @@
       "description": "RFC 9727 linkset of public read-only API endpoints.",
       "trustManifest": {
         "identity": "urn:air:luckenbach.io:api:api-catalog",
-        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+        "privacyPolicyUrl": "https://luckenbach.io/privacy"
       }
     },
     {
@@ -64,7 +64,7 @@
       "description": "Read-only Streamable HTTP MCP server at https://luckenbach.io/mcp.",
       "trustManifest": {
         "identity": "urn:air:luckenbach.io:mcp:server-card",
-        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+        "privacyPolicyUrl": "https://luckenbach.io/privacy"
       }
     },
     {
@@ -76,7 +76,7 @@
       "description": "Index and SHA-256 digest of Constantin Luckenbach's public agent skill.",
       "trustManifest": {
         "identity": "urn:air:luckenbach.io:skill:index",
-        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+        "privacyPolicyUrl": "https://luckenbach.io/privacy"
       }
     },
     {
@@ -88,7 +88,7 @@
       "description": "Public read-only access policy; no credentials or API keys required.",
       "trustManifest": {
         "identity": "urn:air:luckenbach.io:docs:auth",
-        "privacyPolicyUrl": "https://luckenbach.io/datenschutz"
+        "privacyPolicyUrl": "https://luckenbach.io/privacy"
       }
     }
   ]

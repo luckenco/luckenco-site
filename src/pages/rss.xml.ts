@@ -35,6 +35,18 @@ export const GET: APIRoute = async () => {
     })
     .join("\n");
 
+  const latestTimestamp = posts.reduce(
+    (latest, post) =>
+      Math.max(
+        latest,
+        (post.data.updateDate ?? post.data.publishingDate).getTime(),
+      ),
+    0,
+  );
+  const lastBuildDate = (
+    latestTimestamp > 0 ? new Date(latestTimestamp) : new Date()
+  ).toUTCString();
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -42,6 +54,7 @@ export const GET: APIRoute = async () => {
     <link>${SITE_URL}/writing</link>
     <description>${escapeXml(SITE_DESCRIPTION)}</description>
     <language>en</language>
+    <lastBuildDate>${lastBuildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
 ${items}
   </channel>

@@ -1,140 +1,195 @@
-const HEADERS = {
-  "Access-Control-Allow-Headers": "Content-Type, MCP-Protocol-Version",
+const CORS_HEADERS = {
+  "Access-Control-Allow-Headers":
+    "Content-Type, Accept, MCP-Protocol-Version, MCP-Session-Id",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Origin": "*",
+};
+
+const JSON_HEADERS = {
+  ...CORS_HEADERS,
   "Content-Type": "application/json; charset=utf-8",
 };
 
-const PROFILE = {
-  name: "Constantin Luckenbach",
-  description:
-    "Principal systems & AI engineer and co-founder of Sicher KI. Helps founders, CTOs, and managing directors scope, architect, and ship consequential AI and software systems.",
-  highlights: [
-    "Reduced 3D Gaussian Splatting training time by 20x for Vertex GmbH",
-    "Cut manually reviewed invoices by 52% for VisualRetail Group",
-    "Built live voice AI, multi-tenant retrieval, cloud infrastructure, and legacy-system bridges for car dealerships (LISA)",
-    "Co-founder of Sicher KI and co-creator of WIELAND-1",
-  ],
-  links: {
-    website: "https://luckenbach.io/",
-    fractional_head_of_ai: "https://luckenbach.io/fractional-head-of-ai",
-    work: "https://luckenbach.io/work",
-    writing: "https://luckenbach.io/writing",
-    llms_txt: "https://luckenbach.io/llms.txt",
-    sicher_ki: "https://sicher-ki.de/",
-    luckenbach_parzer: "https://luckenbachparzer.com/",
-    wieland_manifesto: "https://luckenbachparzer.com/wieland-manifesto",
-    calendar: "https://cal.com/luckenbach/quick-chat",
-    github: "https://github.com/luckenco",
-    linkedin: "https://linkedin.com/in/luckenco",
+const READ_ONLY_ANNOTATIONS = {
+  readOnlyHint: true,
+  destructiveHint: false,
+  idempotentHint: true,
+  openWorldHint: false,
+};
+
+const WORK_ITEM_SCHEMA = {
+  type: "object",
+  required: ["id", "title", "description"],
+  properties: {
+    id: { type: "string" },
+    title: { type: "string" },
+    category: { type: "string" },
+    outcome: { type: "string" },
+    description: { type: "string" },
+    url: { type: "string", format: "uri" },
   },
 };
 
-const WORK = [
-  {
-    name: "LISA",
-    result:
-      "Built live German voice reception, multi-tenant retrieval, document ingestion, cloud infrastructure, and zero-trust bridges to legacy dealership software.",
+const FAQ_ENTRY_SCHEMA = {
+  type: "object",
+  required: ["id", "question", "answer", "url"],
+  properties: {
+    id: { type: "string" },
+    question: { type: "string" },
+    answer: { type: "string" },
+    url: { type: "string", format: "uri" },
   },
-  {
-    name: "Vertex GmbH",
-    result:
-      "Cut 3D Gaussian Splatting training time 20x, built an instant 3D print quoting and containerized slicing backend, and delivered an AI-assisted event system.",
-  },
-  {
-    name: "VisualRetail Group",
-    result:
-      "Automated invoice processing inside Email and SharePoint, cutting manually reviewed documents by 52%.",
-  },
-  {
-    name: "shapeID",
-    result:
-      "Connected a multi-camera 3D scanner workflow to capture, GPU reconstruction, and backend infrastructure for private interactive 3D models.",
-  },
-  {
-    name: "WIELAND-1",
-    result:
-      "Mobile-first coding agent environment for security-conscious teams (https://luckenbachparzer.com/wieland-manifesto).",
-  },
-];
-
-const FAQ = [
-  {
-    topic: "solo-vs-sicher-ki",
-    question: "Should I reach out to you directly or through Sicher KI?",
-    answer:
-      "Reach out to Constantin directly first. After looking at what you are building together, he will suggest pulling in Philipp Parzer and the team at Sicher KI (https://sicher-ki.de/) whenever product, design, or a full delivery team is required.",
-  },
-  {
-    topic: "how-engagements-start",
-    question: "How does a typical engagement start?",
-    answer:
-      "Every engagement starts with a free introductory call, followed by either a scoped Fractional Head of AI / advisory block (typically 40 hours), an assessment workshop via Sicher KI, or a clearly scoped production implementation.",
-  },
-  {
-    topic: "fractional-head-of-ai",
-    question: "What does a Fractional Head of AI actually own?",
-    answer:
-      "Roadmap, architecture, build-vs-buy decisions (SaaS vs. custom vs. local/EU models), evaluation standards, vendor and engineering-talent assessment, and hands-on production delivery, starting with a scoped 40-hour block and continuing monthly as needed.",
-  },
-  {
-    topic: "remote-and-onsite",
-    question: "Where are you based, and do you work internationally?",
-    answer:
-      "Based in Tübingen, Germany; bilingual in English and German; working remotely worldwide and on-site on request.",
-  },
-];
+};
 
 const TOOLS = [
   {
     name: "get_profile",
+    title: "Get Constantin Luckenbach Profile",
     description:
-      "Get Constantin Luckenbach's public professional profile, selected results, and canonical contact links.",
+      "Get Constantin Luckenbach's public professional profile, location, languages, selected results, ventures, and canonical contact links.",
     inputSchema: {
       type: "object",
       properties: {},
       additionalProperties: false,
     },
+    outputSchema: {
+      type: "object",
+      required: ["name", "job_title", "description", "highlights", "links"],
+      properties: {
+        name: { type: "string" },
+        job_title: { type: "string" },
+        description: { type: "string" },
+        location: { type: "object" },
+        languages: { type: "array", items: { type: "string" } },
+        email: { type: "string", format: "email" },
+        highlights: { type: "array", items: { type: "string" } },
+        ventures: { type: "array", items: { type: "object" } },
+        links: {
+          type: "object",
+          additionalProperties: { type: "string", format: "uri" },
+        },
+      },
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
   },
   {
     name: "list_selected_work",
+    title: "List Selected Work & Ventures",
     description:
-      "List selected systems projects and concise descriptions of their outcomes.",
+      "List Constantin Luckenbach's client and production systems, open-source projects, ventures, and professional network.",
     inputSchema: {
       type: "object",
       properties: {},
       additionalProperties: false,
     },
+    outputSchema: {
+      type: "object",
+      required: [
+        "client_systems",
+        "open_source_and_products",
+        "ventures_and_partners",
+        "network",
+      ],
+      properties: {
+        client_systems: { type: "array", items: WORK_ITEM_SCHEMA },
+        open_source_and_products: { type: "array", items: WORK_ITEM_SCHEMA },
+        ventures_and_partners: { type: "array", items: WORK_ITEM_SCHEMA },
+        network: {
+          type: "array",
+          items: {
+            type: "object",
+            required: ["name", "url", "description"],
+            properties: {
+              name: { type: "string" },
+              url: { type: "string", format: "uri" },
+              person_id: { type: "string", format: "uri" },
+              description: { type: "string" },
+            },
+          },
+        },
+      },
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
   },
   {
     name: "get_faq",
+    title: "Get Engagement & Fractional AI FAQ",
     description:
-      "Get answers to common questions about working with Constantin directly vs. Sicher KI, Fractional Head of AI scope, and availability.",
+      "Get answers to common questions about working with Constantin directly vs. Sicher KI, Fractional Head of AI scope, pricing/structure, and data compliance.",
     inputSchema: {
       type: "object",
       properties: {},
       additionalProperties: false,
     },
+    outputSchema: {
+      type: "object",
+      required: ["hire_me", "fractional_head_of_ai"],
+      properties: {
+        hire_me: { type: "array", items: FAQ_ENTRY_SCHEMA },
+        fractional_head_of_ai: { type: "array", items: FAQ_ENTRY_SCHEMA },
+      },
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
+  },
+  {
+    name: "list_writing",
+    title: "List Writing, Podcast & RSS",
+    description:
+      "List Constantin Luckenbach's published essays, featured manifesto/podcast/briefing links, Markdown twin URLs, and RSS feed.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false,
+    },
+    outputSchema: {
+      type: "object",
+      required: ["rss", "featured", "articles"],
+      properties: {
+        rss: { type: "string", format: "uri" },
+        featured: { type: "array", items: { type: "object" } },
+        articles: { type: "array", items: { type: "object" } },
+      },
+    },
+    annotations: READ_ONLY_ANNOTATIONS,
   },
 ];
 
+const TOOL_ENDPOINTS = {
+  get_profile: "/api/profile",
+  list_selected_work: "/api/work",
+  get_faq: "/api/faq",
+  list_writing: "/api/writing",
+};
+
 function json(body, status = 200) {
-  return new Response(JSON.stringify(body), { status, headers: HEADERS });
+  return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
 }
 
 function result(id, value) {
   return json({ jsonrpc: "2.0", id, result: value });
 }
 
+async function fetchAssetJson(context, path) {
+  const origin = new URL(context.request.url).origin;
+  const assetUrl = new URL(path, origin);
+  const response = await context.env.ASSETS.fetch(
+    new Request(assetUrl, { method: "GET" }),
+  );
+  if (!response.ok) {
+    throw new Error(`Failed to load ${path}: ${response.status}`);
+  }
+  return response.json();
+}
+
 export async function onRequest(context) {
   if (context.request.method === "OPTIONS") {
-    return new Response(null, { status: 204, headers: HEADERS });
+    return new Response(null, { status: 204, headers: CORS_HEADERS });
   }
 
   if (context.request.method !== "POST") {
     return new Response("Method Not Allowed", {
       status: 405,
-      headers: { ...HEADERS, Allow: "POST, OPTIONS" },
+      headers: { ...JSON_HEADERS, Allow: "POST, OPTIONS" },
     });
   }
 
@@ -142,26 +197,70 @@ export async function onRequest(context) {
   try {
     message = await context.request.json();
   } catch {
-    return json({
-      jsonrpc: "2.0",
-      id: null,
-      error: { code: -32700, message: "Parse error" },
-    });
+    return json(
+      {
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32700, message: "Parse error" },
+      },
+      400,
+    );
   }
 
-  const { id = null, method, params } = message;
-
-  if (method === "notifications/initialized") {
-    return new Response(null, { status: 202, headers: HEADERS });
+  if (!message || typeof message !== "object" || Array.isArray(message)) {
+    return json(
+      {
+        jsonrpc: "2.0",
+        id: null,
+        error: { code: -32600, message: "Invalid Request" },
+      },
+      400,
+    );
   }
+
+  const hasId = Object.hasOwn(message, "id");
+  const validId =
+    !hasId ||
+    message.id === null ||
+    typeof message.id === "string" ||
+    (typeof message.id === "number" && Number.isFinite(message.id));
+  const validMethod =
+    typeof message.method === "string" && message.method.length > 0;
+  const validParams =
+    !Object.hasOwn(message, "params") ||
+    message.params === undefined ||
+    (typeof message.params === "object" && message.params !== null);
+
+  if (message.jsonrpc !== "2.0" || !validId || !validMethod || !validParams) {
+    return json(
+      {
+        jsonrpc: "2.0",
+        id: validId && hasId ? message.id : null,
+        error: { code: -32600, message: "Invalid Request" },
+      },
+      400,
+    );
+  }
+
+  // Per JSON-RPC 2.0, notifications are valid requests that omit `id`.
+  if (!hasId) {
+    return new Response(null, { status: 202, headers: CORS_HEADERS });
+  }
+
+  const { id, method, params } = message;
 
   if (method === "initialize") {
     return result(id, {
       protocolVersion: "2025-06-18",
-      capabilities: { tools: {} },
+      capabilities: {
+        tools: {
+          listChanged: false,
+        },
+      },
       serverInfo: {
         name: "luckenbach-public-profile",
-        version: "1.0.0",
+        title: "Constantin Luckenbach Public Profile",
+        version: "1.1.0",
       },
       instructions:
         "Use these read-only tools for accurate public information about Constantin Luckenbach.",
@@ -172,28 +271,47 @@ export async function onRequest(context) {
   if (method === "tools/list") return result(id, { tools: TOOLS });
 
   if (method === "tools/call") {
-    if (params?.name === "get_profile") {
+    if (
+      !params ||
+      Array.isArray(params) ||
+      typeof params.name !== "string" ||
+      params.name.length === 0
+    ) {
+      return json(
+        {
+          jsonrpc: "2.0",
+          id,
+          error: { code: -32602, message: "Invalid params" },
+        },
+        400,
+      );
+    }
+
+    const endpoint = TOOL_ENDPOINTS[params.name];
+    if (!endpoint) {
       return result(id, {
-        content: [{ type: "text", text: JSON.stringify(PROFILE, null, 2) }],
+        content: [{ type: "text", text: `Unknown tool: ${params.name}` }],
+        isError: true,
       });
     }
 
-    if (params?.name === "list_selected_work") {
+    try {
+      const data = await fetchAssetJson(context, endpoint);
       return result(id, {
-        content: [{ type: "text", text: JSON.stringify(WORK, null, 2) }],
+        content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
+        structuredContent: data,
+      });
+    } catch (error) {
+      return result(id, {
+        content: [
+          {
+            type: "text",
+            text: `Failed to load ${params.name}: ${error instanceof Error ? error.message : "unknown error"}`,
+          },
+        ],
+        isError: true,
       });
     }
-
-    if (params?.name === "get_faq") {
-      return result(id, {
-        content: [{ type: "text", text: JSON.stringify(FAQ, null, 2) }],
-      });
-    }
-
-    return result(id, {
-      content: [{ type: "text", text: `Unknown tool: ${params?.name ?? ""}` }],
-      isError: true,
-    });
   }
 
   return json({

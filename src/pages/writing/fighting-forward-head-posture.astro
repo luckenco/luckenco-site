@@ -10,11 +10,15 @@ export const prerender = true;
 const path = "/writing/fighting-forward-head-posture";
 const pageTitle = "Fighting forward head posture (kill your nerd neck)";
 const pageDescription = "Notes on fixing forward head posture and nerd neck.";
+const publishedTime = "2026-06-23";
+const modifiedTime = "2026-12-01";
 const jsonLd = [
   articleSchema({
     path,
     title: pageTitle,
     description: pageDescription,
+    publishedTime,
+    modifiedTime,
   }),
   breadcrumbSchema([
     { name: "Home", path: "/" },
@@ -27,6 +31,9 @@ const jsonLd = [
 <BlogLayout
   title={`${pageTitle} | Constantin Luckenbach`}
   description={pageDescription}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+  markdownAlternate="/writing/fighting-forward-head-posture.md"
   jsonLd={jsonLd}
 >
   <article>

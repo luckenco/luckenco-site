@@ -26,7 +26,7 @@ export const GET: APIRoute = async () => {
       (post) =>
         `- [${post.data.title}](${SITE_URL}/writing/${post.id}) (${post.data.publishingDate.toISOString().split("T")[0]}): ${post.data.description} ([Markdown](${SITE_URL}/writing/${post.id}.md))`,
     ),
-    `- [Fighting forward head posture (kill your nerd neck)](${SITE_URL}/writing/fighting-forward-head-posture): Work-in-progress guide to fixing desk posture.`,
+    `- [Fighting forward head posture (kill your nerd neck)](${SITE_URL}/writing/fighting-forward-head-posture): Work-in-progress guide to fixing desk posture. ([Markdown](${SITE_URL}/writing/fighting-forward-head-posture.md))`,
     "",
     `RSS feed: ${SITE_URL}/rss.xml`,
     "",

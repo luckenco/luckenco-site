@@ -11,7 +11,11 @@ import BaseLayout from "../layouts/base-layout.astro";
 import { breadcrumbSchema, workCollectionSchema } from "../lib/seo/schema";
 
 const jsonLd = [
-  workCollectionSchema([...clientSystems, ...openSourceAndProducts]),
+  workCollectionSchema({
+    clientSystems,
+    openSourceAndProducts,
+    venturesAndPartners,
+  }),
   breadcrumbSchema([
     { name: "Home", path: "/" },
     { name: "Work", path: "/work" },

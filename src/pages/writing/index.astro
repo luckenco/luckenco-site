@@ -2,7 +2,10 @@
 import { getCollection } from "astro:content";
 import WritingList from "../../components/writing-list.astro";
 import BaseLayout from "../../layouts/base-layout.astro";
-import { breadcrumbSchema } from "../../lib/seo/schema";
+import {
+  breadcrumbSchema,
+  writingCollectionSchema,
+} from "../../lib/seo/schema";
 
 const posts = await getCollection("blog", ({ data }) => {
   return data.published;
@@ -26,7 +29,30 @@ const standalone = [
   {
     href: "/writing/fighting-forward-head-posture",
     title: "Fighting forward head posture (kill your nerd neck)",
+    description: "Notes on fixing forward head posture and nerd neck.",
+    publishedTime: "2026-06-23",
   },
+];
+
+const jsonLd = [
+  writingCollectionSchema([
+    ...standalone.map((entry) => ({
+      path: entry.href,
+      title: entry.title,
+      description: entry.description,
+      publishedTime: entry.publishedTime,
+    })),
+    ...posts.map((post) => ({
+      path: `/writing/${post.id}`,
+      title: post.data.title,
+      description: post.data.description,
+      publishedTime: post.data.publishingDate.toISOString(),
+    })),
+  ]),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Writing", path: "/writing" },
+  ]),
 ];
 ---
 
@@ -34,10 +60,7 @@ const standalone = [
     title="Writing | Constantin Luckenbach"
     description="Writing and explorations by Constantin Luckenbach."
     markdownAlternate="/writing.md"
-    jsonLd={breadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: "Writing", path: "/writing" },
-    ])}
+    jsonLd={jsonLd}
 >
     <div class="writing-index">
         <a href="/" class="page-back-link back-link">← home</a>
