@@ -1,5 +1,5 @@
 import type { FaqEntry } from "../../data/faq";
-import type { WorkCardItem } from "../../data/work";
+import { network, type WorkCardItem } from "../../data/work";
 
 export const SITE_URL = "https://luckenbach.io";
 export const PERSON_ID = `${SITE_URL}/#person`;
@@ -120,7 +120,16 @@ export function profilePageSchema(): Schema {
     name: "Constantin Luckenbach — Principal Systems & AI Engineer",
     inLanguage: "en",
     isPartOf: { "@id": WEBSITE_ID },
-    mainEntity: { "@id": PERSON_ID },
+    mainEntity: {
+      "@id": PERSON_ID,
+      "@type": "Person",
+      knows: network.map(({ name, href, personId }) => ({
+        "@id": personId,
+        "@type": "Person",
+        name,
+        url: href,
+      })),
+    },
   };
 }
 
