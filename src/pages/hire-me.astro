@@ -7,6 +7,11 @@ import PrincipleList from "../components/principle-list.astro";
 import SectionHeading from "../components/section-heading.astro";
 import SicherKiCallout from "../components/sicher-ki-callout.astro";
 import SiteHeader from "../components/site-header.astro";
+import {
+  INTRO_CALL_DURATION_MINUTES,
+  INTRO_CALL_TITLE,
+  INTRO_CALL_URL,
+} from "../consts";
 import { homepageFaq } from "../data/faq";
 import BaseLayout from "../layouts/base-layout.astro";
 import { splitTrailingArrow } from "../lib/link-label";
@@ -23,7 +28,7 @@ const facts = [
     label: "Who I work with",
     value: "Founders, CTOs, and managing directors",
   },
-  { label: "First step", value: "Free 10-minute intro call" },
+  { label: "First step", value: INTRO_CALL_TITLE },
 ] as const;
 
 const engagements = [
@@ -91,12 +96,12 @@ const jsonLd = [
         <a href="https://sicher-ki.de/en" target="_blank" rel="noopener noreferrer">Sicher KI</a>.
       </p>
       <div class="hero-actions">
-        <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
+        <PrimaryLink href={INTRO_CALL_URL} external>
           See times for a free call
         </PrimaryLink>
         <CopyEmail />
       </div>
-      <p class="hero-note">10 minutes, no prep needed.</p>
+      <p class="hero-note">{INTRO_CALL_DURATION_MINUTES} minutes, no prep needed.</p>
     </header>
 
     <FactList label="Working together overview" facts={facts} />
@@ -156,12 +161,12 @@ const jsonLd = [
       <div class="closing-cta-copy">
         <h2 id="closing-cta-title">Working on something difficult?</h2>
         <p>
-          Tell me what you’re working on and we’ll see if I can help. 10
+          Tell me what you’re working on and we’ll see if I can help. {INTRO_CALL_DURATION_MINUTES}
           minutes, no prep needed.
         </p>
       </div>
       <div class="closing-cta-actions">
-        <PrimaryLink href="https://cal.com/luckenbach/quick-chat" external>
+        <PrimaryLink href={INTRO_CALL_URL} external>
           See times for a free call
         </PrimaryLink>
         <a class="text-link closing-secondary-link" href="/work">

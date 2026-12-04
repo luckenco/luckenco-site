@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { INTRO_CALL_TITLE, INTRO_CALL_URL } from "../consts";
 import { fractionalFaq } from "../data/faq";
 import { SITE_URL } from "../lib/seo/schema";
 
@@ -21,7 +22,7 @@ export const GET: APIRoute = () => {
     "- **Ongoing:** Monthly retainer when ongoing leadership makes sense.",
     "- **Ownership:** Roadmap, architecture, build-vs-buy, talent evaluation, client scoping, and hands-on production code.",
     "- **Format:** Remote worldwide, on-site on request.",
-    "- **First step:** Free introductory conversation (https://cal.com/luckenbach/quick-chat or c@luckenbach.io).",
+    `- **First step:** ${INTRO_CALL_TITLE} (${INTRO_CALL_URL} or c@luckenbach.io).`,
     "",
     `See my [selected production work](${SITE_URL}/work) for examples.`,
     "",

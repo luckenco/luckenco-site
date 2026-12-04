@@ -1,3 +1,8 @@
+import {
+  INTRO_CALL_SUMMARY,
+  INTRO_CALL_TITLE,
+  INTRO_CALL_URL,
+} from "../../consts";
 import type { FaqEntry } from "../../data/faq";
 import { network, type WorkCardItem } from "../../data/work";
 
@@ -225,12 +230,11 @@ export function hireMePageSchema(
         itemListElement: [
           {
             "@type": "Offer",
-            name: "Free 10-Minute Intro Call",
-            description:
-              "Free introductory conversation with Constantin Luckenbach to discuss goals, constraints, and fit.",
+            name: INTRO_CALL_TITLE,
+            description: INTRO_CALL_SUMMARY,
             price: "0",
             priceCurrency: "EUR",
-            url: "https://cal.com/luckenbach/quick-chat",
+            url: INTRO_CALL_URL,
           },
           ...engagements.map((engagement) => ({
             "@type": "Offer",
@@ -436,12 +440,11 @@ export function fractionalServiceSchema(): Schema[] {
         itemListElement: [
           {
             "@type": "Offer",
-            name: "Free Introductory Call",
-            description:
-              "Free 30-minute conversation to understand goals, systems, and constraints, and confirm whether a fractional role is the right fit.",
+            name: INTRO_CALL_TITLE,
+            description: INTRO_CALL_SUMMARY,
             price: "0",
             priceCurrency: "EUR",
-            url: "https://cal.com/luckenbach/quick-chat",
+            url: INTRO_CALL_URL,
           },
           {
             "@type": "Offer",

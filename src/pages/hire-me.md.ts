@@ -1,4 +1,9 @@
 import type { APIRoute } from "astro";
+import {
+  INTRO_CALL_DURATION_MINUTES,
+  INTRO_CALL_TITLE,
+  INTRO_CALL_URL,
+} from "../consts";
 import { homepageFaq } from "../data/faq";
 import { SITE_URL } from "../lib/seo/schema";
 
@@ -20,7 +25,7 @@ export const GET: APIRoute = () => {
     "- **Base**: Tübingen, Germany",
     "- **Format**: Remote worldwide, on-site on request",
     "- **Who I work with**: Founders, CTOs, and managing directors",
-    "- **First step**: Free 10-minute intro call",
+    `- **First step**: ${INTRO_CALL_TITLE}`,
     "",
     "## When teams bring me in",
     "",
@@ -49,7 +54,7 @@ export const GET: APIRoute = () => {
     "## Contact",
     "",
     "- Email: c@luckenbach.io",
-    "- [See times for a free call](https://cal.com/luckenbach/quick-chat) (10 minutes, no prep needed)",
+    `- [See times for a free call](${INTRO_CALL_URL}) (${INTRO_CALL_DURATION_MINUTES} minutes, no prep needed)`,
     `- [Selected work](${SITE_URL}/work)`,
     `- [Fractional Head of AI](${SITE_URL}/fractional-head-of-ai)`,
     "",

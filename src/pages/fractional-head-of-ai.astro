@@ -4,6 +4,7 @@ import FactList from "../components/fact-list.astro";
 import FaqList from "../components/faq-list.astro";
 import OfferHero from "../components/offer-hero.astro";
 import SiteHeader from "../components/site-header.astro";
+import { INTRO_CALL_DURATION_MINUTES, INTRO_CALL_TITLE } from "../consts";
 import { fractionalFaq } from "../data/faq";
 import BaseLayout from "../layouts/base-layout.astro";
 import {
@@ -26,7 +27,7 @@ const facts = [
     label: "Format",
     value: "Remote worldwide, on-site on request.",
   },
-  { label: "First step", value: "Free introductory conversation." },
+  { label: "First step", value: `${INTRO_CALL_TITLE}.` },
 ] as const;
 
 const responsibilities = [
@@ -60,7 +61,7 @@ const steps = [
   {
     index: "01",
     title: "Introductory Call",
-    text: "A free 30-minute conversation to understand your goals, systems, and constraints, and confirm whether a fractional role is the right fit.",
+    text: `A free ${INTRO_CALL_DURATION_MINUTES}-minute conversation to understand your goals, systems, and constraints, and confirm whether a fractional role is the right fit.`,
   },
   {
     index: "02",

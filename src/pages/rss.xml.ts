@@ -35,10 +35,16 @@ export const GET: APIRoute = async () => {
     })
     .join("\n");
 
+  const latestTimestamp = posts.reduce(
+    (latest, post) =>
+      Math.max(
+        latest,
+        (post.data.updateDate ?? post.data.publishingDate).getTime(),
+      ),
+    0,
+  );
   const lastBuildDate = (
-    posts[0]?.data.updateDate ??
-    posts[0]?.data.publishingDate ??
-    new Date()
+    latestTimestamp > 0 ? new Date(latestTimestamp) : new Date()
   ).toUTCString();
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
