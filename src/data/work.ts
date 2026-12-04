@@ -187,6 +187,16 @@ export const venturesAndPartners: WorkCardItem[] = [
   },
 ];
 
+export const network = [
+  {
+    name: "Phil Filippak",
+    href: "https://blisstweeting.xyz",
+    personId: "https://blisstweeting.xyz/#person",
+    description:
+      "Engineer, writer, philosopher. Turns vague ideas into buildable plans.",
+  },
+];
+
 export const projects: WorkCardItem[] = [
   ...clientSystems,
   ...openSourceAndProducts,

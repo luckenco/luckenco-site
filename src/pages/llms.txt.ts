@@ -2,6 +2,7 @@ import { getCollection } from "astro:content";
 import type { APIRoute } from "astro";
 import {
   clientSystems,
+  network,
   openSourceAndProducts,
   venturesAndPartners,
 } from "../data/work";
@@ -28,13 +29,19 @@ export const GET: APIRoute = async () => {
     `- [Home](${SITE_URL}/): Overview, selected production systems, writing & podcast, and contact links. Markdown twin: ${SITE_URL}/index.md`,
     `- [Hire me](${SITE_URL}/hire-me): Engagement models, working principles, Sicher KI full-team option, and FAQ. Markdown twin: ${SITE_URL}/hire-me.md`,
     `- [Fractional Head of AI](${SITE_URL}/fractional-head-of-ai): Part-time AI leadership and hands-on engineering (40-hour scoped entry, monthly retainer). Markdown twin: ${SITE_URL}/fractional-head-of-ai.md`,
-    `- [Work](${SITE_URL}/work): Client & production systems, open source & products, and ventures & partners. Markdown twin: ${SITE_URL}/work.md`,
+    `- [Work](${SITE_URL}/work): Client & production systems, open source & products, ventures & partners, and network. Markdown twin: ${SITE_URL}/work.md`,
     `- [Writing](${SITE_URL}/writing): Technical essays and explorations. Markdown twin: ${SITE_URL}/writing.md`,
     "",
     "## Ventures & partners",
     "",
     ...venturesAndPartners.map(
       (item) => `- [${item.title}](${item.href}): ${item.description}`,
+    ),
+    "",
+    "## Network",
+    "",
+    ...network.map(
+      ({ name, href, description }) => `- [${name}](${href}): ${description}`,
     ),
     "",
     "## Selected production systems",

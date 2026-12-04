@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import {
   clientSystems,
+  network,
   openSourceAndProducts,
   venturesAndPartners,
 } from "../data/work";
@@ -41,6 +42,12 @@ export const GET: APIRoute = () => {
     "## Ventures & Partners",
     "",
     ...renderItems(venturesAndPartners),
+    "## Network",
+    "",
+    ...network.map(
+      ({ name, href, description }) => `- [${name}](${href}): ${description}`,
+    ),
+    "",
   ];
 
   return new Response(lines.join("\n"), {
