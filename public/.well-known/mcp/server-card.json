@@ -3,9 +3,9 @@
   "serverInfo": {
     "name": "luckenbach-public-profile",
     "title": "Constantin Luckenbach Public Profile",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
-  "description": "Read Constantin Luckenbach's public profile, selected work, and contact links.",
+  "description": "Read Constantin Luckenbach's public profile, selected work, FAQ, writing, and contact links.",
   "transport": {
     "type": "streamable-http",
     "endpoint": "https://luckenbach.io/mcp"

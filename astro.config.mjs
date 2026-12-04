@@ -2,18 +2,24 @@ import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
 const EXCLUDED_SITEMAP_PATHS = new Set([
-  "/404/",
-  "/agb/",
-  "/datenschutz/",
-  "/impressum/",
-  "/legal-notice/",
-  "/privacy/",
-  "/terms/",
+  "/404",
+  "/agb",
+  "/datenschutz",
+  "/impressum",
+  "/legal-notice",
+  "/privacy",
+  "/terms",
 ]);
+
+function normalizeSitemapPath(pageUrl) {
+  const pathname = new URL(pageUrl).pathname;
+  return pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+}
 
 // https://astro.build/config
 export default defineConfig({
   site: "https://luckenbach.io",
+  trailingSlash: "never",
   integrations: [
     {
       name: "local-design-gallery",
@@ -28,7 +34,7 @@ export default defineConfig({
       },
     },
     sitemap({
-      filter: (page) => !EXCLUDED_SITEMAP_PATHS.has(new URL(page).pathname),
+      filter: (page) => !EXCLUDED_SITEMAP_PATHS.has(normalizeSitemapPath(page)),
     }),
   ],
 });

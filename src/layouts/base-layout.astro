@@ -1,6 +1,7 @@
 ---
 import BaseHead from "../components/base-head.astro";
 import Footer from "../components/footer.astro";
+import WebMcpTools from "../components/webmcp-tools.astro";
 import { SITE_DESCRIPTION, SITE_TITLE } from "../consts";
 import type { Schema } from "../lib/seo/schema";
 
@@ -29,6 +30,7 @@ const {
     <BaseHead
       title={title}
       description={description}
+      lang={lang}
       noindex={noindex}
       markdownAlternate={markdownAlternate}
       jsonLd={jsonLd}
@@ -40,62 +42,7 @@ const {
       <slot />
     </main>
     <Footer lang={lang} />
-    <script is:inline>
-      const modelContext = document.modelContext ?? navigator.modelContext;
-
-      if (modelContext) {
-        const controller = new AbortController();
-        const options = { signal: controller.signal };
-
-        modelContext.registerTool({
-          name: "get_profile",
-          description: "Get Constantin Luckenbach's public professional profile, selected results, and canonical links.",
-          inputSchema: {
-            type: "object",
-            properties: {},
-            additionalProperties: false,
-          },
-          annotations: { readOnlyHint: true },
-          async execute() {
-            const response = await fetch("/api/profile");
-            return {
-              content: [{ type: "text", text: await response.text() }],
-            };
-          },
-        }, options);
-
-        modelContext.registerTool({
-          name: "navigate_site",
-          description: "Navigate the visible page to Constantin's home, fractional-head-of-ai, work, or writing section.",
-          inputSchema: {
-            type: "object",
-            properties: {
-              destination: {
-                type: "string",
-                enum: ["home", "fractional-head-of-ai", "work", "writing"],
-                description: "The section to show in the current tab.",
-              },
-            },
-            required: ["destination"],
-            additionalProperties: false,
-          },
-          async execute({ destination }) {
-            const paths = {
-              home: "/",
-              "fractional-head-of-ai": "/fractional-head-of-ai",
-              work: "/work",
-              writing: "/writing",
-            };
-            location.assign(paths[destination]);
-            return {
-              content: [{ type: "text", text: `Navigating to ${destination}.` }],
-            };
-          },
-        }, options);
-
-        addEventListener("pagehide", () => controller.abort(), { once: true });
-      }
-    </script>
+    <WebMcpTools />
   </body>
 </html>
 <style>

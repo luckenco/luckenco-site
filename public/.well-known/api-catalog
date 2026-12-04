@@ -20,6 +20,69 @@
           "type": "application/json"
         }
       ]
+    },
+    {
+      "anchor": "https://luckenbach.io/api/work",
+      "service-desc": [
+        {
+          "href": "https://luckenbach.io/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://luckenbach.io/api-docs.md",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://luckenbach.io/api/status",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://luckenbach.io/api/faq",
+      "service-desc": [
+        {
+          "href": "https://luckenbach.io/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://luckenbach.io/api-docs.md",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://luckenbach.io/api/status",
+          "type": "application/json"
+        }
+      ]
+    },
+    {
+      "anchor": "https://luckenbach.io/api/writing",
+      "service-desc": [
+        {
+          "href": "https://luckenbach.io/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://luckenbach.io/api-docs.md",
+          "type": "text/markdown"
+        }
+      ],
+      "status": [
+        {
+          "href": "https://luckenbach.io/api/status",
+          "type": "application/json"
+        }
+      ]
     }
   ]
 }

@@ -1,7 +1,7 @@
 const LINK_HEADER = [
   '</llms.txt>; rel="describedby"; type="text/plain"',
   '</.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json"',
-  '</.well-known/api-catalog>; rel="api-catalog"',
+  '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
   '</openapi.json>; rel="service-desc"; type="application/openapi+json"',
   '</api-docs.md>; rel="service-doc"; type="text/markdown"',
   '</.well-known/agent-skills/index.json>; rel="describedby"; type="application/json"',
@@ -68,7 +68,7 @@ export async function onRequest(context) {
     return context.next();
   }
 
-  const linkValue = `${LINK_HEADER}, <${twinPath}>; rel="alternate"; type="text/markdown"`;
+  const isStaticTwin = MARKDOWN_TWINS.has(normalized);
   const accept = context.request.headers.get("accept") ?? "*/*";
   const wantsMarkdown =
     quality(accept, "text/markdown") > quality(accept, "text/html");
@@ -80,6 +80,7 @@ export async function onRequest(context) {
     );
     if (assetResponse.ok) {
       const markdown = await assetResponse.text();
+      const linkValue = `${LINK_HEADER}, <${twinPath}>; rel="alternate"; type="text/markdown"`;
       return new Response(markdown, {
         headers: {
           "Content-Type": "text/markdown; charset=utf-8",
@@ -92,6 +93,23 @@ export async function onRequest(context) {
   }
 
   const response = await context.next();
+  if (!response.ok) {
+    return response;
+  }
+
+  let hasTwin = isStaticTwin;
+  if (!hasTwin && context.env?.ASSETS) {
+    const twinUrl = new URL(twinPath, url.origin);
+    const probe = await context.env.ASSETS.fetch(
+      new Request(twinUrl, { method: "HEAD" }),
+    );
+    hasTwin = probe.ok;
+  }
+
+  const linkValue = hasTwin
+    ? `${LINK_HEADER}, <${twinPath}>; rel="alternate"; type="text/markdown"`
+    : LINK_HEADER;
+
   const headers = new Headers(response.headers);
   headers.set("Link", linkValue);
   headers.set("Vary", "Accept");

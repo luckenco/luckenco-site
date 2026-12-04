@@ -75,7 +75,7 @@ const steps = [
 ] as const;
 
 const jsonLd = [
-  fractionalServiceSchema(),
+  ...fractionalServiceSchema(),
   faqSchema("/fractional-head-of-ai", fractionalFaq),
   breadcrumbSchema([
     { name: "Home", path: "/" },
