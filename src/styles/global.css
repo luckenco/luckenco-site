@@ -89,9 +89,20 @@ html {
 @font-face {
   font-family: "Inter";
   src: url("/fonts/InterVariable.woff2") format("woff2");
+  unicode-range: U+0100-1FFF, U+2070-20AB, U+20AD-218F, U+219A-10FFFF;
   font-weight: 100 900;
   font-style: normal;
   font-display: optional;
+}
+
+/* Prefer the small face for English and German; keep full Inter for other scripts. */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: optional;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2190-2199;
 }
 
 body {

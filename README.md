@@ -22,6 +22,18 @@ DNS records cannot be published by the Pages deployment. Add these GitHub reposi
 
 Then run the **Configure agent discovery** workflow once. It upserts the DNS-AID SVCB record and enables DNSSEC. If the registrar is not Cloudflare, publish the DS value printed by the workflow at the registrar to complete the DNSSEC chain of trust.
 
+## Fonts
+
+Most pages need only the Latin subset of Inter; the full font remains the fallback for other scripts.
+To refresh the subset after replacing `public/fonts/InterVariable.woff2`:
+
+```sh
+uvx --from fonttools --with brotli pyftsubset public/fonts/InterVariable.woff2 \
+  --unicodes='U+0000-00FF,U+2000-206F,U+20AC,U+2190-2199' \
+  --layout-features+='tnum' --name-IDs+='0,13,14' --flavor=woff2 \
+  --output-file=src/assets/fonts/inter-latin.woff2
+```
+
 ## Brand assets
 
 The selected logo is the monochrome L-and-dot square stamp (concept C).
