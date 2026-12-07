@@ -41,7 +41,7 @@ const {
             target={external ? "_blank" : undefined}
             rel={external ? "noopener noreferrer" : undefined}
           >
-            {text}
+            <span class="link-label">{text}</span>
             {arrow && <span aria-hidden="true">{arrow}</span>}
           </a>
         );

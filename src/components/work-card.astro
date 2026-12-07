@@ -82,7 +82,7 @@ const formattedLink = linkLabel ? splitTrailingArrow(linkLabel) : undefined;
         target="_blank"
         rel="noopener noreferrer"
       >
-        {formattedLink.text}
+        <span class="link-label">{formattedLink.text}</span>
         {formattedLink.arrow && <span aria-hidden="true">{formattedLink.arrow}</span>}
       </a>
     )}

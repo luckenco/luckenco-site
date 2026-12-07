@@ -243,7 +243,8 @@ a:active {
   text-decoration-color: var(--fg);
 }
 
-a.text-link:active,
+a.text-link:not(:has(> .link-label)):active,
+a.text-link:active > .link-label,
 .page-back-link:active {
   text-decoration: underline 1px;
   text-underline-offset: 0.22em;
@@ -254,7 +255,8 @@ a.text-link:active,
     text-decoration-color: var(--fg);
   }
 
-  a.text-link:hover,
+  a.text-link:not(:has(> .link-label)):hover,
+  a.text-link:hover > .link-label,
   .page-back-link:hover {
     text-decoration: underline 1px;
     text-underline-offset: 0.22em;
