@@ -3,6 +3,7 @@ import HomeHero from "../components/home-hero.astro";
 import PrimaryLink from "../components/primary-link.astro";
 import ProjectCard from "../components/project-card.astro";
 import SectionHeading from "../components/section-heading.astro";
+import SicherKiCallout from "../components/sicher-ki-callout.astro";
 import SiteHeader from "../components/site-header.astro";
 import { projects } from "../data/work";
 import BaseLayout from "../layouts/base-layout.astro";
@@ -39,24 +40,6 @@ const featuredWriting = [
       {
         href: "https://luckenbachparzer.com/wieland-manifesto",
         label: "Read the Wieland Manifesto ↗",
-        external: true,
-      },
-    ],
-  },
-  {
-    label: "Weekly Podcast & Briefing · DE",
-    title: "Weekly AI Podcast & KI-Briefing",
-    description:
-      "Every Monday, Philipp Parzer and I cover the week’s AI news, models, and engineering lessons, alongside our daily KI-Briefing (in German).",
-    links: [
-      {
-        href: "https://sicher-ki.de/podcast",
-        label: "Watch podcast ↗",
-        external: true,
-      },
-      {
-        href: "https://sicher-ki.de/ki-briefing",
-        label: "Read KI-Briefing ↗",
         external: true,
       },
     ],
@@ -106,7 +89,7 @@ const homeJsonLd = [profilePageSchema()];
     </section>
 
     <section class="writing-feature" aria-labelledby="writing-feature-title">
-      <SectionHeading id="writing-feature-title" kicker="Writing & podcast">
+      <SectionHeading id="writing-feature-title" kicker="Writing">
         Notes on engineering and off-screen life.
       </SectionHeading>
 
@@ -149,10 +132,10 @@ const homeJsonLd = [profilePageSchema()];
 
     <section class="closing-cta" aria-labelledby="closing-cta-title">
       <div class="closing-cta-copy">
-        <h2 id="closing-cta-title">Working on something difficult?</h2>
+        <h2 id="closing-cta-title">Taking a system to production?</h2>
         <p>
-          I take on Fractional Head of AI roles, production AI &amp; systems
-          builds, and full-team engagements through Sicher KI.
+          I take on fixed-scope architecture and hardening reviews, production
+          systems builds, and ongoing engagements.
         </p>
       </div>
       <div class="closing-cta-actions">
@@ -167,6 +150,8 @@ const homeJsonLd = [profilePageSchema()];
         </a>
       </div>
     </section>
+
+    <SicherKiCallout locale="en" />
   </div>
 </BaseLayout>
 

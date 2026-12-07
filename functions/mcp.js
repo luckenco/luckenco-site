@@ -113,9 +113,9 @@ const TOOLS = [
   },
   {
     name: "get_faq",
-    title: "Get Engagement & Fractional AI FAQ",
+    title: "Get Engagement FAQ",
     description:
-      "Get answers to common questions about working with Constantin directly vs. Sicher KI, Fractional Head of AI scope, pricing/structure, and data compliance.",
+      "Get answers to common questions about working with Constantin directly vs. Sicher KI, engagement structure, and remote/on-site collaboration.",
     inputSchema: {
       type: "object",
       properties: {},
@@ -123,10 +123,9 @@ const TOOLS = [
     },
     outputSchema: {
       type: "object",
-      required: ["hire_me", "fractional_head_of_ai"],
+      required: ["hire_me"],
       properties: {
         hire_me: { type: "array", items: FAQ_ENTRY_SCHEMA },
-        fractional_head_of_ai: { type: "array", items: FAQ_ENTRY_SCHEMA },
       },
     },
     annotations: READ_ONLY_ANNOTATIONS,

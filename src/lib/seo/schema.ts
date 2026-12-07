@@ -57,7 +57,7 @@ function siteGraphNodes(): Schema[] {
       email: "mailto:c@luckenbach.io",
       jobTitle: "Principal Systems & AI Engineer",
       description:
-        "Principal systems and AI engineer, Fractional Head of AI, and co-founder of Sicher KI and Luckenbach Parzer. Helps founders, CTOs, and managing directors scope, architect, and ship production AI and software systems.",
+        "Principal systems and AI engineer and co-founder of Sicher KI and Luckenbach Parzer. Helps founders and engineering teams take cloud, data, and AI systems from working prototype to fast, hardened production.",
       knowsLanguage: ["en", "de"],
       address: {
         "@type": "PostalAddress",
@@ -77,14 +77,13 @@ function siteGraphNodes(): Schema[] {
       ],
       knowsAbout: [
         "Production AI Systems",
-        "Fractional Head of AI",
-        "Forward-Deployed Software Engineering",
+        "Cloud & Application Security Hardening",
+        "Zero-Secret Agent Sandboxes & Isolation",
+        "Operational Data & Retrieval Pipelines",
         "Voice AI & Real-Time Telephony",
-        "Retrieval-Augmented Generation (RAG)",
         "Rust Systems Engineering",
-        "Legacy Enterprise Integration",
         "3D Gaussian Splatting & GPU Pipelines",
-        "Cloud & Edge Infrastructure",
+        "Cloud & Edge Infrastructure (AWS, Cloudflare)",
         "Local and Private AI Deployment",
       ],
       knows: network.map((person) => ({
@@ -107,7 +106,7 @@ function siteGraphNodes(): Schema[] {
       name: "Sicher KI",
       url: "https://sicher-ki.de/",
       description:
-        "Two-founder AI and software consultancy by Constantin Luckenbach and Philipp Parzer. AI assessments, custom production systems, local or EU deployments, and Fractional Head of AI.",
+        "AI and software consultancy by Constantin Luckenbach and Philipp Parzer. End-to-end AI implementation in businesses, custom production systems, and local or EU deployments.",
       founder: [{ "@id": PERSON_ID }, philippParzerRef],
     },
     {
@@ -135,7 +134,7 @@ function siteGraphNodes(): Schema[] {
       serviceType: "Principal Systems & AI Engineering",
       url: canonicalUrl("/hire-me"),
       description:
-        "Fractional Head of AI, technical scoping and architecture, production AI and operational data systems, and difficult legacy or hardware integrations.",
+        "Fixed-scope architecture and security hardening reviews with reference PRs, production cloud/data/AI builds, and ongoing monthly engagements.",
       provider: { "@id": PERSON_ID },
       areaServed: "Worldwide",
       availableChannel: {
@@ -201,7 +200,7 @@ export function hireMePageSchema(
       url,
       name: "Hire me | Constantin Luckenbach",
       description:
-        "Work with Constantin Luckenbach on Fractional Head of AI leadership, production AI and systems engineering, or full-team builds through Sicher KI.",
+        "Work with Constantin Luckenbach on fixed-scope architecture and hardening reviews, production cloud/data/AI builds, ongoing monthly engagements, or full-team delivery through Sicher KI.",
       inLanguage: "en",
       isPartOf: { "@id": WEBSITE_ID },
       about: { "@id": PERSON_ID },
@@ -398,70 +397,6 @@ export function writingCollectionSchema(
       })),
     },
   };
-}
-
-export function fractionalServiceSchema(): Schema[] {
-  const url = canonicalUrl("/fractional-head-of-ai");
-  const serviceId = `${url}#service`;
-  return [
-    {
-      "@type": "WebPage",
-      "@id": `${url}#page`,
-      url,
-      name: "Fractional Head of AI | Constantin Luckenbach",
-      description:
-        "Part-time AI leadership and hands-on systems engineering for founders, CTOs, and managing directors: roadmap, architecture, build-vs-buy, talent evaluation, and production delivery.",
-      inLanguage: "en",
-      isPartOf: { "@id": WEBSITE_ID },
-      mainEntity: { "@id": serviceId },
-    },
-    {
-      "@type": "Service",
-      "@id": serviceId,
-      name: "Fractional Head of AI",
-      url,
-      serviceType: "Fractional Head of AI & Principal AI Architecture",
-      description:
-        "Part-time AI leadership and hands-on systems engineering for founders, CTOs, and managing directors: roadmap, architecture, build-vs-buy, evaluation standards, talent assessment, and production implementation.",
-      provider: { "@id": PERSON_ID },
-      areaServed: "Worldwide",
-      availableChannel: {
-        "@type": "ServiceChannel",
-        serviceUrl: url,
-        availableLanguage: ["en", "de"],
-      },
-      audience: {
-        "@type": "BusinessAudience",
-        audienceType: "Founders, CTOs, and Managing Directors",
-      },
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Fractional Head of AI Engagement Structure",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            name: INTRO_CALL_TITLE,
-            description: INTRO_CALL_SUMMARY,
-            price: "0",
-            priceCurrency: "EUR",
-            url: INTRO_CALL_URL,
-          },
-          {
-            "@type": "Offer",
-            name: "40-Hour Scoped Starting Block",
-            description:
-              "Scoped initial block covering architecture alignment, highest-leverage use cases, build-vs-buy decisions, and an initial production milestone or technical unblock.",
-          },
-          {
-            "@type": "Offer",
-            name: "Monthly Fractional Retainer",
-            description:
-              "Ongoing part-time AI leadership and hands-on engineering with clean handover and no lock-in.",
-          },
-        ],
-      },
-    },
-  ];
 }
 
 export function faqSchema(path: string, entries: readonly FaqEntry[]): Schema {

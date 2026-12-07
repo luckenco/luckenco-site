@@ -31,7 +31,7 @@ export const GET: APIRoute = () => {
     "",
     "# Work | Constantin Luckenbach",
     "",
-    "Taking on select projects in AI systems, automation, and software built for real production constraints. For larger team builds, I work with Philipp Parzer through [Sicher KI](https://sicher-ki.de/).",
+    "Taking on select projects in AI systems, automation, and software built for real production constraints. For larger team builds, I work with Philipp Parzer through [Sicher KI](https://sicher-ki.de/en).",
     "",
     "## Client & Production Systems",
     "",

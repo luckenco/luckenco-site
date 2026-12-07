@@ -29,7 +29,7 @@ export const clientSystems: WorkCardItem[] = [
     outcome: "3D model training in 1/20 of the original time",
     description:
       "Vertex’s scanner processed 3D captures locally, and training was slow. I connected the closed scanner system to cloud GPUs and sped up Gaussian Splatting training. I also built instant 3D print quotes and an AI-assisted event operations system.",
-    href: "https://sicher-ki.de/projekte/vertex-gmbh-3d-und-event-optimierung",
+    href: "https://sicher-ki.de/en/projects/vertex-gmbh-3d-and-event-optimization",
     linkLabel: "Read case study →",
   },
   {
@@ -39,7 +39,7 @@ export const clientSystems: WorkCardItem[] = [
     outcome: "52% fewer documents requiring manual review",
     description:
       "The team spent time manually checking trade invoices. I built a pipeline that checks invoice prices against the company’s price lists and sends exceptions to the team, inside the email and SharePoint workflow they already used.",
-    href: "https://sicher-ki.de/projekte/visualretail-group-hong-kong-rechnungsautomatisierung",
+    href: "https://sicher-ki.de/en/projects/visualretail-group-hong-kong-invoice-automation",
     linkLabel: "Read case study →",
   },
   {
@@ -74,7 +74,7 @@ export const clientSystems: WorkCardItem[] = [
     outcome: "Track sterilization tasks on the clinic’s own infrastructure",
     description:
       "I extended the clinic’s tracking system so staff can scan a station’s QR code, identify themselves with a tap, and record completed tasks. I also helped set up an AI research tool that processes documents on-site rather than sending them to an external AI service.",
-    href: "https://sicher-ki.de/projekte/zahnarztpraxis-im-businesspark-qm-automatisierung-und-lokale-ki",
+    href: "https://sicher-ki.de/en/projects/dental-practice-qm-automation-and-local-ai",
     linkLabel: "Read case study →",
   },
   {
@@ -157,10 +157,10 @@ export const venturesAndPartners: WorkCardItem[] = [
     title: "Sicher KI",
     category: "Co-founded Consultancy",
     description:
-      "Two-founder AI and software consultancy with Philipp Parzer. AI assessments, custom production systems, local or EU deployments, and Fractional Head of AI.",
+      "AI and software consultancy with Philipp Parzer. End-to-end AI implementation in businesses, custom production systems, and local or EU deployments.",
     image: sicherImage,
     imageAlt: "Sicher KI logo",
-    href: "https://www.sicher-ki.de/",
+    href: "https://sicher-ki.de/en",
     linkLabel: "Visit sicher-ki.de →",
   },
   {

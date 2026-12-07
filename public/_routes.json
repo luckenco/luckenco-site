@@ -8,8 +8,6 @@
     "/work/",
     "/writing",
     "/writing/*",
-    "/fractional-head-of-ai",
-    "/fractional-head-of-ai/",
     "/mcp"
   ],
   "exclude": []

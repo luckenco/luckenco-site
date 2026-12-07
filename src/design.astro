@@ -7,7 +7,6 @@ import CopyEmail from "./components/copy-email.astro";
 import FactList from "./components/fact-list.astro";
 import FaqList from "./components/faq-list.astro";
 import HomeHero from "./components/home-hero.astro";
-import OfferHero from "./components/offer-hero.astro";
 import PrimaryLink from "./components/primary-link.astro";
 import PrincipleList from "./components/principle-list.astro";
 import ProjectCard from "./components/project-card.astro";
@@ -27,7 +26,7 @@ import {
   worstWork,
   worstWriting,
 } from "./data/design-fixtures";
-import { fractionalFaq, homepageFaq } from "./data/faq";
+import { homepageFaq } from "./data/faq";
 import { clientSystems, openSourceAndProducts } from "./data/work";
 import BaseLayout from "./layouts/base-layout.astro";
 
@@ -256,10 +255,6 @@ const principleExamples = [
           <p class="example-label mono-accent">Home hero · Split editorial layout sharing the global H1 &amp; lead scale</p>
           <HomeHero heading="h3" socialNavLabel="Home hero social links" />
         </div>
-        <div class="example-block">
-          <p class="example-label mono-accent">Offer hero · Single-column layout for service pages</p>
-          <OfferHero heading="h3" />
-        </div>
       </div>
     </section>
 
@@ -278,7 +273,7 @@ const principleExamples = [
             label={worst ? worstWork[0].category : "Featured"}
             title={worst ? worstWork[0].title : "Technical leadership"}
             description={worst ? worstWork[0].description : "Architecture reviews, project scoping, and hands-on delivery."}
-            links={[{ href: "/fractional-head-of-ai", label: worst ? `${worstAction} →` : "Fractional Head of AI →" }]}
+            links={[{ href: "/hire-me", label: worst ? `${worstAction} →` : "Hire me →" }]}
           />
           <Card
             heading="h4"
@@ -347,7 +342,7 @@ const principleExamples = [
         </div>
         <div class="example-block">
           <p class="example-label mono-accent">FAQ list · Bordered definition list at 16px body scale</p>
-          <FaqList entries={sample([homepageFaq[0], fractionalFaq[0]], worstFaq)} />
+          <FaqList entries={sample([homepageFaq[0], homepageFaq[1]], worstFaq)} />
         </div>
       </div>
     </section>

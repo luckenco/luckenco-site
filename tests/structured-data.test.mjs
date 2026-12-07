@@ -72,7 +72,6 @@ describe("built sitemap, canonicals, and JSON-LD", () => {
       locs.sort(),
       [
         "https://luckenbach.io/",
-        "https://luckenbach.io/fractional-head-of-ai",
         "https://luckenbach.io/hire-me",
         "https://luckenbach.io/work",
         "https://luckenbach.io/writing",
@@ -98,11 +97,6 @@ describe("built sitemap, canonicals, and JSON-LD", () => {
         "work.html",
         "https://luckenbach.io/work",
         ["CollectionPage", "BreadcrumbList"],
-      ],
-      [
-        "fractional-head-of-ai.html",
-        "https://luckenbach.io/fractional-head-of-ai",
-        ["WebPage", "Service", "FAQPage", "BreadcrumbList"],
       ],
       [
         "writing.html",
@@ -215,8 +209,7 @@ describe("built sitemap, canonicals, and JSON-LD", () => {
       }
     }
 
-    assert.equal(introOffers.length, 2);
-    assert.deepEqual(introOffers[0].offer, introOffers[1].offer);
+    assert.equal(introOffers.length, 1);
     assert.match(introOffers[0].offer.name, /10-Minute/);
   });
 
@@ -278,7 +271,6 @@ describe("discovery manifests, _headers, and SKILL.md digest", () => {
       "/hire-me.md",
       "/work.md",
       "/writing.md",
-      "/fractional-head-of-ai.md",
       "/api-docs.md",
       "/auth.md",
       "/writing/macos-escape-hatch.md",
@@ -436,7 +428,6 @@ describe("Markdown middleware (functions/_middleware.js)", () => {
       ["/hire-me", "/hire-me.md"],
       ["/work", "/work.md"],
       ["/writing", "/writing.md"],
-      ["/fractional-head-of-ai", "/fractional-head-of-ai.md"],
       ["/writing/macos-escape-hatch", "/writing/macos-escape-hatch.md"],
       [
         "/writing/fighting-forward-head-posture",

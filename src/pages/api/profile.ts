@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
     name: SITE_NAME,
     job_title: "Principal Systems & AI Engineer",
     description:
-      "Principal systems and AI engineer, Fractional Head of AI, and co-founder of Sicher KI and Luckenbach Parzer. Helps founders, CTOs, and managing directors scope, architect, and ship production AI and software systems.",
+      "Principal systems and AI engineer and co-founder of Sicher KI and Luckenbach Parzer. Helps founders and engineering teams take cloud, data, and AI systems from working prototype to fast, hardened production.",
     location: {
       city: "Tübingen",
       region: "Baden-Württemberg",
@@ -38,7 +38,6 @@ export const GET: APIRoute = () => {
     links: {
       website: `${SITE_URL}/`,
       hire_me: canonicalUrl("/hire-me"),
-      fractional_head_of_ai: canonicalUrl("/fractional-head-of-ai"),
       work: canonicalUrl("/work"),
       writing: canonicalUrl("/writing"),
       rss: `${SITE_URL}/rss.xml`,

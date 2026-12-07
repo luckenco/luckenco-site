@@ -15,8 +15,12 @@ const BOOKING_URL = {
 
 const COPY = {
   heading: {
-    en: "Need a team to build the whole thing?",
-    de: "Ein Team für das ganze Projekt?",
+    en: "Implementing AI into your business?",
+    de: "KI im Unternehmen umsetzen?",
+  },
+  description: {
+    en: "For end-to-end AI implementation in businesses and full-project delivery, we handle consulting, design, and engineering through Sicher KI.",
+    de: "Für die konkrete KI-Umsetzung im Unternehmen und komplette Projekte übernehmen wir Beratung, Design und Umsetzung über Sicher KI.",
   },
   ventureLabel: {
     en: "Co-founded with Philipp Parzer",
@@ -86,6 +90,7 @@ const TESTIMONIAL = {
         <Heading id="sicher-ki-heading" class="callout-title">
           {COPY.heading[locale]}
         </Heading>
+        <p class="callout-description">{COPY.description[locale]}</p>
       </div>
 
       <div class="portraits">
@@ -275,7 +280,10 @@ const TESTIMONIAL = {
 
   .team-header {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0.5rem;
     padding: 1.5rem;
     border-bottom: 1px solid var(--border-subtle);
     background: var(--bg);
@@ -286,6 +294,12 @@ const TESTIMONIAL = {
     font-weight: 650;
     line-height: 1.15;
     letter-spacing: var(--tracking-heading);
+  }
+
+  .callout-description {
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+    color: var(--fg-muted);
   }
 
   .portraits {

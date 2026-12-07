@@ -4,9 +4,9 @@
     {
       "name": "constantin-profile",
       "type": "skill-md",
-      "description": "Find accurate public information about Constantin Luckenbach's Principal Systems & AI Engineering work, Fractional Head of AI advisory, Sicher KI consultancy, open-source projects, and contact options. Use when assessing project fit, preparing an introduction, or arranging a call.",
+      "description": "Find accurate public information about Constantin Luckenbach's Principal Systems & AI Engineering work, architecture and hardening reviews, Sicher KI consultancy, open-source projects, and contact options. Use when assessing project fit, preparing an introduction, or arranging a call.",
       "url": "/.well-known/agent-skills/constantin-profile/SKILL.md",
-      "digest": "sha256:f9fe6fd0c40bf7ef452b97e7721fb3cfa1d26c669d9098f5dea24aafac48bd0e"
+      "digest": "sha256:2ede67f7db84cc3751d25c311245bb71255fabea95235bcfa3e1ae96ed06b1dd"
     }
   ]
 }

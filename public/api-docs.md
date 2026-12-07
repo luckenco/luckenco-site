@@ -31,7 +31,7 @@ GET /api/faq
 Accept: application/json
 ```
 
-Returns FAQ entries for `/hire-me` and `/fractional-head-of-ai`.
+Returns FAQ entries for `/hire-me`.
 
 ## List writing
 

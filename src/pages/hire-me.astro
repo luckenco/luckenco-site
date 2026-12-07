@@ -1,4 +1,5 @@
 ---
+import Card from "../components/card.astro";
 import CopyEmail from "../components/copy-email.astro";
 import FactList from "../components/fact-list.astro";
 import FaqList from "../components/faq-list.astro";
@@ -33,36 +34,58 @@ const facts = [
 
 const engagements = [
   {
-    title: "Technical Leadership & Advisory",
+    title: "Production & Security Hardening",
     summary:
-      "Fractional Head of AI, architecture reviews, build-vs-buy calls, and technical hiring. I join customer, board, and scoping meetings with founders and leadership teams to check feasibility before anyone writes code.",
-    href: "/fractional-head-of-ai",
-    linkLabel: "Fractional Head of AI →",
+      "Taking working cloud, data, and AI prototypes and hardening them for real traffic or enterprise security reviews. That covers threat modeling, tightening AWS and cloud IAM boundaries, isolating credentials and tenant data, fixing bottlenecks, and opening reference PRs your team can merge directly.",
   },
   {
-    title: "Production AI & Operational Data",
+    title: "Critical Systems & Data Builds",
     summary:
-      "Taking voice agents, document pipelines, and multi-tenant search past the prototype. That means proper evals, plain code where rules belong, and strict data and access boundaries.",
+      "Shipping production backends, operational data and retrieval pipelines, and GPU or private-hosting workloads with explicit state machines, deterministic tests, and observability built in from day one.",
   },
   {
-    title: "Difficult Real-World Integrations",
+    title: "Codebase & Coding Environments",
     summary:
-      "Connecting modern software to legacy systems without usable APIs, closed hardware, and strict on-premises or European hosting rules.",
+      "Optimizing repositories, invariants, verification harnesses, and sandboxed coding environments for security and speed, so engineers and coding tools ship faster without leaking credentials or breaking production.",
+    href: "https://luckenbachparzer.com/wieland-manifesto",
+    linkLabel: "Read the Wieland Manifesto ↗",
+    external: true,
+  },
+] as const;
+
+const stages = [
+  {
+    label: "01 · 2-week fixed scope",
+    title: "Architecture & Hardening Review",
+    description:
+      "I tear down one real system or engineering setup: architecture, data and credential boundaries, coding and verification harnesses, bottlenecks, and failure modes. You get a concrete plan plus hardened reference PRs, with no obligation to continue.",
+  },
+  {
+    label: "02 · Fixed-scope sprint",
+    title: "Production Build",
+    description:
+      "I build and ship one well-defined system inside your infrastructure, backed by deterministic tests, hard code boundaries, and clear acceptance criteria agreed up front. Everything lands directly in your repositories.",
+  },
+  {
+    label: "03 · Monthly",
+    title: "Ongoing Engagement",
+    description:
+      "Embedded part-time ownership across architecture, security hardening, coding environments, and critical builds. Regular syncs with your engineers, honest pushback on risky assumptions, and steady knowledge transfer so your team owns the stack long-term.",
   },
 ] as const;
 
 const principles = [
   {
     title: "I build what I advise",
-    text: "I don’t just review plans from the sidelines. I help make the key technical decisions, write the production code, and stay involved until the system is live.",
+    text: "I don’t hand over slide decks from the sidelines. I help make the hard technical decisions, push back when assumptions don’t hold, write the production code, and stay involved until the system is live.",
   },
   {
-    title: "The right tool, not just AI",
-    text: "AI only goes where it genuinely helps. I handle everything else, including permissions and data security, with reliable, standard software.",
+    title: "Boundaries in code, not prompts",
+    text: "AI goes where it genuinely helps. Permissions, secret isolation, data boundaries, and critical business rules live in standard, testable software and infrastructure.",
   },
   {
-    title: "Built so you can replace me",
-    text: "Open tools, clear docs, and training your engineers along the way. The goal is for your own team to run and extend the system without depending on me.",
+    title: "Zero lock-in, full ownership",
+    text: "Open tools, clean repositories, and clear docs from day one. Your engineers understand and own everything I ship, whether I work with you for two weeks or two years.",
   },
 ] as const;
 
@@ -78,7 +101,7 @@ const jsonLd = [
 
 <BaseLayout
   title="Hire me | Constantin Luckenbach"
-  description="Work with Constantin Luckenbach on Fractional Head of AI leadership, production AI and systems engineering, or full-team builds through Sicher KI."
+  description="Work with Constantin Luckenbach on fixed-scope architecture and hardening reviews, production cloud/data/AI builds, ongoing engagements, or full-team delivery through Sicher KI."
   markdownAlternate="/hire-me.md"
   jsonLd={jsonLd}
 >
@@ -86,14 +109,12 @@ const jsonLd = [
     <SiteHeader />
 
     <header class="hire-hero">
-      <p class="kicker mono-accent">Consulting · Advisory · Implementation</p>
+      <p class="kicker mono-accent">Reviews · Production Builds · Ongoing Work</p>
       <h1 class="hero-title">Work with me.</h1>
       <p class="lead">
-        I help founders, CTOs, and managing directors scope, architect, and ship
-        production AI and software systems, either solo, as{" "}
-        <a href="/fractional-head-of-ai">Fractional Head of AI</a>, or with a
-        full team through{" "}
-        <a href="https://sicher-ki.de/en" target="_blank" rel="noopener noreferrer">Sicher KI</a>.
+        I help founders and engineering teams turn cloud, data, and AI
+        prototypes into fast, hardened production systems through fixed-scope
+        reviews, hands-on builds, and ongoing engagements.
       </p>
       <div class="hero-actions">
         <PrimaryLink href={INTRO_CALL_URL} external>
@@ -101,7 +122,11 @@ const jsonLd = [
         </PrimaryLink>
         <CopyEmail />
       </div>
-      <p class="hero-note">{INTRO_CALL_DURATION_MINUTES} minutes, no prep needed.</p>
+      <p class="hero-note">
+        {INTRO_CALL_DURATION_MINUTES} minutes, no prep needed. Prefer email?
+        Send a few lines on your current setup, what’s stuck, and your rough
+        timeline. I reply within two business days.
+      </p>
     </header>
 
     <FactList label="Working together overview" facts={facts} />
@@ -122,7 +147,16 @@ const jsonLd = [
                 <div class="engagement-row__body">
                   <p class="engagement-row__summary">{item.summary}</p>
                   {"href" in item && formattedLink && (
-                    <a class="text-link engagement-row__link" href={item.href}>
+                    <a
+                      class="text-link engagement-row__link"
+                      href={item.href}
+                      target={"external" in item && item.external ? "_blank" : undefined}
+                      rel={
+                        "external" in item && item.external
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                    >
                       {formattedLink.text}
                       {formattedLink.arrow && (
                         <span aria-hidden="true">{formattedLink.arrow}</span>
@@ -135,6 +169,24 @@ const jsonLd = [
           })
         }
       </ul>
+    </section>
+
+    <section class="section" aria-labelledby="stages-title">
+      <SectionHeading id="stages-title" kicker="How engagements work">
+        Start with a clear scope.
+      </SectionHeading>
+
+      <ol class="stages-grid">
+        {
+          stages.map((stage) => (
+            <Card
+              label={stage.label}
+              title={stage.title}
+              description={stage.description}
+            />
+          ))
+        }
+      </ol>
     </section>
 
     <section class="section" aria-labelledby="principles-title">
@@ -161,17 +213,16 @@ const jsonLd = [
       <div class="closing-cta-copy">
         <h2 id="closing-cta-title">Working on something difficult?</h2>
         <p>
-          Tell me what you’re working on and we’ll see if I can help. {INTRO_CALL_DURATION_MINUTES}
-          minutes, no prep needed.
+          Book a free {INTRO_CALL_DURATION_MINUTES}-minute call, or send a quick
+          email with your current setup, what’s blocked, and what a good outcome
+          looks like. I reply within two business days.
         </p>
       </div>
       <div class="closing-cta-actions">
         <PrimaryLink href={INTRO_CALL_URL} external>
           See times for a free call
         </PrimaryLink>
-        <a class="text-link closing-secondary-link" href="/work">
-          See selected work <span aria-hidden="true">→</span>
-        </a>
+        <CopyEmail />
       </div>
     </section>
   </div>
@@ -273,6 +324,15 @@ const jsonLd = [
     font-weight: 500;
   }
 
+  .stages-grid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+
   .closing-cta {
     display: flex;
     flex-wrap: wrap;
@@ -304,13 +364,10 @@ const jsonLd = [
     gap: 0.65rem 1.25rem;
   }
 
-  .closing-secondary-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3em;
-    min-block-size: 44px;
-    font-size: var(--text-sm);
-    font-weight: 500;
+  @media (max-width: 820px) {
+    .stages-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 767px) {

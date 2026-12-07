@@ -56,7 +56,7 @@
     "/api/faq": {
       "get": {
         "operationId": "getFaq",
-        "summary": "Get FAQ entries for hiring and Fractional Head of AI engagements",
+        "summary": "Get FAQ entries for working together",
         "responses": {
           "200": {
             "description": "FAQ entries grouped by page",
@@ -158,7 +158,6 @@
             "properties": {
               "website": { "type": "string", "format": "uri" },
               "hire_me": { "type": "string", "format": "uri" },
-              "fractional_head_of_ai": { "type": "string", "format": "uri" },
               "work": { "type": "string", "format": "uri" },
               "writing": { "type": "string", "format": "uri" },
               "rss": { "type": "string", "format": "uri" },
@@ -240,13 +239,9 @@
       },
       "FaqCollection": {
         "type": "object",
-        "required": ["hire_me", "fractional_head_of_ai"],
+        "required": ["hire_me"],
         "properties": {
           "hire_me": {
-            "type": "array",
-            "items": { "$ref": "#/components/schemas/FaqEntry" }
-          },
-          "fractional_head_of_ai": {
             "type": "array",
             "items": { "$ref": "#/components/schemas/FaqEntry" }
           }

@@ -30,19 +30,13 @@
       {
         name: "navigate_site",
         description:
-          "Navigate the visible page to Constantin's home, hire-me, fractional-head-of-ai, work, or writing section.",
+          "Navigate the visible page to Constantin's home, hire-me, work, or writing section.",
         inputSchema: {
           type: "object",
           properties: {
             destination: {
               type: "string",
-              enum: [
-                "home",
-                "hire-me",
-                "fractional-head-of-ai",
-                "work",
-                "writing",
-              ],
+              enum: ["home", "hire-me", "work", "writing"],
               description: "The section to show in the current tab.",
             },
           },
@@ -53,7 +47,6 @@
           const paths = {
             home: "/",
             "hire-me": "/hire-me",
-            "fractional-head-of-ai": "/fractional-head-of-ai",
             work: "/work",
             writing: "/writing",
           };
