@@ -106,6 +106,8 @@ const { email = "c@luckenbach.io" } = Astro.props;
   }
 
   .copy-email {
+    display: grid;
+    place-items: center;
     flex: none;
     inline-size: 44px;
     min-block-size: 44px;
@@ -117,9 +119,9 @@ const { email = "c@luckenbach.io" } = Astro.props;
     -webkit-tap-highlight-color: transparent;
   }
 
-  .copy-email:not([hidden]) {
-    display: grid;
-    place-items: center;
+  /* Reserve the target before clipboard support is known, without exposing it. */
+  .copy-email[hidden] {
+    visibility: hidden;
   }
 
   .copy-email:active {
