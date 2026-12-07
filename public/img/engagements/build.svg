@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="#fcfbf5" stroke="#262724" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
+  <!-- One tested release, shown as a terminal with its passing check attached. -->
+  <g transform="matrix(.96 -.22 .22 .92 6 14)">
+    <path d="M12 15h73v44H12z" transform="translate(-2.5 3)"/>
+    <path d="M12 15h73v44H12zM12 23h73"/>
+    <path d="M17 19h2m3 0h2m3 0h2M20 30l5 4-5 4m9 0h7" fill="none" stroke-width="1.8"/>
+    <path d="M20 46h23m-23 5h14m14-5h6" fill="none"/>
+    <path d="M57 44h34v20H57z" transform="translate(0 2)"/>
+    <path d="M57 44h34v20H57z"/>
+    <path d="m63 54 4 4 8-10" fill="none" stroke="#d64c25" stroke-width="2.8"/>
+    <path d="M79 52h6m-6 4h4"/>
+  </g>
+</svg>

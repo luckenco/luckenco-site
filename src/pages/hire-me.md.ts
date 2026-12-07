@@ -1,9 +1,5 @@
 import type { APIRoute } from "astro";
-import {
-  INTRO_CALL_DURATION_MINUTES,
-  INTRO_CALL_TITLE,
-  INTRO_CALL_URL,
-} from "../consts";
+import { INTRO_CALL_DURATION_MINUTES, INTRO_CALL_URL } from "../consts";
 import { homepageFaq } from "../data/faq";
 import { SITE_URL } from "../lib/seo/schema";
 
@@ -19,13 +15,6 @@ export const GET: APIRoute = () => {
     "# Work with me",
     "",
     "I help founders and engineering teams turn cloud, data, and AI prototypes into fast, hardened production systems through fixed-scope reviews, hands-on builds, and ongoing engagements.",
-    "",
-    "## Overview",
-    "",
-    "- **Base**: Tübingen, Germany",
-    "- **Format**: Remote worldwide, on-site on request",
-    "- **Who I work with**: Founders, CTOs, and managing directors",
-    `- **First step**: ${INTRO_CALL_TITLE}`,
     "",
     "## When teams bring me in",
     "",

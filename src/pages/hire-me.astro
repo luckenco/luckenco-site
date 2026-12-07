@@ -1,18 +1,13 @@
 ---
 import Card from "../components/card.astro";
 import CopyEmail from "../components/copy-email.astro";
-import FactList from "../components/fact-list.astro";
 import FaqList from "../components/faq-list.astro";
 import PrimaryLink from "../components/primary-link.astro";
 import PrincipleList from "../components/principle-list.astro";
 import SectionHeading from "../components/section-heading.astro";
 import SicherKiCallout from "../components/sicher-ki-callout.astro";
 import SiteHeader from "../components/site-header.astro";
-import {
-  INTRO_CALL_DURATION_MINUTES,
-  INTRO_CALL_TITLE,
-  INTRO_CALL_URL,
-} from "../consts";
+import { INTRO_CALL_DURATION_MINUTES, INTRO_CALL_URL } from "../consts";
 import { homepageFaq } from "../data/faq";
 import BaseLayout from "../layouts/base-layout.astro";
 import { splitTrailingArrow } from "../lib/link-label";
@@ -21,16 +16,6 @@ import {
   faqSchema,
   hireMePageSchema,
 } from "../lib/seo/schema";
-
-const facts = [
-  { label: "Base", value: "Tübingen, Germany" },
-  { label: "Format", value: "Remote worldwide, on-site on request" },
-  {
-    label: "Who I work with",
-    value: "Founders, CTOs, and managing directors",
-  },
-  { label: "First step", value: INTRO_CALL_TITLE },
-] as const;
 
 const engagements = [
   {
@@ -56,18 +41,21 @@ const engagements = [
 const stages = [
   {
     label: "01 · 2-week fixed scope",
+    artwork: "/img/engagements/review.svg",
     title: "Architecture & Hardening Review",
     description:
       "I tear down one real system or engineering setup: architecture, data and credential boundaries, coding and verification harnesses, bottlenecks, and failure modes. You get a concrete plan plus hardened reference PRs, with no obligation to continue.",
   },
   {
     label: "02 · Fixed-scope sprint",
+    artwork: "/img/engagements/build.svg",
     title: "Production Build",
     description:
       "I build and ship one well-defined system inside your infrastructure, backed by deterministic tests, hard code boundaries, and clear acceptance criteria agreed up front. Everything lands directly in your repositories.",
   },
   {
     label: "03 · Monthly",
+    artwork: "/img/engagements/ongoing.svg",
     title: "Ongoing Engagement",
     description:
       "Embedded part-time ownership across architecture, security hardening, coding environments, and critical builds. Regular syncs with your engineers, honest pushback on risky assumptions, and steady knowledge transfer so your team owns the stack long-term.",
@@ -129,8 +117,6 @@ const jsonLd = [
       </p>
     </header>
 
-    <FactList label="Working together overview" facts={facts} />
-
     <section class="section section--first" aria-labelledby="engagements-title">
       <SectionHeading id="engagements-title" kicker="When teams bring me in">
         Where I’m most useful.
@@ -183,7 +169,9 @@ const jsonLd = [
               label={stage.label}
               title={stage.title}
               description={stage.description}
-            />
+            >
+              <img slot="artwork" src={stage.artwork} alt="" width="78" height="52" loading="lazy" />
+            </Card>
           ))
         }
       </ol>
@@ -322,6 +310,17 @@ const jsonLd = [
     margin-block-start: 0.75rem;
     font-size: var(--text-sm);
     font-weight: 500;
+  }
+
+  .stages-grid :global(.card__title) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .stages-grid img {
+    flex: none;
   }
 
   .stages-grid {

@@ -28,7 +28,7 @@ const {
 
 <li class:list={["card", { "card--featured": featured }]}>
   {label && <p class="card__label mono-accent">{label}</p>}
-  <Heading class="card__title">{title}</Heading>
+  <Heading class="card__title">{title}<slot name="artwork" /></Heading>
   <p class="card__description">{description}</p>
   {links.length > 0 && (
     <div class="card__links">

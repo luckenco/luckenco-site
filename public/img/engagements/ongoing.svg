@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="#fcfbf5" stroke="#262724" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.25">
+  <!-- A pilot launch comes alongside the ship, not in place of its crew. -->
+  <g transform="rotate(-20 60 40)">
+    <path d="M17 18h53q17 0 34 10-10 14-30 16H21q-7-8-4-26Z"/>
+    <path d="M17 18h53q17 0 34 10-18 9-35 9H18q-3-7-1-19Z"/>
+    <path d="m18 37 3 7m49-7 4 7m30-16-5 7"/>
+    <path d="M21 25h17v9H21zM21 25v-8h17v8zM21 17l3-3h17l-3 3m0 8 3-3v-8" />
+    <path d="M24 20h3m3 0h4m-6-6v-5m0 1h5" fill="none"/>
+    <path d="M45 22h12v10H45zM61 22h12v10H61zM77 23h10v7H77z"/>
+    <path d="M48 25h6m10 0h6M92 27h5" fill="none"/>
+    <path d="M32 52h24q9 0 16 6-7 7-18 8H34Z" fill="#ed6237"/>
+    <path d="M32 52h24q9 0 16 6-13 5-21 4H33Z"/>
+    <path d="m40 52 3-4h12l5 8H40z" fill="#ed6237"/>
+    <path d="m44 50-1 3h4l1-3zm6 0-1 3h6l-2-3z" fill="#fcfbf5" stroke-width=".8"/>
+    <path d="M14 54h12m-18 4h16m-6 4h9" fill="none"/>
+  </g>
+</svg>
