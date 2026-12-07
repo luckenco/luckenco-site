@@ -10,9 +10,15 @@ interface Props {
 
 const { project, number, heading = "h3" } = Astro.props;
 const selected = number !== undefined;
+const artwork: Record<string, string> = {
+  vertex: "/img/case-studies/vertex.svg",
+  "visualretail-invoice-automation": "/img/case-studies/visualretail.svg",
+  "vienna-ai-company": "/img/case-studies/lisa.svg",
+};
+const thumbnail = selected && artwork[project.id];
 ---
 
-<li class="project">
+<li class:list={["project", { illustrated: thumbnail }]} style={thumbnail ? `--thumbnail:url("${thumbnail}")` : undefined}>
   <WorkCard
     {...project}
     id={undefined}
@@ -26,6 +32,21 @@ const selected = number !== undefined;
 <style>
   .project {
     display: flex;
+  }
+
+  .illustrated :global(.work-card__title) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .illustrated :global(.work-card__title)::after {
+    content: "";
+    flex: none;
+    width: 78px;
+    height: 52px;
+    background: var(--thumbnail) center / contain no-repeat;
   }
 
   .project > :global(.work-card) {
