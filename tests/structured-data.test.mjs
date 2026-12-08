@@ -75,6 +75,7 @@ describe("built sitemap, canonicals, and JSON-LD", () => {
         "https://luckenbach.io/hire-me",
         "https://luckenbach.io/work",
         "https://luckenbach.io/writing",
+        "https://luckenbach.io/writing/blood-vs-rust",
         "https://luckenbach.io/writing/fighting-forward-head-posture",
         "https://luckenbach.io/writing/macos-escape-hatch",
       ].sort(),
@@ -102,6 +103,11 @@ describe("built sitemap, canonicals, and JSON-LD", () => {
         "writing.html",
         "https://luckenbach.io/writing",
         ["CollectionPage", "Blog", "BreadcrumbList"],
+      ],
+      [
+        "writing/blood-vs-rust.html",
+        "https://luckenbach.io/writing/blood-vs-rust",
+        ["BlogPosting", "BreadcrumbList"],
       ],
       [
         "writing/macos-escape-hatch.html",
