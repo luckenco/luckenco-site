@@ -2,7 +2,6 @@
 import HomeHero from "../components/home-hero.astro";
 import PrimaryLink from "../components/primary-link.astro";
 import ProjectCard from "../components/project-card.astro";
-import SectionHeading from "../components/section-heading.astro";
 import SicherKiCallout from "../components/sicher-ki-callout.astro";
 import SiteHeader from "../components/site-header.astro";
 import { projects } from "../data/work";
@@ -69,9 +68,7 @@ const homeJsonLd = [profilePageSchema()];
     <HomeHero />
 
     <section class="selected-work" aria-labelledby="selected-work-title">
-      <SectionHeading id="selected-work-title" kicker="Selected work">
-        Systems I’ve shipped.
-      </SectionHeading>
+      <h2 id="selected-work-title">Selected work</h2>
 
       <ul class="selected-work-list">
         {
@@ -227,6 +224,7 @@ const homeJsonLd = [profilePageSchema()];
     border-color: var(--border-strong);
   }
 
+  .selected-work h2,
   .writing-feature h2 {
     margin: 0 0 1.5rem;
   }
