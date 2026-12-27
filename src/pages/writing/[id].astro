@@ -27,6 +27,7 @@ const jsonLd = [
     path,
     title: post.data.title,
     description: post.data.description,
+    image: post.data.socialImage?.src,
     wordCount,
     publishedTime,
     modifiedTime,
@@ -42,6 +43,7 @@ const jsonLd = [
 <BlogLayout
   title={`${post.data.title} | Constantin Luckenbach`}
   description={post.data.description}
+  socialImage={post.data.socialImage}
   publishedTime={publishedTime}
   modifiedTime={modifiedTime}
   markdownAlternate={`/writing/${post.id}.md`}
