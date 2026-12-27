@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { getFeaturedWriting } from "../data/featured-writing";
 import { projects } from "../data/work";
 import { SITE_URL } from "../lib/seo/schema";
 
@@ -10,7 +11,8 @@ const selectedIds = [
   "vienna-ai-company",
 ] as const;
 
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
+  const featuredWriting = await getFeaturedWriting();
   const systemById = new Map(projects.map((item) => [item.id, item]));
   const selected = selectedIds.flatMap((id) => {
     const item = systemById.get(id);
@@ -49,8 +51,10 @@ export const GET: APIRoute = () => {
     "",
     "## Writing",
     "",
-    "- [The Wieland Manifesto](https://luckenbachparzer.com/wieland-manifesto): Why software engineering is shifting toward verifiers, system architecture, and operators working with agents in the field.",
-    `- [Fighting forward head posture (kill your nerd neck)](${SITE_URL}/writing/fighting-forward-head-posture): The Great Unshrimpening: a work-in-progress guide to fixing desk posture.`,
+    ...featuredWriting.map(
+      ({ title, href, description }) =>
+        `- [${title}](${new URL(href, SITE_URL)}): ${description}`,
+    ),
     "",
     `[All writing](${SITE_URL}/writing)`,
     "",

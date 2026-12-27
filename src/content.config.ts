@@ -7,13 +7,16 @@ const blog = defineCollection({
     pattern: "**/*.md",
     base: new URL("../posts/", import.meta.url),
   }),
-  schema: z.object({
-    title: z.string().trim().min(1),
-    description: z.string(),
-    publishingDate: z.date(),
-    updateDate: z.date().optional(),
-    published: z.boolean(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string().trim().min(1),
+      description: z.string(),
+      category: z.string().optional(),
+      socialImage: image().optional(),
+      publishingDate: z.date(),
+      updateDate: z.date().optional(),
+      published: z.boolean(),
+    }),
 });
 
 export const collections = { blog };

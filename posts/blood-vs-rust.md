@@ -1,6 +1,8 @@
 ---
 title: "Blood vs. Rust on a $25 budget"
 description: "Rust scanned 37 GB of my agent traces twice as fast as Blood. Could a coding agent close the gap for $25?"
+category: engineering
+socialImage: ../src/assets/writing/blood-vs-rust.png
 publishingDate: 2026-12-27
 published: true
 ---

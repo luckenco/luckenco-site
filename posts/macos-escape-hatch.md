@@ -1,12 +1,14 @@
 ---
 title: "The macOS Escape Hatch"
 description: "Breaking free from Apple's shackles while still enjoying the forbidden fruit of their ecosystem"
+category: engineering
+socialImage: ../src/assets/writing/macos-escape-hatch.png
 publishingDate: 2025-12-08
 updateDate: 2025-12-08
 published: true
 ---
 
-# The Hardware Throne
+## The Hardware Throne
 
 MacBooks are still undefeated. You unbox it, and it works. The aluminium chassis feels sturdy, free from the creaky plastics and branding stickers you're used to from the competition.
 
@@ -17,7 +19,7 @@ So why not switch? The ecosystem's convenience, the build quality, and especiall
 
 There has to be a third option...
 
-# The best of both worlds?
+## The best of both worlds?
 
 I recently cleared out my YouTube playlists and rediscovered this gem where [@mitchellh](https://x.com/mitchellh) talks about his coding setup.
 
@@ -35,7 +37,7 @@ Long story short: there are issues with Wayland and the current VMware (and Para
 After 20 minutes of dnf remove, something felt off. I could just clone my dotfiles repo and stow them into .config like I always do on macOS. Sure, I was "preparing" for the day when non-Apple hardware is good enough to jump ship entirely—but tinkering with your OS all day doesn't make money.
 I didn't just want to be independent from macOS. I want reproducibility. One command to set up my entire dev environment on any machine I touch.
 
-# NixOS
+## NixOS
 
 I started with Fedora 43 due to serious PTSD from attempting to move all my dotfiles to nix-darwin a few years ago.
 
@@ -53,7 +55,7 @@ I didn't have half as bad an experience as I did with nix-darwin back in the day
 
 All I can say is: it wasn't bad. Even fun at times.
 
-# The Setup
+## The Setup
 
 My workflow is terminal-centric (Neovim btw...). My goal was a kiosk: a single maximized application in a distraction-free environment.
 
@@ -88,13 +90,13 @@ You'll find my full NixOS configuration including the i3 window manager setup, G
 
 Fork it. Make it yours.
 
-# Workflow
+## Workflow
 
 My development work now lives inside the VM. I access everything using the VM's IP.
 
 Everything else runs on macOS. I can go from a fresh install to my complete dev environment in under 10 minutes.
 
-# What's Next
+## What's Next
 
 I'm happy with this setup. So happy that I'll give nix-darwin another shot.
 
